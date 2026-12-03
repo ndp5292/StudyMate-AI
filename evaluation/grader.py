@@ -1,33 +1,5 @@
-"""
-Independent, reference-based grader for the research comparison.
 
-The Evaluation Agent's own scores are internal quality estimates used
-for the feedback loop. For the single-agent vs. multi-agent comparison,
-every configuration is instead graded by this module, which:
 
-- uses the SAME rubric and prompt for every configuration,
-- is BLIND to which system produced the materials,
-- checks the materials against an independent reference answer and
-  key-concept list from data/topics.json,
-- computes coverage and quiz correctness in code from the grader's
-  structured judgements, rather than asking for a free-form number.
-
-Limitation (state this in the report): the grader is still a language
-model, and it uses the same model family as the systems being graded.
-Treat results as evidence, not ground truth; spot-check a sample by
-hand.
-
-Metrics (all 0-100):
-    accuracy          grader score for factual correctness vs. reference
-    coverage          % of reference key concepts the lesson covers
-    clarity           grader score for organization and readability
-    quiz_correctness  % of questions whose marked answer is correct
-    overall           mean of the four above
-
-Extra, model-independent metric (NOT part of overall):
-    keyword_coverage  % of key concepts whose keywords appear in the
-                      lesson, from evaluation/dataset.py
-"""
 
 from agents.evaluation_agent import format_quiz
 from agents.quiz_agent import (
