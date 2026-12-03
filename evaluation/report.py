@@ -67,9 +67,8 @@ BOOTSTRAP_SAMPLES = 10000
 BOOTSTRAP_SEED = 448
 
 
-# ------------------------------------------------------------------
 # Loading
-# ------------------------------------------------------------------
+
 
 def load_results(path):
 
@@ -137,9 +136,9 @@ def cost_frame(results):
     return pd.DataFrame(rows)
 
 
-# ------------------------------------------------------------------
+
 # Statistics
-# ------------------------------------------------------------------
+
 
 def summarize(grades):
     """Mean, standard deviation and n per system and metric."""
@@ -208,9 +207,9 @@ def paired_difference(grades, metric, higher, lower):
     }
 
 
-# ------------------------------------------------------------------
+
 # Charts
-# ------------------------------------------------------------------
+
 
 def _style_axes(ax):
 
@@ -444,9 +443,9 @@ def plot_improvement(grades, outdir):
     return path
 
 
-# ------------------------------------------------------------------
+
 # Markdown summary
-# ------------------------------------------------------------------
+
 
 def _fmt(value, spec="{:.1f}"):
 
@@ -612,9 +611,8 @@ def write_markdown(meta, results, grades, costs, summary, outdir):
     return path
 
 
-# ------------------------------------------------------------------
+
 # Entry point
-# ------------------------------------------------------------------
 
 def build_report(input_path=DEFAULT_INPUT, outdir=None):
     """Create all tables and charts. Returns a list of written paths."""
