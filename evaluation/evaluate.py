@@ -1,42 +1,5 @@
-"""
-Experiment runner: single-agent baseline vs. multi-agent system.
 
-For every topic in data/topics.json (same topic, same level, same
-model and settings for both systems) it:
 
-    1. runs the single-agent baseline            (1 API call)
-    2. runs the multi-agent pipeline with one
-       feedback/refinement cycle                 (about 6 API calls)
-    3. grades baseline, multi-agent initial and
-       multi-agent refined output with the same
-       blind, reference-based grader             (3 grading calls)
-
-so roughly 10 model calls per topic, 200 for all 20 topics. Grading
-calls are research overhead and are NOT counted in a system's
-"api_calls".
-
-Nothing is fabricated: a failed step is recorded as an error with no
-numbers, and the report only uses topics where data exists.
-
-Baseline reuse: Member 1 already ran the baseline on every topic and
-saved the lessons and quizzes in results/baseline_results.json. With
---reuse-baseline those saved outputs are graded instead of being
-generated again, so the baseline numbers match what was reported and
-about 20 model calls are saved. A saved run is used only if its status
-is "ok" and its level matches the topic's level; otherwise the
-baseline is run live.
-
-Run from the repository root (needs GEMINI_API_KEY in .env):
-
-    python -m evaluation.evaluate --limit 2 --reuse-baseline   # trial
-    python -m evaluation.evaluate --reuse-baseline --resume    # full run
-    python -m evaluation.evaluate --ids T04,T07
-
-Outputs:
-    results/experiment_results.json   metrics per topic (used by report)
-    results/raw/<topic id>.json       lessons, quizzes, internal
-                                      evaluations, grading details
-"""
 
 import argparse
 import json
