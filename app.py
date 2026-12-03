@@ -1,6 +1,6 @@
 
+import json
 import streamlit as st
-import time
 import pandas as pd
 import plotly.express as px
 
@@ -9,7 +9,7 @@ from datetime import datetime
 from textwrap import dedent
 from html import escape
 
-from agents.teaching_agent import teaching_agent
+from pipeline import run_pipeline
 
 
 # ==========================================
@@ -44,6 +44,9 @@ if css_path.exists():
 
 defaults = {
     "lesson": None,
+    "result": None,
+    "run_id": 0,
+    "quiz_scores": {},
     "topic": "",
     "level": "Beginner",
     "duration": 0,
@@ -181,10 +184,12 @@ def display_lesson():
         f"{st.session_state.duration:.2f}s"
     )
 
-    c3.metric(
-        "Agents Executed",
-        "1 / 3"
-    )
+    result = st.session_state.result
+    ran = {s["agent"] for s in result["steps"] if s["status"] == "Completed"}
+    c3.metric("Agents Executed", f"{len(ran)} / 3")
+
+    for problem in result["errors"]:
+        st.warning(problem)
 
     st.divider()
 
@@ -259,7 +264,7 @@ with st.sidebar:
 
     render_html("""
         <div class="status-active">
-            ● TEACHING AGENT AVAILABLE
+            ● THREE AGENTS CONNECTED
         </div>
     """)
 
@@ -384,70 +389,42 @@ if page == "Overview":
 
         else:
 
-            start_time = time.perf_counter()
-
             try:
 
                 with st.status(
-                    "Initializing learning session...",
+                    "Running the agents (this can take a minute)...",
                     expanded=True
                 ) as status:
 
-                    st.write(
-                        "Connecting to Teaching Agent..."
-                    )
+                    result = run_pipeline(topic, level, on_step=st.write)
 
-                    st.write(
-                        "Generating personalized content..."
-                    )
+                    lesson = result["final"]["lesson"]
+                    duration = result["execution_time"]
+                    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-                    lesson = teaching_agent(
-                        topic.strip(),
-                        level
-                    )
-
-                    if not lesson:
-
-                        raise ValueError(
-                            "Empty model response."
-                        )
-
-                    duration = (
-                        time.perf_counter()
-                        - start_time
-                    )
-
+                    st.session_state.result = result
+                    st.session_state.run_id += 1
                     st.session_state.lesson = lesson
-
-                    st.session_state.topic = (
-                        topic.strip()
-                    )
-
+                    st.session_state.topic = result["topic"]
                     st.session_state.level = level
-
-                    st.session_state.duration = (
-                        duration
-                    )
-
-                    timestamp = datetime.now().strftime(
-                        "%Y-%m-%d %H:%M:%S"
-                    )
+                    st.session_state.duration = duration
 
                     st.session_state.history.append({
-                        "Topic": topic.strip(),
+                        "Topic": result["topic"],
                         "Level": level,
                         "Duration": round(duration, 2),
                         "Date": timestamp,
                         "Lesson": lesson
                     })
 
-                    st.session_state.agent_logs.append({
-                        "Agent": "Teaching Agent",
-                        "Action": "Generated study guide",
-                        "Duration": round(duration, 2),
-                        "Status": "Completed",
-                        "Timestamp": timestamp
-                    })
+                    for step in result["steps"]:
+                        st.session_state.agent_logs.append({
+                            "Agent": step["agent"],
+                            "Action": step["action"],
+                            "Duration": step["duration"],
+                            "Status": step["status"],
+                            "Timestamp": timestamp
+                        })
 
                     status.update(
                         label="Learning session completed",
@@ -512,7 +489,8 @@ if page == "Overview":
             "Challenges understanding through "
             "intelligent questions, practice "
             "and conceptual assessments.",
-            "challenger"
+            "challenger",
+            True
         )
 
     with a3:
@@ -525,7 +503,8 @@ if page == "Overview":
             "Evaluates content quality and "
             "provides actionable feedback "
             "for continuous improvement.",
-            "reviewer"
+            "reviewer",
+            True
         )
 
 
@@ -567,7 +546,7 @@ elif page == "Agent Observatory":
 
     c2.metric(
         "Operational Agents",
-        "1"
+        "3"
     )
 
     c3.metric(
@@ -656,9 +635,8 @@ elif page == "Agent Observatory":
     """)
 
     st.caption(
-        "Planned multi-agent architecture. "
-        "Quiz and Evaluation Agents are "
-        "awaiting integration."
+        "Teaching, Quiz and Evaluation Agents run in "
+        "sequence, followed by one refinement cycle."
     )
 
     st.divider()
@@ -709,19 +687,77 @@ elif page == "Knowledge Arena":
         "around your learning journey."
     )
 
-    empty_state(
-        "◈",
-        "Your next challenge awaits",
-        "Interactive quizzes, instant explanations "
-        "and knowledge scores will become available "
-        "after the Quiz Agent is integrated."
-    )
+    result = st.session_state.result
+    quiz = result["final"]["quiz"] if result else None
+    run_id = st.session_state.run_id
+    scores = st.session_state.quiz_scores
+
+    if not quiz:
+
+        empty_state(
+            "◈",
+            "Your next challenge awaits",
+            "Start a learning session from the Overview "
+            "page to generate a quiz."
+        )
+
+    else:
+
+        st.subheader(result["topic"])
+
+        with st.form(f"quiz_{run_id}"):
+
+            answers = [
+                st.radio(
+                    f"{n}. {item['question']}",
+                    range(len(item["options"])),
+                    format_func=lambda i, item=item: item["options"][i],
+                    index=None,
+                    key=f"q_{run_id}_{n}"
+                )
+                for n, item in enumerate(quiz["questions"], start=1)
+            ]
+
+            submitted = st.form_submit_button("Check answers")
+
+        if submitted:
+
+            if None in answers:
+
+                st.warning("Answer every question first.")
+
+            else:
+
+                correct = 0
+
+                for n, (item, answer) in enumerate(
+                    zip(quiz["questions"], answers), start=1
+                ):
+
+                    right = item["options"][item["correct_answer"]]
+
+                    if answer == item["correct_answer"]:
+                        correct += 1
+                        st.success(f"Question {n}: correct. {item['explanation']}")
+                    else:
+                        st.error(
+                            f"Question {n}: the answer is \"{right}\". "
+                            f"{item['explanation']}"
+                        )
+
+                scores[run_id] = (correct, len(answers))
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Questions Answered", "0")
-    c2.metric("Mastery Score", "—")
-    c3.metric("Quiz Sessions", "0")
+    answered = sum(total for _, total in scores.values())
+    right_total = sum(right for right, _ in scores.values())
+
+    c1.metric("Questions Answered", answered)
+    c2.metric(
+        "Mastery Score",
+        f"{100 * right_total / answered:.0f}%" if answered else "—"
+    )
+    c3.metric("Quiz Sessions", len(scores))
 
 
 # ==========================================
@@ -737,13 +773,26 @@ elif page == "Flashcard Studio":
         "learning experiences."
     )
 
-    empty_state(
-        "▱",
-        "Small cards. Big ideas.",
-        "Personalized flashcards and active recall "
-        "exercises will become available after "
-        "Quiz Agent integration."
-    )
+    result = st.session_state.result
+    quiz = result["final"]["quiz"] if result else None
+
+    if not quiz:
+
+        empty_state(
+            "▱",
+            "Small cards. Big ideas.",
+            "Start a learning session to generate flashcards."
+        )
+
+    else:
+
+        st.caption("Think of your answer, then open the card.")
+
+        for card in quiz["flashcards"]:
+
+            with st.expander(card["front"]):
+
+                st.markdown(card["back"])
 
 
 # ==========================================
@@ -759,54 +808,71 @@ elif page == "Refinement Lab":
         "feedback improves educational content."
     )
 
+    result = st.session_state.result
+    original = result["original"] if result else None
+    refined = result["refined"] if result else None
+    before = original["evaluation"] if original else None
+    after = refined["evaluation"] if refined else None
+
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Original Quality", "—")
-    c2.metric("Refined Quality", "—")
-    c3.metric("Improvement", "—")
+    c1.metric("Original Quality", before["overall_score"] if before else "—")
+    c2.metric("Refined Quality", after["overall_score"] if after else "—")
+    c3.metric(
+        "Improvement",
+        f"{after['overall_score'] - before['overall_score']:+.1f}"
+        if before and after else "—"
+    )
 
     st.caption(
-        "Quality metrics will be populated "
-        "using actual evaluation results."
+        "Scores are the Evaluation Agent's own estimates, "
+        "not an independent grade."
     )
+
+    if before:
+
+        table = {
+            "Metric": ["Accuracy", "Coverage", "Clarity", "Quiz quality"],
+            "Original": [
+                before[k] for k in
+                ("accuracy", "coverage", "clarity", "quiz_quality")
+            ]
+        }
+
+        if after:
+            table["Refined"] = [
+                after[k] for k in
+                ("accuracy", "coverage", "clarity", "quiz_quality")
+            ]
+
+        st.dataframe(pd.DataFrame(table), hide_index=True)
+
+        section_label("Feedback sent back to the agents")
+        st.markdown(f"**To Teaching Agent:** {before['teaching_feedback']}")
+        st.markdown(f"**To Quiz Agent:** {before['quiz_feedback']}")
 
     st.divider()
 
     left, right = st.columns(2)
 
-    with left:
+    for column, version, number, title in (
+        (left, original, "01", "Original Content"),
+        (right, refined, "02", "Refined Content")
+    ):
 
-        section_label("Version 01")
+        with column:
 
-        st.subheader("Original Content")
+            section_label(f"Version {number}")
+            st.subheader(title)
 
-        if st.session_state.lesson:
-
-            st.markdown(
-                st.session_state.lesson
-            )
-
-        else:
-
-            empty_state(
-                "✧",
-                "No original content",
-                "Generate a study guide first."
-            )
-
-    with right:
-
-        section_label("Version 02")
-
-        st.subheader("Refined Content")
-
-        empty_state(
-            "◎",
-            "Awaiting refinement",
-            "The Evaluation Agent will review "
-            "the original material and provide "
-            "feedback for improvement."
-        )
+            if version:
+                st.markdown(version["lesson"])
+            else:
+                empty_state(
+                    "◎",
+                    "Nothing here yet",
+                    "Run a learning session from the Overview page."
+                )
 
 
 # ==========================================
@@ -934,13 +1000,65 @@ elif page == "Research Analytics":
         "Single-Agent vs. Multi-Agent"
     )
 
-    empty_state(
-        "⇄",
-        "Research experiments pending",
-        "Comparative accuracy, coverage, quiz "
-        "quality and execution-time results "
-        "will appear after controlled experiments."
-    )
+    rows = []
+
+    for label, filename in (
+        ("Single agent", "baseline_results.json"),
+        ("Multi-agent (refined)", "multi_agent_results.json")
+    ):
+
+        path = Path(__file__).parent / "results" / filename
+
+        if not path.exists():
+            continue
+
+        runs = [
+            r for r in json.loads(path.read_text(encoding="utf-8"))["runs"]
+            if r["status"] == "ok"
+        ]
+
+        if not runs:
+            continue
+
+        # Baseline records are flat; multi-agent records nest "refined".
+        content = [r.get("refined") or r for r in runs]
+
+        rows.append({
+            "System": label,
+            "Topics": len(runs),
+            "Lesson coverage %": round(sum(
+                c["lesson_keyword_coverage"]["coverage"] for c in content
+            ) / len(runs), 1),
+            "Quiz coverage %": round(sum(
+                c["quiz_keyword_coverage"]["coverage"] for c in content
+            ) / len(runs), 1),
+            "Seconds per topic": round(
+                sum(r["execution_time"] for r in runs) / len(runs), 1),
+            "API calls per topic": round(
+                sum(r["api_calls"] for r in runs) / len(runs), 2)
+        })
+
+    if rows:
+
+        st.dataframe(
+            pd.DataFrame(rows),
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.caption(
+            "Coverage is keyword matching against data/topics.json. "
+            "It does not measure factual accuracy. Compare systems "
+            "only when both cover the same topics."
+        )
+
+    else:
+
+        empty_state(
+            "⇄",
+            "Research experiments pending",
+            "Run the experiment scripts to see results here."
+        )
 
 
 # ==========================================

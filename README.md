@@ -98,12 +98,12 @@ flowchart TD
 | Downloadable study materials | Implemented |
 | Session performance analytics | Implemented |
 | Searchable session library | Implemented |
-| Quiz Agent (5 validated MCQs per lesson) | Implemented (UI integration pending) |
-| AI-generated flashcards | Implemented (UI integration pending) |
+| Quiz Agent (5 validated MCQs per lesson) | Implemented |
+| AI-generated flashcards | Implemented |
 | 20-topic evaluation dataset | Implemented |
 | Single-agent baseline | Implemented |
-| Agent feedback and refinement | In development |
-| Comparative research dashboard | In development |
+| Agent feedback and refinement | Implemented (one cycle) |
+| Comparative research dashboard | Implemented (shows saved results) |
 
 ## Technology Stack
 
@@ -229,8 +229,17 @@ Results are saved to `results/baseline_results.json`.
 ### 9. Run the offline tests (no API key needed)
 
 ```bash
-python -m unittest tests.test_member1 -v
+python -m unittest tests.test_member1 tests.test_pipeline -v
 ```
+
+### 10. Run the multi-agent experiment
+
+```bash
+python -m evaluation.run_multi_agent --limit 2   # quick test
+python -m evaluation.run_multi_agent             # all 20 topics
+```
+
+Results are saved to `results/multi_agent_results.json`.
 
 ## Research Methodology
 
@@ -334,13 +343,10 @@ documentation, and the final research report.
 
 ## Current Development Status
 
-The application foundation, Teaching Agent, Quiz Agent,
-evaluation dataset and single-agent baseline have been
-implemented.
-
-The Evaluation Agent, agent feedback loop, website
-integration of quizzes and flashcards, and comparative
-experiments are currently under development.
+The Teaching, Quiz and Evaluation Agents are connected in
+`pipeline.py` with one refinement cycle, and quizzes, flashcards
+and scores are shown on the website. The multi-agent experiment
+and independent grading are still pending.
 
 ## Limitations
 
