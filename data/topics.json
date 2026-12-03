@@ -1,0 +1,415 @@
+{
+  "name": "StudyMate AI Evaluation Dataset",
+  "version": "1.0",
+  "description": "20 academic topics with reference answers, key concepts and key facts, used to compare the single-agent baseline with the multi-agent system. key_concepts[].keywords are lowercase phrases for automatic topic-coverage checks: a concept counts as covered if any of its keywords appears in the generated text. key_facts are short, verifiable statements for factual-accuracy checks.",
+  "levels": ["Beginner", "Intermediate", "Advanced"],
+  "topics": [
+    {
+      "id": "T01",
+      "topic": "Breadth-First Search and Depth-First Search",
+      "domain": "Artificial Intelligence",
+      "level": "Beginner",
+      "reference_answer": "Breadth-first search (BFS) explores a graph level by level using a FIFO queue, so it finds the shortest path in terms of number of edges when all edges have equal cost. Depth-first search (DFS) follows one branch as deep as possible before backtracking, using a LIFO stack or recursion. Both run in O(V + E) time on an adjacency list. BFS can use a lot of memory because it stores a whole frontier level, while DFS uses memory proportional to the depth of the search but is not guaranteed to find the shortest path.",
+      "key_concepts": [
+        {"concept": "Queue for BFS", "keywords": ["queue", "fifo"]},
+        {"concept": "Stack or recursion for DFS", "keywords": ["stack", "lifo", "recursion", "recursive"]},
+        {"concept": "Shortest path in unweighted graphs", "keywords": ["shortest path", "fewest edges", "minimum number of edges"]},
+        {"concept": "Time complexity O(V + E)", "keywords": ["o(v + e)", "o(v+e)", "o(|v| + |e|)"]},
+        {"concept": "Backtracking", "keywords": ["backtrack"]},
+        {"concept": "Visited set to avoid revisiting nodes", "keywords": ["visited", "explored set", "closed set"]}
+      ],
+      "key_facts": [
+        "BFS finds a shortest path by edge count in an unweighted graph.",
+        "DFS is not guaranteed to find a shortest path.",
+        "Both BFS and DFS run in O(V + E) time with an adjacency list."
+      ]
+    },
+    {
+      "id": "T02",
+      "topic": "A* Search",
+      "domain": "Artificial Intelligence",
+      "level": "Intermediate",
+      "reference_answer": "A* is a best-first search that expands the node with the lowest f(n) = g(n) + h(n), where g(n) is the cost from the start to n and h(n) is a heuristic estimate of the cost from n to the goal. If the heuristic is admissible (never overestimates the true cost), A* tree search is optimal; with a consistent (monotone) heuristic, A* graph search is also optimal and never needs to reopen nodes. A better-informed heuristic expands fewer nodes. With h(n) = 0, A* behaves like uniform-cost search (Dijkstra's algorithm).",
+      "key_concepts": [
+        {"concept": "Evaluation function f = g + h", "keywords": ["f(n) = g(n) + h(n)", "g(n) + h(n)", "f = g + h", "g + h"]},
+        {"concept": "Heuristic function", "keywords": ["heuristic"]},
+        {"concept": "Admissibility", "keywords": ["admissible", "never overestimate", "never overestimates"]},
+        {"concept": "Consistency", "keywords": ["consistent", "monotone", "monotonic"]},
+        {"concept": "Optimality", "keywords": ["optimal"]},
+        {"concept": "Relation to Dijkstra or uniform-cost search", "keywords": ["dijkstra", "uniform-cost", "uniform cost"]}
+      ],
+      "key_facts": [
+        "A* expands the node with the smallest g(n) + h(n).",
+        "An admissible heuristic never overestimates the true cost to the goal.",
+        "A* with h(n) = 0 is equivalent to uniform-cost search."
+      ]
+    },
+    {
+      "id": "T03",
+      "topic": "Minimax and Alpha-Beta Pruning",
+      "domain": "Artificial Intelligence",
+      "level": "Advanced",
+      "reference_answer": "Minimax chooses moves in two-player, zero-sum games with perfect information by assuming the MAX player maximizes and the MIN player minimizes the utility, recursively backing up values from terminal or depth-limited states scored by an evaluation function. Alpha-beta pruning keeps two bounds: alpha, the best value MAX can guarantee so far, and beta, the best value MIN can guarantee so far, and stops exploring a branch when alpha is greater than or equal to beta. Pruning returns the same decision as plain minimax. With perfect move ordering it examines about O(b^(d/2)) nodes instead of O(b^d), which roughly doubles the searchable depth.",
+      "key_concepts": [
+        {"concept": "MAX and MIN players", "keywords": ["max player", "min player", "maximizing player", "minimizing player", "maximizer", "minimizer"]},
+        {"concept": "Zero-sum game", "keywords": ["zero-sum", "zero sum"]},
+        {"concept": "Alpha and beta bounds", "keywords": ["alpha", "beta"]},
+        {"concept": "Pruning does not change the result", "keywords": ["same result", "same decision", "same value", "does not affect the final", "does not change the"]},
+        {"concept": "Move ordering", "keywords": ["move ordering", "ordering"]},
+        {"concept": "Evaluation function for depth-limited search", "keywords": ["evaluation function", "heuristic evaluation", "depth limit", "depth-limited"]}
+      ],
+      "key_facts": [
+        "Alpha-beta pruning returns the same move as plain minimax.",
+        "A branch is pruned when alpha is greater than or equal to beta.",
+        "With perfect move ordering alpha-beta examines about O(b^(d/2)) nodes."
+      ]
+    },
+    {
+      "id": "T04",
+      "topic": "Supervised vs Unsupervised Learning",
+      "domain": "Machine Learning",
+      "level": "Beginner",
+      "reference_answer": "Supervised learning trains a model on labeled examples, input and correct output pairs, so it can predict outputs for new inputs; the two main tasks are classification (discrete labels) and regression (continuous values). Unsupervised learning works with unlabeled data and looks for structure, such as clusters (k-means) or lower-dimensional representations (PCA). Supervised models are evaluated against held-out labels, while unsupervised results are harder to evaluate because there is no ground truth. Semi-supervised learning combines a small labeled set with a large unlabeled set.",
+      "key_concepts": [
+        {"concept": "Labeled data", "keywords": ["labeled", "labelled", "labels"]},
+        {"concept": "Classification", "keywords": ["classification"]},
+        {"concept": "Regression", "keywords": ["regression"]},
+        {"concept": "Unlabeled data", "keywords": ["unlabeled", "unlabelled", "without labels", "no labels"]},
+        {"concept": "Clustering", "keywords": ["clustering", "cluster", "k-means"]},
+        {"concept": "Dimensionality reduction", "keywords": ["dimensionality reduction", "pca", "principal component"]}
+      ],
+      "key_facts": [
+        "Supervised learning requires labeled training data.",
+        "Classification predicts discrete labels and regression predicts continuous values.",
+        "Clustering is an unsupervised learning task."
+      ]
+    },
+    {
+      "id": "T05",
+      "topic": "Linear Regression",
+      "domain": "Machine Learning",
+      "level": "Beginner",
+      "reference_answer": "Linear regression models a continuous target as a weighted sum of input features plus a bias (intercept), y = w^T x + b. The weights are usually chosen to minimize the mean squared error (least squares) between predictions and true values. The solution can be computed in closed form with the normal equation, w = (X^T X)^(-1) X^T y, or found iteratively with gradient descent. Key assumptions include a linear relationship and independent errors with constant variance. Model fit is often summarized with R-squared, and regularized versions include ridge (L2) and lasso (L1) regression.",
+      "key_concepts": [
+        {"concept": "Weights and intercept", "keywords": ["intercept", "bias", "slope", "coefficient", "weight"]},
+        {"concept": "Mean squared error / least squares", "keywords": ["mean squared error", "mse", "least squares", "sum of squared"]},
+        {"concept": "Normal equation (closed form)", "keywords": ["normal equation", "closed-form", "closed form"]},
+        {"concept": "Gradient descent", "keywords": ["gradient descent"]},
+        {"concept": "Linearity and other assumptions", "keywords": ["assumption", "linear relationship", "homoscedasticity", "constant variance"]},
+        {"concept": "R-squared", "keywords": ["r-squared", "r squared", "r^2", "r²", "coefficient of determination"]}
+      ],
+      "key_facts": [
+        "Ordinary least squares minimizes the sum of squared residuals.",
+        "The normal equation gives w = (X^T X)^(-1) X^T y when X^T X is invertible.",
+        "Linear regression predicts a continuous value."
+      ]
+    },
+    {
+      "id": "T06",
+      "topic": "Logistic Regression",
+      "domain": "Machine Learning",
+      "level": "Intermediate",
+      "reference_answer": "Logistic regression is a classification model that passes a linear combination of features through the sigmoid function, sigma(z) = 1 / (1 + e^(-z)), to produce a probability between 0 and 1. A class is predicted by thresholding that probability, commonly at 0.5, which gives a linear decision boundary. The model is trained by maximizing the likelihood, equivalently minimizing binary cross-entropy (log loss), which is convex, usually with gradient descent since there is no closed-form solution. The coefficients are interpreted as changes in log-odds, and the softmax function generalizes the model to multiple classes.",
+      "key_concepts": [
+        {"concept": "Sigmoid function", "keywords": ["sigmoid", "logistic function"]},
+        {"concept": "Probability output", "keywords": ["probability", "probabilities"]},
+        {"concept": "Decision boundary and threshold", "keywords": ["decision boundary", "threshold"]},
+        {"concept": "Cross-entropy / log loss", "keywords": ["cross-entropy", "cross entropy", "log loss", "log-loss", "maximum likelihood"]},
+        {"concept": "Log-odds", "keywords": ["log-odds", "log odds", "logit", "odds"]},
+        {"concept": "Softmax for multiclass", "keywords": ["softmax", "multinomial", "multiclass", "multi-class"]}
+      ],
+      "key_facts": [
+        "Logistic regression is used for classification, not continuous-value prediction.",
+        "The sigmoid maps any real number to the interval (0, 1).",
+        "Binary cross-entropy loss for logistic regression is convex in the weights."
+      ]
+    },
+    {
+      "id": "T07",
+      "topic": "Bias-Variance Tradeoff",
+      "domain": "Machine Learning",
+      "level": "Intermediate",
+      "reference_answer": "For squared-error loss, expected test error decomposes into squared bias, variance, and irreducible noise. Bias is error from overly simple assumptions and leads to underfitting; variance is sensitivity to the particular training set and leads to overfitting. Increasing model complexity usually lowers bias and raises variance, so test error often follows a U-shaped curve. Variance can be reduced with more training data, regularization, or ensembling such as bagging, while bias can be reduced with more expressive models or better features.",
+      "key_concepts": [
+        {"concept": "Bias", "keywords": ["bias"]},
+        {"concept": "Variance", "keywords": ["variance"]},
+        {"concept": "Irreducible error", "keywords": ["irreducible", "noise"]},
+        {"concept": "Underfitting", "keywords": ["underfitting", "underfit"]},
+        {"concept": "Overfitting", "keywords": ["overfitting", "overfit"]},
+        {"concept": "Model complexity", "keywords": ["complexity", "complex model", "flexibility"]},
+        {"concept": "Regularization or ensembling as remedies", "keywords": ["regularization", "regularisation", "bagging", "ensemble", "more data"]}
+      ],
+      "key_facts": [
+        "Expected squared error equals bias squared plus variance plus irreducible error.",
+        "High bias is associated with underfitting and high variance with overfitting.",
+        "Bagging mainly reduces variance."
+      ]
+    },
+    {
+      "id": "T08",
+      "topic": "Decision Trees",
+      "domain": "Machine Learning",
+      "level": "Beginner",
+      "reference_answer": "A decision tree predicts by asking a sequence of feature-based questions, moving from the root through internal nodes to a leaf that gives the prediction. Trees are built greedily: at each node the split that most reduces impurity is chosen, measured by Gini impurity or entropy (information gain) for classification and by variance for regression. Deep trees easily overfit, so they are limited with a maximum depth, a minimum number of samples per leaf, or pruning. Trees are easy to interpret and are the building blocks of random forests and gradient boosting.",
+      "key_concepts": [
+        {"concept": "Root, internal nodes and leaves", "keywords": ["root", "leaf", "leaves", "node"]},
+        {"concept": "Splitting on features", "keywords": ["split", "splitting"]},
+        {"concept": "Impurity measures", "keywords": ["gini", "entropy", "information gain", "impurity"]},
+        {"concept": "Overfitting", "keywords": ["overfitting", "overfit"]},
+        {"concept": "Pruning and depth limits", "keywords": ["pruning", "prune", "max depth", "maximum depth"]},
+        {"concept": "Interpretability", "keywords": ["interpretable", "interpretability", "easy to understand", "explainable"]}
+      ],
+      "key_facts": [
+        "Decision trees choose splits greedily using measures such as Gini impurity or information gain.",
+        "Unrestricted decision trees tend to overfit.",
+        "A random forest is an ensemble of decision trees."
+      ]
+    },
+    {
+      "id": "T09",
+      "topic": "Support Vector Machines",
+      "domain": "Machine Learning",
+      "level": "Advanced",
+      "reference_answer": "A support vector machine finds the separating hyperplane that maximizes the margin, the distance to the closest training points, which are called support vectors. The hard-margin SVM requires perfect separation, while the soft-margin SVM introduces slack variables and a penalty parameter C that trades margin width against training errors; this is equivalent to minimizing hinge loss with L2 regularization. The kernel trick replaces inner products with a kernel function such as polynomial or RBF, allowing non-linear decision boundaries without explicitly computing the high-dimensional feature map. Only the support vectors determine the final decision boundary.",
+      "key_concepts": [
+        {"concept": "Maximum margin hyperplane", "keywords": ["margin", "hyperplane"]},
+        {"concept": "Support vectors", "keywords": ["support vector"]},
+        {"concept": "Soft margin and slack", "keywords": ["soft margin", "soft-margin", "slack"]},
+        {"concept": "Regularization parameter C", "keywords": ["parameter c", "c parameter", "penalty parameter", "regularization parameter", "value of c"]},
+        {"concept": "Kernel trick", "keywords": ["kernel"]},
+        {"concept": "Hinge loss", "keywords": ["hinge"]}
+      ],
+      "key_facts": [
+        "An SVM chooses the hyperplane with the largest margin.",
+        "Only the support vectors determine the SVM decision boundary.",
+        "A larger C penalizes training errors more and tends to give a narrower margin."
+      ]
+    },
+    {
+      "id": "T10",
+      "topic": "Neural Networks and Backpropagation",
+      "domain": "Machine Learning",
+      "level": "Advanced",
+      "reference_answer": "A feedforward neural network stacks layers of neurons, each computing a weighted sum of its inputs plus a bias followed by a non-linear activation such as ReLU or sigmoid; without non-linearities the whole network would collapse into a single linear map. Training minimizes a loss function with gradient-based optimization. Backpropagation computes the gradient of the loss with respect to every weight efficiently by applying the chain rule backward from the output layer, reusing intermediate results from the forward pass. Practical issues include vanishing and exploding gradients, choosing the learning rate, and overfitting, handled with techniques like ReLU, careful initialization, dropout, and weight decay.",
+      "key_concepts": [
+        {"concept": "Layers, weights and biases", "keywords": ["layer", "weights", "bias"]},
+        {"concept": "Activation functions", "keywords": ["activation", "relu", "sigmoid", "tanh"]},
+        {"concept": "Forward pass", "keywords": ["forward pass", "forward propagation", "feedforward", "feed-forward"]},
+        {"concept": "Chain rule", "keywords": ["chain rule"]},
+        {"concept": "Gradient descent and learning rate", "keywords": ["gradient descent", "learning rate", "optimizer"]},
+        {"concept": "Vanishing or exploding gradients", "keywords": ["vanishing gradient", "exploding gradient", "vanishing", "exploding"]}
+      ],
+      "key_facts": [
+        "Backpropagation computes gradients using the chain rule.",
+        "A network with only linear activations is equivalent to a single linear transformation.",
+        "Backpropagation computes gradients; an optimizer such as gradient descent uses them to update weights."
+      ]
+    },
+    {
+      "id": "T11",
+      "topic": "K-Means Clustering",
+      "domain": "Machine Learning",
+      "level": "Intermediate",
+      "reference_answer": "K-means partitions data into k clusters by alternating two steps: assign each point to its nearest centroid, then move each centroid to the mean of the points assigned to it. Each iteration does not increase the within-cluster sum of squared distances (inertia), so the algorithm converges, but only to a local optimum that depends on initialization; k-means++ initialization and multiple restarts help. The number of clusters k must be chosen in advance, for example with the elbow method or silhouette score. K-means works best with roughly spherical, similarly sized clusters and is sensitive to feature scaling and outliers.",
+      "key_concepts": [
+        {"concept": "Centroids", "keywords": ["centroid"]},
+        {"concept": "Assignment and update steps", "keywords": ["assign", "assignment step", "update step", "recompute"]},
+        {"concept": "Within-cluster sum of squares", "keywords": ["sum of squared", "inertia", "within-cluster", "wcss"]},
+        {"concept": "Initialization and local optima", "keywords": ["k-means++", "initialization", "initialisation", "local optimum", "local minimum", "local minima"]},
+        {"concept": "Choosing k", "keywords": ["elbow", "silhouette"]},
+        {"concept": "Feature scaling and limitations", "keywords": ["scaling", "spherical", "outlier", "normalize", "standardize"]}
+      ],
+      "key_facts": [
+        "K-means requires the number of clusters k to be specified in advance.",
+        "K-means converges but may reach only a local optimum.",
+        "K-means is an unsupervised learning algorithm."
+      ]
+    },
+    {
+      "id": "T12",
+      "topic": "Principal Component Analysis",
+      "domain": "Data Science",
+      "level": "Advanced",
+      "reference_answer": "Principal component analysis (PCA) is a linear dimensionality reduction method that projects data onto orthogonal directions of maximum variance. After centering the data, the principal components are the eigenvectors of the covariance matrix, ordered by their eigenvalues, which equal the variance captured along each component; in practice they are often computed with the singular value decomposition. Keeping the top k components preserves as much variance as possible for a k-dimensional linear projection, and the explained variance ratio guides the choice of k. Features should usually be standardized first, and PCA cannot capture non-linear structure.",
+      "key_concepts": [
+        {"concept": "Dimensionality reduction", "keywords": ["dimensionality reduction", "reduce the number of dimensions", "reduce dimensions", "fewer dimensions"]},
+        {"concept": "Maximum variance directions", "keywords": ["variance"]},
+        {"concept": "Eigenvectors and eigenvalues of the covariance matrix", "keywords": ["eigenvector", "eigenvalue", "covariance matrix"]},
+        {"concept": "Orthogonal components", "keywords": ["orthogonal", "uncorrelated"]},
+        {"concept": "Centering or standardizing data", "keywords": ["center", "centre", "mean-center", "standardize", "standardise", "scaling"]},
+        {"concept": "Explained variance and choosing k", "keywords": ["explained variance", "scree"]},
+        {"concept": "Singular value decomposition", "keywords": ["svd", "singular value decomposition"]}
+      ],
+      "key_facts": [
+        "Principal components are orthogonal to each other.",
+        "Each principal component's eigenvalue equals the variance of the data along that component.",
+        "PCA is a linear method."
+      ]
+    },
+    {
+      "id": "T13",
+      "topic": "Markov Decision Processes",
+      "domain": "Reinforcement Learning",
+      "level": "Intermediate",
+      "reference_answer": "A Markov decision process (MDP) formalizes sequential decision making with a set of states, a set of actions, a transition function P(s' | s, a), a reward function, and a discount factor gamma between 0 and 1. The Markov property says the next state depends only on the current state and action, not on earlier history. A policy maps states to actions, and the goal is to maximize expected discounted return. Value functions V(s) and Q(s, a) satisfy the Bellman equations, and when the model is known, an optimal policy can be found with dynamic programming methods such as value iteration and policy iteration.",
+      "key_concepts": [
+        {"concept": "States and actions", "keywords": ["state", "action"]},
+        {"concept": "Transition probabilities", "keywords": ["transition"]},
+        {"concept": "Rewards and discount factor", "keywords": ["reward", "discount", "gamma", "γ"]},
+        {"concept": "Markov property", "keywords": ["markov property", "memoryless", "depends only on the current"]},
+        {"concept": "Policy", "keywords": ["policy"]},
+        {"concept": "Bellman equation and value functions", "keywords": ["bellman", "value function", "v(s)", "q(s, a)", "q(s,a)"]},
+        {"concept": "Value or policy iteration", "keywords": ["value iteration", "policy iteration"]}
+      ],
+      "key_facts": [
+        "Under the Markov property the next state depends only on the current state and action.",
+        "The discount factor gamma lies between 0 and 1.",
+        "Value iteration and policy iteration require a known model of the MDP."
+      ]
+    },
+    {
+      "id": "T14",
+      "topic": "Q-Learning",
+      "domain": "Reinforcement Learning",
+      "level": "Advanced",
+      "reference_answer": "Q-learning is a model-free, off-policy temporal-difference algorithm that learns the optimal action-value function Q*(s, a). After taking action a in state s and observing reward r and next state s', it updates Q(s, a) <- Q(s, a) + alpha [r + gamma max_a' Q(s', a') - Q(s, a)], where alpha is the learning rate and gamma is the discount factor. It is off-policy because the update uses the greedy max over next actions while the agent may behave with an exploratory policy such as epsilon-greedy. In the tabular case it converges to Q* if every state-action pair is visited infinitely often and the learning rate decays appropriately. Deep Q-networks (DQN) approximate Q with a neural network, using experience replay and a target network for stability.",
+      "key_concepts": [
+        {"concept": "Action-value function Q(s, a)", "keywords": ["q-value", "q value", "action-value", "action value", "q(s, a)", "q(s,a)"]},
+        {"concept": "Update rule / temporal difference", "keywords": ["temporal difference", "td error", "td target", "update rule"]},
+        {"concept": "Model-free", "keywords": ["model-free", "model free"]},
+        {"concept": "Off-policy", "keywords": ["off-policy", "off policy"]},
+        {"concept": "Epsilon-greedy exploration", "keywords": ["epsilon-greedy", "epsilon greedy", "ε-greedy", "exploration"]},
+        {"concept": "Learning rate and discount factor", "keywords": ["learning rate", "alpha", "α", "discount", "gamma", "γ"]},
+        {"concept": "Deep Q-networks", "keywords": ["dqn", "deep q", "experience replay", "target network"]}
+      ],
+      "key_facts": [
+        "Q-learning is an off-policy algorithm.",
+        "The Q-learning target uses the maximum Q-value over next actions.",
+        "Q-learning does not require a model of the environment's transition probabilities."
+      ]
+    },
+    {
+      "id": "T15",
+      "topic": "Exploration vs Exploitation",
+      "domain": "Reinforcement Learning",
+      "level": "Beginner",
+      "reference_answer": "An agent that learns from interaction must balance exploitation, choosing the action that currently looks best, with exploration, trying other actions to gather information that might reveal something better. Pure exploitation can lock in a suboptimal choice, while pure exploration wastes reward. The multi-armed bandit problem is the classic setting for studying this tradeoff. Common strategies include epsilon-greedy (act randomly with probability epsilon, often decayed over time), upper confidence bound (UCB) methods that favor uncertain actions, and Thompson sampling. Performance is often measured by regret, the reward lost compared with always choosing the best action.",
+      "key_concepts": [
+        {"concept": "Exploration", "keywords": ["exploration", "explore"]},
+        {"concept": "Exploitation", "keywords": ["exploitation", "exploit"]},
+        {"concept": "Multi-armed bandit", "keywords": ["bandit"]},
+        {"concept": "Epsilon-greedy", "keywords": ["epsilon-greedy", "epsilon greedy", "ε-greedy", "epsilon"]},
+        {"concept": "Upper confidence bound or Thompson sampling", "keywords": ["upper confidence bound", "ucb", "thompson"]},
+        {"concept": "Regret", "keywords": ["regret"]}
+      ],
+      "key_facts": [
+        "Epsilon-greedy picks a random action with probability epsilon and the best-known action otherwise.",
+        "Always exploiting can cause an agent to miss better actions.",
+        "The multi-armed bandit is a standard model of the exploration-exploitation tradeoff."
+      ]
+    },
+    {
+      "id": "T16",
+      "topic": "Big-O Notation",
+      "domain": "Computer Science",
+      "level": "Beginner",
+      "reference_answer": "Big-O notation describes an upper bound on how an algorithm's running time or memory grows as the input size n grows, ignoring constant factors and lower-order terms. Common classes from fastest to slowest growth are O(1), O(log n), O(n), O(n log n), O(n^2), and O(2^n); for example, binary search on a sorted array is O(log n) and merge sort is O(n log n). Big-O is usually stated for the worst case, while Big-Omega gives a lower bound and Big-Theta a tight bound. Space complexity uses the same notation for memory usage.",
+      "key_concepts": [
+        {"concept": "Growth with input size n", "keywords": ["input size", "grows", "growth rate"]},
+        {"concept": "Upper bound", "keywords": ["upper bound"]},
+        {"concept": "Dropping constants and lower-order terms", "keywords": ["constant factor", "constants", "lower-order", "lower order", "dominant term"]},
+        {"concept": "Common complexity classes", "keywords": ["o(1)", "o(log n)", "o(n log n)", "o(n^2)", "o(n²)"]},
+        {"concept": "Worst, best and average case", "keywords": ["worst case", "worst-case", "average case", "best case"]},
+        {"concept": "Big-Omega and Big-Theta", "keywords": ["omega", "theta", "ω", "θ"]},
+        {"concept": "Space complexity", "keywords": ["space complexity", "memory"]}
+      ],
+      "key_facts": [
+        "Big-O ignores constant factors and lower-order terms.",
+        "Binary search on a sorted array runs in O(log n) time.",
+        "Merge sort runs in O(n log n) time."
+      ]
+    },
+    {
+      "id": "T17",
+      "topic": "Dynamic Programming",
+      "domain": "Computer Science",
+      "level": "Intermediate",
+      "reference_answer": "Dynamic programming solves problems that have optimal substructure (an optimal solution is built from optimal solutions to subproblems) and overlapping subproblems (the same subproblems recur). Instead of recomputing subproblems, it stores their results, either top-down with memoization (recursion plus a cache) or bottom-up with tabulation (filling a table in dependency order). This can turn exponential algorithms into polynomial ones; for example, naive recursive Fibonacci takes exponential time while the DP version takes O(n). Classic examples include the knapsack problem, longest common subsequence, edit distance, and shortest paths with Bellman-Ford.",
+      "key_concepts": [
+        {"concept": "Optimal substructure", "keywords": ["optimal substructure"]},
+        {"concept": "Overlapping subproblems", "keywords": ["overlapping subproblem", "overlapping sub-problem"]},
+        {"concept": "Memoization (top-down)", "keywords": ["memoization", "memoisation", "memoize", "top-down", "top down"]},
+        {"concept": "Tabulation (bottom-up)", "keywords": ["tabulation", "bottom-up", "bottom up", "table"]},
+        {"concept": "Fibonacci example", "keywords": ["fibonacci"]},
+        {"concept": "Classic problems", "keywords": ["knapsack", "longest common subsequence", "edit distance", "bellman-ford", "coin change"]}
+      ],
+      "key_facts": [
+        "Dynamic programming requires optimal substructure and overlapping subproblems.",
+        "Memoization is top-down and tabulation is bottom-up.",
+        "Computing the nth Fibonacci number with dynamic programming takes O(n) time."
+      ]
+    },
+    {
+      "id": "T18",
+      "topic": "Bayes' Theorem",
+      "domain": "Mathematics",
+      "level": "Intermediate",
+      "reference_answer": "Bayes' theorem states that P(A | B) = P(B | A) P(A) / P(B), which updates a prior belief P(A) into a posterior P(A | B) after observing evidence B, using the likelihood P(B | A). The denominator P(B) can be expanded with the law of total probability. A classic example is medical testing: when a disease is rare, even an accurate test can produce mostly false positives, because the low prior (base rate) dominates; ignoring it is called the base rate fallacy. Bayes' theorem is the foundation of Bayesian inference and of classifiers such as naive Bayes.",
+      "key_concepts": [
+        {"concept": "Formula P(A|B) = P(B|A)P(A)/P(B)", "keywords": ["p(a|b)", "p(a | b)", "p(b|a)", "p(b | a)"]},
+        {"concept": "Prior", "keywords": ["prior"]},
+        {"concept": "Likelihood", "keywords": ["likelihood"]},
+        {"concept": "Posterior", "keywords": ["posterior"]},
+        {"concept": "Law of total probability / evidence", "keywords": ["total probability", "evidence", "marginal"]},
+        {"concept": "Base rate fallacy or medical test example", "keywords": ["base rate", "false positive", "medical test", "disease"]},
+        {"concept": "Naive Bayes", "keywords": ["naive bayes", "naïve bayes"]}
+      ],
+      "key_facts": [
+        "Bayes' theorem is P(A | B) = P(B | A) P(A) / P(B).",
+        "For a rare disease, a positive result from an accurate test can still have a low probability of disease.",
+        "The posterior is proportional to the likelihood times the prior."
+      ]
+    },
+    {
+      "id": "T19",
+      "topic": "Gradient Descent",
+      "domain": "Mathematics",
+      "level": "Intermediate",
+      "reference_answer": "Gradient descent minimizes a differentiable function by repeatedly stepping in the direction of the negative gradient: theta <- theta - eta * grad L(theta), where eta is the learning rate. A learning rate that is too large can overshoot or diverge, and one that is too small converges slowly. Batch gradient descent uses the whole dataset per step, stochastic gradient descent (SGD) uses one example, and mini-batch gradient descent uses small batches, trading gradient accuracy for speed. For convex functions with a suitable learning rate it reaches the global minimum, while for non-convex functions such as neural network losses it may stop at local minima or saddle points. Variants such as momentum and Adam speed up convergence.",
+      "key_concepts": [
+        {"concept": "Negative gradient direction", "keywords": ["negative gradient", "opposite direction of the gradient", "opposite to the gradient", "steepest descent"]},
+        {"concept": "Learning rate", "keywords": ["learning rate", "step size"]},
+        {"concept": "Batch, stochastic and mini-batch", "keywords": ["stochastic", "sgd", "mini-batch", "minibatch", "batch gradient"]},
+        {"concept": "Convergence and divergence", "keywords": ["converge", "diverge", "overshoot"]},
+        {"concept": "Local minima and convexity", "keywords": ["local minim", "global minim", "convex", "saddle point"]},
+        {"concept": "Momentum or Adam", "keywords": ["momentum", "adam", "rmsprop"]}
+      ],
+      "key_facts": [
+        "Gradient descent updates parameters in the direction of the negative gradient.",
+        "Too large a learning rate can cause gradient descent to diverge.",
+        "For a convex function, gradient descent with a suitable learning rate converges to the global minimum."
+      ]
+    },
+    {
+      "id": "T20",
+      "topic": "Overfitting and Cross-Validation",
+      "domain": "Data Science",
+      "level": "Beginner",
+      "reference_answer": "Overfitting happens when a model learns noise and details specific to the training data, so it scores well on training data but poorly on new data; underfitting is when the model is too simple to capture the pattern. To estimate performance on unseen data, data is split into training, validation, and test sets. K-fold cross-validation splits the data into k folds, trains on k - 1 folds and validates on the remaining one, repeats this k times, and averages the scores, giving a more reliable estimate and using the data efficiently. Overfitting can be reduced with more data, simpler models, regularization, early stopping, or dropout, and the test set should only be used once at the end to avoid data leakage.",
+      "key_concepts": [
+        {"concept": "Overfitting", "keywords": ["overfitting", "overfit"]},
+        {"concept": "Underfitting", "keywords": ["underfitting", "underfit"]},
+        {"concept": "Train, validation and test split", "keywords": ["training set", "validation set", "test set", "train/test", "held-out", "holdout"]},
+        {"concept": "K-fold cross-validation", "keywords": ["k-fold", "k fold", "folds"]},
+        {"concept": "Generalization", "keywords": ["generaliz", "generalis", "unseen data", "new data"]},
+        {"concept": "Remedies such as regularization", "keywords": ["regularization", "regularisation", "early stopping", "dropout", "more data"]},
+        {"concept": "Data leakage", "keywords": ["leakage", "data leak"]}
+      ],
+      "key_facts": [
+        "An overfit model performs much better on training data than on unseen data.",
+        "In k-fold cross-validation each fold is used for validation exactly once.",
+        "The test set should not be used for model selection."
+      ]
+    }
+  ]
+}

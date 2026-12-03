@@ -98,8 +98,10 @@ flowchart TD
 | Downloadable study materials | Implemented |
 | Session performance analytics | Implemented |
 | Searchable session library | Implemented |
-| Interactive quizzes | In development |
-| AI-generated flashcards | In development |
+| Quiz Agent (5 validated MCQs per lesson) | Implemented (UI integration pending) |
+| AI-generated flashcards | Implemented (UI integration pending) |
+| 20-topic evaluation dataset | Implemented |
+| Single-agent baseline | Implemented |
 | Agent feedback and refinement | In development |
 | Comparative research dashboard | In development |
 
@@ -135,8 +137,13 @@ StudyMate-AI/
 │   └── topics.json
 │
 ├── evaluation/
+│   ├── __init__.py
 │   ├── baseline.py
+│   ├── dataset.py
 │   └── evaluate.py
+│
+├── tests/
+│   └── test_member1.py
 │
 ├── results/
 ├── report/
@@ -204,6 +211,27 @@ python main.py
 streamlit run app.py --server.address 0.0.0.0 --server.port 8501
 ```
 
+### 7. Try the Quiz Agent on its own
+
+```bash
+python -m agents.quiz_agent "Gradient Descent" Intermediate
+```
+
+### 8. Run the single-agent baseline
+
+```bash
+python -m evaluation.baseline --limit 3     # quick test
+python -m evaluation.baseline               # all 20 topics
+```
+
+Results are saved to `results/baseline_results.json`.
+
+### 9. Run the offline tests (no API key needed)
+
+```bash
+python -m unittest tests.test_member1 -v
+```
+
 ## Research Methodology
 
 The planned experimental evaluation compares two
@@ -216,6 +244,14 @@ A single AI agent generates educational explanations
 and assessment questions without specialized
 inter-agent feedback.
 
+Implemented in `evaluation/baseline.py`. The baseline
+makes one API call that returns both the study guide and
+the quiz. Its output uses the same format and passes the
+same validation as the multi-agent pipeline, and it uses
+the same model, temperature and answer shuffling, so the
+two systems can be scored with identical metrics. It also
+records execution time and API calls per run.
+
 ### Multi-Agent System
 
 Three specialized agents collaborate to generate,
@@ -223,8 +259,11 @@ assess, review, and refine educational materials.
 
 ### Evaluation Dataset
 
-The planned dataset consists of 20 academic topics
-with reference answers covering areas such as:
+`data/topics.json` contains 20 academic topics
+(7 Beginner, 8 Intermediate, 5 Advanced). Each topic has
+a reference answer, 5 to 7 key concepts with matching
+keywords for automatic coverage checks, and 3 verifiable
+key facts for accuracy checks. Areas covered:
 
 - Artificial Intelligence
 - Machine Learning
@@ -262,10 +301,26 @@ controlled testing is completed.
 
 ### Team Member 2 — Quiz and Dataset Development
 
-- Quiz Agent implementation.
-- Flashcard generation.
-- Evaluation dataset preparation.
-- Single-agent baseline implementation.
+- Quiz Agent implementation (`agents/quiz_agent.py`): five
+  multiple-choice questions and five flashcards per lesson,
+  level-specific prompts, feedback input for refinement,
+  strict output validation, automatic retry with the
+  validation error fed back to the model, and seeded
+  shuffling so correct answers are not always option A.
+- Flashcard generation (part of the Quiz Agent output).
+- Evaluation dataset preparation (`data/topics.json`,
+  `evaluation/dataset.py` with a keyword coverage metric).
+- Single-agent baseline implementation
+  (`evaluation/baseline.py`) with a dataset runner.
+- Automatic wait-and-retry when the API is temporarily busy
+  (503 high demand, 429 rate limit).
+- Offline unit tests with a mocked API (`tests/test_member1.py`).
+
+Integration notes: `quiz_agent()` raises `ValueError` for
+bad inputs and `QuizGenerationError` if no valid quiz is
+produced after 3 attempts. `agents.quiz_agent.LAST_RUN_INFO`
+holds the API call count of the latest run for the
+"Number of API calls" metric.
 
 ### Team Member 3 — Evaluation and Research
 
@@ -279,12 +334,13 @@ documentation, and the final research report.
 
 ## Current Development Status
 
-The initial application foundation and Teaching Agent
-have been implemented.
+The application foundation, Teaching Agent, Quiz Agent,
+evaluation dataset and single-agent baseline have been
+implemented.
 
-Quiz generation, evaluation, agent communication,
-and comparative experiments are currently under
-development.
+The Evaluation Agent, agent feedback loop, website
+integration of quizzes and flashcards, and comparative
+experiments are currently under development.
 
 ## Limitations
 
