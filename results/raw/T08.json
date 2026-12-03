@@ -1,0 +1,393 @@
+{
+  "id": "T08",
+  "topic": "Decision Trees",
+  "level": "Beginner",
+  "baseline": {
+    "lesson": "# Study Guide: Decision Trees\n\n## 1. Introduction\nWelcome to the world of Decision Trees! If you have ever played \"20 Questions\" or used a flowchart to figure out what to have for dinner, you already understand the basic idea behind a decision tree. In machine learning, a decision tree is a popular, intuitive, and powerful supervised learning algorithm used for both classification (predicting a category) and regression (predicting a continuous value). It works by breaking down a complex dataset into simpler rules through a series of hierarchical questions.\n\n## 2. Key Concepts\n- **Root Node**: The very top node of the tree that represents the entire dataset and the first split.\n- **Decision Nodes**: Internal nodes that represent a test or condition on a specific feature (e.g., \"Is temperature above 75°F?\").\n- **Leaf (Terminal) Nodes**: The final endpoints of the tree that hold the actual prediction or output label.\n- **Splitting**: The process of dividing a node into two or more sub-nodes based on a chosen feature and threshold.\n- **Impurity**: A measure of how mixed the data is at a node. Lower impurity means the data is more organized and homogeneous.\n\n## 3. Detailed Explanation\nA decision tree builds a model in the form of a tree structure. It starts at the **root node** by looking at all the available features in the dataset. The algorithm evaluates every feature to determine which one best splits the data into distinct, pure groups. \n\nTo choose the best split mathematically, algorithms use metrics like **Gini Impurity** or **Information Gain** (based on Entropy). The goal at each step is to maximize the separation of classes. For example, if you are trying to predict whether someone will play tennis, a good initial split might be based on whether it is sunny or raining, because that feature cleanly separates the outcomes.\n\nOnce the best feature is selected, the dataset is divided into branches. This process repeats recursively for each branch at every **decision node**. The tree continues to grow deeper until a stopping criterion is met—such as reaching a maximum depth limit, or when all data points in a node belong to the exact same category. At this point, the tree stops growing, and the final outcomes sit at the **leaf nodes**.\n\n## 4. Practical Examples\nImagine you want to predict whether you should go for a run today. You look at three factors: Weather (Sunny, Rainy), Temperature (Hot, Cold), and Wind (High, Low). \n\n1. **Root Node**: The algorithm asks, \"Is it Rainy?\" \n   - If **Yes**, you branch to a leaf node that predicts \"Do not run.\"\n   - If **No**, you move to an internal decision node.\n2. **Decision Node**: The algorithm asks, \"Is the Temperature Hot?\"\n   - If **Yes**, you branch to a leaf node that predicts \"Do not run.\"\n   - If **No**, you move to another decision node.\n3. **Decision Node**: The algorithm asks, \"Is the Wind High?\"\n   - If **Yes**, you predict \"Do not run.\"\n   - If **No**, you predict \"Go for a run.\"\n\nThis sequential questioning results in a clear, highly interpretable decision path.\n\n## 5. Common Misconceptions\n- **Misconception 1: Decision trees can only handle categorical data.** \n  *Reality:* Decision trees can easily handle both numerical (continuous) and categorical data by finding numerical thresholds (e.g., \"age > 30\").\n- **Misconception 2: Deeper trees are always better.** \n  *Reality:* Allowing a tree to grow infinitely deep leads to **overfitting**, where the model memorizes the training data noise instead of learning general patterns, resulting in poor performance on new data.\n- **Misconception 3: A decision tree looks at all features simultaneously at every step.** \n  *Reality:* At any single node, the tree evaluates features individually to find the single best split for that specific step, making it a greedy algorithm.\n\n## 6. Summary\nDecision trees are intuitive flowchart-like structures used for classification and regression tasks. They consist of a root node, internal decision nodes, and terminal leaf nodes. By recursively splitting data based on features that minimize impurity, they create easy-to-interpret prediction rules. While powerful and transparent, care must be taken to control their depth to prevent overfitting and ensure they generalize well to unseen data.",
+    "quiz": {
+      "questions": [
+        {
+          "question": "What is the topmost node of a decision tree called?",
+          "options": [
+            "The root node",
+            "The terminal node",
+            "The branch node",
+            "The leaf node"
+          ],
+          "correct_answer": 0,
+          "explanation": "The root node sits at the very top of a decision tree, representing the entire dataset before any splits occur."
+        },
+        {
+          "question": "What happens at the leaf nodes of a decision tree?",
+          "options": [
+            "The final prediction or output label is given",
+            "Data points are randomly discarded",
+            "Features are evaluated for the next split",
+            "The initial dataset is loaded"
+          ],
+          "correct_answer": 0,
+          "explanation": "Leaf nodes represent the endpoints of the tree where no more splits take place, and the final classification or regression value is provided."
+        },
+        {
+          "question": "Why can letting a decision tree grow infinitely deep cause problems?",
+          "options": [
+            "It causes the model to overfit the training data",
+            "It makes the model unable to process numbers",
+            "It removes the need for any decision nodes",
+            "It reduces the dataset size to zero"
+          ],
+          "correct_answer": 0,
+          "explanation": "Uncontrolled deep growth causes the tree to memorize specific quirks and noise in the training data rather than learning general patterns, leading to overfitting."
+        },
+        {
+          "question": "What mathematical concepts are commonly used to determine the best feature split in a decision tree?",
+          "options": [
+            "Matrix multiplication and transpose",
+            "Gini impurity and information gain",
+            "Mean squared error and calculus",
+            "Linear regression and slope"
+          ],
+          "correct_answer": 1,
+          "explanation": "Algorithms use metrics like Gini impurity and information gain to measure how well a feature separates the data into pure, distinct groups."
+        },
+        {
+          "question": "What type of data can a decision tree process?",
+          "options": [
+            "Only binary true or false data",
+            "Only numerical continuous data",
+            "Both numerical and categorical data",
+            "Only categorical text data"
+          ],
+          "correct_answer": 2,
+          "explanation": "Decision trees are flexible and can handle both categorical categories and continuous numerical values by applying appropriate thresholds."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Root Node",
+          "back": "The top node in a decision tree that represents the entire dataset and the first split."
+        },
+        {
+          "front": "Leaf Node",
+          "back": "The final endpoint of a decision tree branch that holds the predicted output label."
+        },
+        {
+          "front": "Gini Impurity",
+          "back": "A metric used to measure how mixed or impure the data is at a specific node."
+        },
+        {
+          "front": "Overfitting",
+          "back": "A phenomenon where a tree grows too deep, memorizing training noise and failing on new data."
+        },
+        {
+          "front": "Decision Node",
+          "back": "An internal node in the tree that represents a condition or test on a specific feature."
+        }
+      ]
+    },
+    "grade": {
+      "accuracy": 100.0,
+      "coverage": 100.0,
+      "clarity": 100.0,
+      "quiz_correctness": 100.0,
+      "overall": 100.0,
+      "covered_concepts": [
+        "Root, internal nodes and leaves",
+        "Splitting on features",
+        "Impurity measures",
+        "Overfitting",
+        "Pruning and depth limits",
+        "Interpretability"
+      ],
+      "factual_errors": [],
+      "incorrect_questions": [],
+      "keyword_coverage": 100.0
+    }
+  },
+  "multi_agent": {
+    "initial": {
+      "lesson": "# 🌳 Study Guide: Decision Trees (Beginner Level)\n\nWelcome to StudyMate AI! I am your Teaching Agent, and today we are going to explore **Decision Trees**. Don't worry if you are completely new to this—we will break it down step-by-step using everyday logic and clear examples.\n\n---\n\n## 1. Introduction\nImagine you are trying to decide whether to go outside to play soccer. You might ask yourself a series of questions:\n* *Is it raining?* If yes, stay inside. If no, move to the next question.\n* *Is it too windy?* If yes, maybe play a game inside. If no, go play soccer!\n\nCongratulations! You have just used a **Decision Tree**. \n\nIn machine learning and data science, a **Decision Tree** is a flowchart-like model that helps computers make decisions or predictions by splitting data based on certain questions. It mimics how humans make choices in real life.\n\n---\n\n## 2. Key Concepts\nBefore we dive deeper, let's learn the anatomy of a Decision Tree. Think of it like an upside-down tree:\n\n* **Root Node:** The very top question of the tree. It represents the *entire* dataset and the first big decision to make.\n* **Branches:** The lines connecting the nodes. They represent the answers or choices (e.g., \"Yes\", \"No\", \"Sunny\", \"Rainy\").\n* **Internal Nodes:** The intermediate questions asked after the root node.\n* **Leaf Nodes (Terminal Nodes):** The very bottom of the tree where no more questions are asked. These give the final answer, prediction, or classification.\n\n---\n\n## 3. Detailed Explanation\n\nHow does a computer build a Decision Tree? It doesn't just guess questions; it uses math to figure out which question gives the **most useful information** at each step.\n\n1. **Finding the Best Split:** The algorithm looks at all available features (like temperature, outlook, humidity) and picks the one that best separates the data into clean groups. \n2. **Growing the Tree:** Once the first split is made, the algorithm repeats the process for each new branch, finding the next best question to ask.\n3. **Stopping:** The tree keeps growing until it reaches a maximum depth set by the programmer, or until all data points in a leaf node belong to the same category.\n\n---\n\n## 4. Practical Examples\n\nLet’s build a simple Decision Tree to predict whether a person will **buy a computer** based on two factors: their **Age** and whether they are a **Student**.\n\n### The Scenario:\n* **Root Node:** *Is the person a student?*\n    * **Branch (No):** Leads to an internal node: *Is the person's age over 30?*\n        * Branch (Yes) ➔ **Leaf Node: Will NOT buy a computer.**\n        * Branch (No) ➔ **Leaf Node: WILL buy a computer.**\n    * **Branch (Yes):** ➔ **Leaf Node: WILL buy a computer.**\n\n**How it works in practice:** \nIf a new person comes along who *is* a student, the computer instantly follows the \"Yes\" branch and predicts they will buy a computer, without needing to ask their age!\n\n---\n\n## 5. Common Misconceptions\n\n* **Misconception 1: \"Decision trees can only handle 'Yes/No' questions.\"**\n  * *Correction:* While simple trees use binary (Yes/No) splits, decision trees can easily handle numbers (e.g., *Is temperature > 75°F?*) and multiple categories (e.g., *What is the weather: Sunny, Rainy, or Snowy?*).\n* **Misconception 2: \"A bigger tree is always better.\"**\n  * *Correction:* Not true! If a tree grows too large and complex, it can **overfit**. This means it memorizes the training data too well, including random noise, and performs poorly on brand-new data.\n\n---\n\n## 6. Summary\n\n* **What it is:** A flowchart-like model used for making predictions by asking a series of questions.\n* **Structure:** Starts at a **Root Node**, splits through **Branches** and **Internal Nodes**, and ends at **Leaf Nodes** (the final prediction).\n* **Why we use it:** They are incredibly easy to visualize, understand, and interpret—making them a favorite tool in machine learning!\n\n---\n*How did you find this guide? Let me know if you would like me to clarify any part or if you're ready for a quick practice quiz!*",
+      "quiz": {
+        "questions": [
+          {
+            "question": "What is the primary function of a Decision Tree in machine learning?",
+            "options": [
+              "To mimic human decision-making by splitting data into flowchart-like predictions",
+              "To encrypt sensitive data so computers can securely store user passwords",
+              "To permanently delete redundant information before running any algorithms",
+              "To convert numerical datasets entirely into randomized images and graphics"
+            ],
+            "correct_answer": 0,
+            "explanation": "A decision tree acts like an upside-down flowchart that helps computers make predictions by splitting data based on a series of structured questions."
+          },
+          {
+            "question": "What is the term for the very top question of a Decision Tree that represents the entire dataset?",
+            "options": [
+              "Root Node",
+              "Branch Line",
+              "Leaf Node",
+              "Terminal Split"
+            ],
+            "correct_answer": 0,
+            "explanation": "The root node sits at the very top of the tree and handles the initial division of the entire dataset."
+          },
+          {
+            "question": "Which part of a Decision Tree provides the final answer, prediction, or classification where no more questions are asked?",
+            "options": [
+              "Leaf Nodes",
+              "Root Node",
+              "Branch Connections",
+              "Internal Nodes"
+            ],
+            "correct_answer": 0,
+            "explanation": "Leaf nodes, or terminal nodes, are located at the bottom of the tree and deliver the final outcome or prediction."
+          },
+          {
+            "question": "How do decision trees handle questions that are not simple 'Yes/No' choices?",
+            "options": [
+              "They restrict all future calculations to exactly three possible choices",
+              "They automatically convert every single variable into alphabetical text strings",
+              "They fail to run and require the programmer to manually delete all numbers",
+              "They can handle numerical thresholds and multiple categories alongside binary splits"
+            ],
+            "correct_answer": 3,
+            "explanation": "Decision trees are flexible and can process numerical ranges and multiple categories in addition to basic binary questions."
+          },
+          {
+            "question": "What problem occurs when a decision tree grows too large and complex by memorizing the training data too well?",
+            "options": [
+              "Algorithmic freezing",
+              "Underfitting",
+              "Overfitting",
+              "Data compression"
+            ],
+            "correct_answer": 2,
+            "explanation": "Overfitting happens when a tree becomes overly complex, memorizing noise in the training data and performing poorly on brand-new data."
+          }
+        ],
+        "flashcards": [
+          {
+            "front": "Decision Tree",
+            "back": "A flowchart-like model used in machine learning to make predictions by splitting data based on specific questions."
+          },
+          {
+            "front": "Root Node",
+            "back": "The very top question of a decision tree representing the entire dataset and the first major decision."
+          },
+          {
+            "front": "Leaf Node",
+            "back": "The final endpoint at the bottom of a decision tree that gives the prediction or classification."
+          },
+          {
+            "front": "Branches",
+            "back": "The connecting lines in a decision tree that represent the possible answers or choices from a question."
+          },
+          {
+            "front": "Overfitting",
+            "back": "A problem where a decision tree grows too complex, memorizing training data noise and performing poorly on new data."
+          }
+        ]
+      },
+      "evaluation": {
+        "accuracy": 100.0,
+        "coverage": 95.0,
+        "clarity": 100.0,
+        "quiz_quality": 100.0,
+        "overall_score": 98.8,
+        "strengths": [
+          "Excellent use of everyday analogies (choosing whether to play soccer) to make beginner concepts intuitive.",
+          "Clear definitions of key structural components (Root Node, Internal Nodes, Leaf Nodes, Branches).",
+          "Great inclusion of common misconceptions to clarify edge cases like non-binary splits and overfitting.",
+          "The quiz questions accurately test the core concepts presented in the study guide with plausible distractors."
+        ],
+        "weaknesses": [
+          "Minor missing concept: Mentioning how algorithms choose the 'best split' (e.g., a brief intuition about purity or information gain) could enhance the explanation of how trees are built, though it is optional for an absolute beginner level."
+        ],
+        "teaching_feedback": "The study guide is exceptionally well-structured and clear. To make it even better for absolute beginners, you could add a tiny teaser about *how* the computer picks the best split (mentioning 'sorting things into clean, organized groups' using information or purity) in Section 3.",
+        "quiz_feedback": "The quiz is well-crafted, aligned with the study guide, and appropriately tuned to a beginner level. No changes needed."
+      },
+      "grade": {
+        "accuracy": 85.0,
+        "coverage": 66.7,
+        "clarity": 95.0,
+        "quiz_correctness": 100.0,
+        "overall": 86.7,
+        "covered_concepts": [
+          "Root, internal nodes and leaves",
+          "Splitting on features",
+          "Overfitting",
+          "Interpretability"
+        ],
+        "factual_errors": [
+          "The study guide mentions how the algorithm finds the best split by picking the one that best separates data, but it omits quantitative impurity measures like Gini impurity or entropy (information gain) required by the key facts."
+        ],
+        "incorrect_questions": [],
+        "keyword_coverage": 66.7
+      }
+    },
+    "refined": {
+      "lesson": "# Study Guide: Decision Trees 🌳\n\n---\n\n## 1. Introduction\nWelcome to **Decision Trees**! Imagine you are trying to decide whether to go outside and play basketball. You might ask yourself a series of simple questions: *Is it raining?* If yes, stay inside. If no, *Is it too windy?* \n\nCongratulations—you just used a mental decision tree! In machine learning, a **Decision Tree** is a popular, flowchart-like algorithm that helps computers make decisions or predictions by breaking down a complex problem into a series of simpler, yes/no questions.\n\n---\n\n## 2. Key Concepts\nBefore we dive deeper, let's learn the anatomy of a Decision Tree. Picture an actual tree, but upside down:\n\n*   **Root Node:** The very top of the tree. It represents the first and most important question you need to ask.\n*   **Branches:** The lines that connect the nodes. They represent the answers to your questions (e.g., \"Yes\" or \"No\").\n*   **Internal Nodes:** The middle steps where further questions are asked.\n*   **Leaf (or Terminal) Nodes:** The very bottom endpoints of the tree. These represent the final decision or prediction.\n\n---\n\n## 3. Detailed Explanation\nHow does a Decision Tree actually work? \n\nWhen a computer receives data (like information about the weather, someone's credit score, or symptoms of an illness), it starts at the **Root Node**. It asks a question about the data and follows the correct **Branch** based on the answer. It keeps asking questions at **Internal Nodes** until it reaches the bottom (**Leaf Node**) to give an answer.\n\n> 🧠 **How the Computer Picks the Best Split (The Secret Sauce):**\n> Have you ever wondered *how* the computer figures out which question to ask first? It's all about sorting things into **clean, organized groups**! The computer looks for features that do the best job of separating your data into pure groups (for example, separating all the \"play basketball\" days from the \"stay inside\" days). It uses math to measure purity, picking the question that leaves the least amount of mess or confusion behind.\n\n---\n\n## 4. Practical Examples\n\nLet’s look at a real-world example: **Should a bank approve a loan for someone?**\n\n1.  **Root Node:** *Is the applicant's income greater than $50,000?*\n    *   **No** $\\rightarrow$ **Leaf Node:** **Reject Loan** (Stop here).\n    *   **Yes** $\\rightarrow$ Move to the next step (Internal Node).\n2.  **Internal Node:** *Does the applicant have a history of unpaid debt?*\n    *   **Yes** $\\rightarrow$ **Leaf Node:** **Reject Loan** (Stop here).\n    *   **No** $\\rightarrow$ **Leaf Node:** **Approve Loan!**\n\nSee how easy that is to follow? That transparency is why decision trees are used everywhere from healthcare to finance.\n\n---\n\n## 5. Common Misconceptions\n\n*   **Misconception 1:** *“More questions always mean a better tree.”*\n    *   **Reality:** If you let a decision tree grow endlessly, it will ask too many specific questions and **overfit** the data. This means it memorizes your exact training examples instead of learning general rules, making it bad at predicting new, unseen situations.\n*   **Misconception 2:** *“Decision trees can only handle Yes/No questions.”*\n    *   **Reality:** While they often look binary, decision trees can handle numbers easily by asking \"greater than\" or \"less than\" questions (e.g., *Is temperature > 75°F?*).\n\n---\n\n## 6. Summary\n*   A **Decision Tree** is a flowchart-like machine learning model used for making predictions.\n*   It consists of a **Root Node**, **Internal Nodes**, **Branches**, and **Leaf Nodes**.\n*   The computer builds the tree by testing different splits, looking for questions that sort data into the most **clean, organized, and pure groups**.\n*   They are fantastic for beginners because they are easy to visualize, understand, and interpret!",
+      "quiz": {
+        "questions": [
+          {
+            "question": "What best describes a Decision Tree in machine learning?",
+            "options": [
+              "A random number generator that guesses outcomes without looking at data",
+              "A complex mathematical formula that only professional cryptographers can decode",
+              "A database storage system used to organize large text files securely",
+              "A flowchart-like model that makes predictions by asking a series of questions"
+            ],
+            "correct_answer": 3,
+            "explanation": "A decision tree is structured like an upside-down tree or a flowchart, breaking down complex problems into simple questions to help computers make decisions or predictions."
+          },
+          {
+            "question": "What is the name of the very top point of a decision tree where the first question is asked?",
+            "options": [
+              "Internal node",
+              "Root node",
+              "Leaf node",
+              "Branch node"
+            ],
+            "correct_answer": 1,
+            "explanation": "The root node sits at the very top of the tree and represents the first and most important question that needs to be asked about the data."
+          },
+          {
+            "question": "What do the bottom endpoints of a decision tree represent?",
+            "options": [
+              "The initial raw input data",
+              "The hardest question in the dataset",
+              "The mathematical formula for purity",
+              "The final decision or prediction"
+            ],
+            "correct_answer": 3,
+            "explanation": "Leaf or terminal nodes are found at the very bottom of the tree and represent the final outcome, decision, or prediction reached by following the path."
+          },
+          {
+            "question": "How does a computer figure out which question to ask first when building a tree?",
+            "options": [
+              "It counts how many letters are in the data labels",
+              "It picks questions entirely at random from a hat",
+              "It looks for features that separate the data into clean, organized groups",
+              "It always chooses the question with the longest text"
+            ],
+            "correct_answer": 2,
+            "explanation": "The computer uses math to measure purity, looking for features and splits that do the best job of separating data into clean, organized groups with the least amount of confusion."
+          },
+          {
+            "question": "What happens if a decision tree is allowed to grow endlessly and ask too many specific questions?",
+            "options": [
+              "It deletes all of its leaf nodes to save memory space",
+              "It overfits the data by memorizing training examples instead of learning general rules",
+              "It automatically turns into a neural network",
+              "It becomes faster at processing new data"
+            ],
+            "correct_answer": 1,
+            "explanation": "Allowing a tree to grow endlessly causes overfitting, meaning it memorizes exact training examples rather than learning general rules, which makes it perform poorly on new situations."
+          }
+        ],
+        "flashcards": [
+          {
+            "front": "Decision Tree",
+            "back": "A flowchart-like machine learning model that helps computers make predictions by breaking down a problem into a series of simpler questions."
+          },
+          {
+            "front": "Root Node",
+            "back": "The very top of the decision tree that represents the first and most important question to ask."
+          },
+          {
+            "front": "Leaf Node",
+            "back": "The endpoint at the bottom of a decision tree that represents the final decision or prediction."
+          },
+          {
+            "front": "Branches",
+            "back": "The connecting lines in a decision tree that represent the answers to questions, such as yes or no."
+          },
+          {
+            "front": "Overfitting",
+            "back": "When a tree grows endlessly and memorizes exact training examples instead of learning general rules, making it bad at predicting new data."
+          }
+        ]
+      },
+      "evaluation": {
+        "accuracy": 95.0,
+        "coverage": 90.0,
+        "clarity": 95.0,
+        "quiz_quality": 95.0,
+        "overall_score": 93.8,
+        "strengths": [
+          "Engaging and beginner-friendly tone with relatable analogies (like deciding to play basketball or approving a loan).",
+          "Clear definitions of key architectural terms (Root node, Internal node, Leaf node, Branches).",
+          "Effective addressing of common misconceptions, especially explaining overfitting in simple terms.",
+          "Well-structured quiz with plausible distractors that directly reinforce the study guide content."
+        ],
+        "weaknesses": [
+          "Does not explicitly mention standard technical terminology for purity metrics like Entropy or Gini Impurity, even though the intuitive concept of purity is covered.",
+          "Quiz questions are all multiple-choice; could slightly benefit from varying question formats if possible, though current questions are high quality."
+        ],
+        "teaching_feedback": "The study guide is exceptionally clear and well-suited for beginners. To make it even better, briefly introduce the term 'Gini Impurity' or 'Information Gain' in Section 3 as a parenthetical or bonus concept, just so students hear the actual terminology used in data science.",
+        "quiz_feedback": "The quiz is well-crafted, aligned with the beginner level, and has unambiguous correct answers. Maintain this standard of question design, ensuring distractors remain plausible yet clearly incorrect."
+      },
+      "grade": {
+        "accuracy": 95.0,
+        "coverage": 83.3,
+        "clarity": 100.0,
+        "quiz_correctness": 100.0,
+        "overall": 94.6,
+        "covered_concepts": [
+          "Root, internal nodes and leaves",
+          "Splitting on features",
+          "Impurity measures",
+          "Overfitting",
+          "Interpretability"
+        ],
+        "factual_errors": [],
+        "incorrect_questions": [],
+        "keyword_coverage": 50.0
+      }
+    },
+    "agent_log": [
+      {
+        "Agent": "Teaching Agent",
+        "Action": "Generated study guide",
+        "Duration": 8.75,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:20:04"
+      },
+      {
+        "Agent": "Quiz Agent",
+        "Action": "Generated quiz and flashcards",
+        "Duration": 7.36,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:20:11"
+      },
+      {
+        "Agent": "Evaluation Agent",
+        "Action": "Reviewed lesson and quiz",
+        "Duration": 6.19,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:20:17"
+      },
+      {
+        "Agent": "Teaching Agent",
+        "Action": "Refined study guide with feedback",
+        "Duration": 7.17,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:20:24"
+      },
+      {
+        "Agent": "Quiz Agent",
+        "Action": "Refined quiz and flashcards",
+        "Duration": 3.21,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:20:28"
+      },
+      {
+        "Agent": "Evaluation Agent",
+        "Action": "Reviewed refined materials",
+        "Duration": 1.68,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:20:29"
+      }
+    ]
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "id": "T05",
+  "topic": "Linear Regression",
+  "level": "Beginner",
+  "baseline": {
+    "lesson": "# Study Guide: Linear Regression for Beginners\n\n## 1. Introduction\nLinear regression is one of the most fundamental and widely used techniques in statistics and machine learning. At its core, it is a way to model the relationship between two or more variables by fitting a straight line to data points. Imagine you want to predict a person's weight based on their height, or estimate the price of a house based on its square footage. Linear regression provides a mathematical framework to make these kinds of predictions. \n\n## 2. Key Concepts\n*   **Dependent Variable ($Y$):** The target outcome you are trying to predict or explain.\n*   **Independent Variable ($X$):** The input or predictor feature used to explain the dependent variable.\n*   **Slope ($m$ or $w$):** The rate of change; it tells you how much the dependent variable changes for a one-unit increase in the independent variable.\n*   **Y-Intercept ($b$ or $c$):** The expected value of the dependent variable when the independent variable is equal to zero.\n*   **Line of Best Fit:** The straight line that minimizes the overall distance between the actual data points and the predicted line.\n\n## 3. Detailed Explanation\nThe relationship in a simple linear regression is modeled using the classic slope-intercept equation of a line:\n$$Y = mX + b$$\n\nIn the context of machine learning, this is often written as:\n$$\\hat{Y} = w_0 + w_1X$$\n\nWhere:\n*   $\\hat{Y}$ is the predicted value.\n*   $w_0$ is the intercept (bias).\n*   $w_1$ is the coefficient (weight) for the input feature $X$.\n\n### How does it find the best line?\nReal-world data points rarely fall perfectly on a straight line. Instead, they form a scatter plot. To find the best line, linear regression uses a method called **Ordinary Least Squares (OLS)**. \n\nFor every data point, there is a **residual** (or error), which is the vertical distance between the actual data point and the predicted line. OLS squares these individual errors so that negative and positive errors do not cancel each other out, and then finds the line that results in the smallest possible sum of these squared errors.\n\n## 4. Practical Examples\n*   **Real Estate:** Predicting the selling price of a house using its total square footage. A larger house generally correlates with a higher price, and regression helps quantify this exact price increase per square foot.\n*   **Education:** Estimating a student's final exam score based on the number of hours they spent studying. \n*   **Business:** Forecasting monthly ice cream sales based on the average daily outdoor temperature.\n\n## 5. Common Misconceptions\n*   **Misconception 1: Linear regression can only handle a single input variable.** \n    *   *Reality:* While *simple* linear regression uses one independent variable, *multiple* linear regression allows you to use two or more input features to make a prediction.\n*   **Misconception 2: A strong linear relationship means one variable causes the other.**\n    *   *Reality:* Correlation does not equal causation. Linear regression shows association and predictive power, but it does not automatically prove a cause-and-effect relationship.\n*   **Misconception 3: The line must pass through all the data points.**\n    *   *Reality:* The line of best fit represents an overall trend. It is rare for a model to intersect every single data point in a real-world dataset.\n\n## 6. Summary\nLinear regression is a powerful yet simple predictive tool used to find a linear relationship between input features and a target outcome. By fitting a straight line that minimizes squared prediction errors, it allows us to understand trends and make future estimations based on historical data.",
+    "quiz": {
+      "questions": [
+        {
+          "question": "What is the primary goal of Ordinary Least Squares in linear regression?",
+          "options": [
+            "To calculate the exact probability of a categorical outcome",
+            "To convert non-linear data curves into perfect circles",
+            "To minimize the sum of squared errors between actual and predicted values",
+            "To maximize the distance between the data points and the intercept"
+          ],
+          "correct_answer": 2,
+          "explanation": "Ordinary Least Squares finds the line of best fit by squaring the vertical distances from data points to the line and making that total sum as small as possible."
+        },
+        {
+          "question": "In the equation Y = mX + b, what does the variable b represent?",
+          "options": [
+            "The slope of the line indicating the rate of change",
+            "The Y-intercept when the independent variable is zero",
+            "The predicted error value for each data point",
+            "The total number of observations in the dataset"
+          ],
+          "correct_answer": 1,
+          "explanation": "The variable b is the Y-intercept, which is the value of the dependent variable when the independent variable X is equal to zero."
+        },
+        {
+          "question": "How does multiple linear regression differ from simple linear regression?",
+          "options": [
+            "It uses multiple dependent variables instead of a single one",
+            "It is used exclusively for classification problems",
+            "It draws a curved line instead of a straight line",
+            "It incorporates more than one independent variable to make a prediction"
+          ],
+          "correct_answer": 3,
+          "explanation": "Multiple linear regression expands upon simple linear regression by allowing the model to use two or more input features to predict the target."
+        },
+        {
+          "question": "Which of the following best describes a residual in linear regression?",
+          "options": [
+            "The slope multiplied by the independent variable",
+            "The vertical distance between an actual data point and the regression line",
+            "The leftover data points that were deleted during cleaning",
+            "The starting point of the regression line on the horizontal axis"
+          ],
+          "correct_answer": 1,
+          "explanation": "A residual is the error or vertical distance between the actual observed data point and the predicted value on the regression line."
+        },
+        {
+          "question": "What is a major misconception regarding linear regression models?",
+          "options": [
+            "They utilize independent variables to estimate a target",
+            "A strong linear relationship automatically proves causation",
+            "They produce numerical predictions for continuous outcomes",
+            "They can be applied to real-world datasets easily"
+          ],
+          "correct_answer": 1,
+          "explanation": "A common misconception is that finding a strong linear correlation means one variable causes the other, whereas regression only indicates statistical association."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "Dependent Variable",
+          "back": "The target outcome or Y-value that you are trying to predict or explain in a regression model."
+        },
+        {
+          "front": "Independent Variable",
+          "back": "The input feature or X-value used to explain or predict the dependent variable."
+        },
+        {
+          "front": "Slope",
+          "back": "The coefficient that dictates the rate of change in the dependent variable for a one-unit increase in the independent variable."
+        },
+        {
+          "front": "Residual",
+          "back": "The vertical distance and error between an actual data point and the predicted regression line."
+        },
+        {
+          "front": "Ordinary Least Squares (OLS)",
+          "back": "The mathematical method used in linear regression to find the line of best fit by minimizing squared errors."
+        }
+      ]
+    },
+    "grade": {
+      "accuracy": 95.0,
+      "coverage": 33.3,
+      "clarity": 95.0,
+      "quiz_correctness": 100.0,
+      "overall": 80.8,
+      "covered_concepts": [
+        "Weights and intercept",
+        "Mean squared error / least squares"
+      ],
+      "factual_errors": [],
+      "incorrect_questions": [],
+      "keyword_coverage": 50.0
+    }
+  },
+  "multi_agent": {
+    "initial": {
+      "lesson": "# Study Guide: Linear Regression\n\nWelcome to StudyMate AI! I am your Teaching Agent, and today we are going to break down **Linear Regression** into simple, easy-to-understand pieces. Whether you're just starting out in data science, statistics, or machine learning, this guide will give you a solid foundation.\n\n---\n\n## 1. Introduction\n\nImagine you are trying to guess how much a house will cost based on its size. Naturally, larger houses tend to cost more. If you were to plot house size on a graph (horizontal axis) and house price on the vertical axis, you would likely see the points trending upward. \n\n**Linear Regression** is a statistical tool that allows us to draw a straight line through those data points to represent that relationship. Once we have that line, we can use it to **predict** the price of a house that hasn't been sold yet, simply by looking at its size.\n\n*In short: Linear regression helps us find the best straight line to describe the relationship between two variables, so we can make predictions.*\n\n---\n\n## 2. Key Concepts\n\nBefore diving deeper, let's learn the vocabulary:\n\n*   **Dependent Variable ($Y$):** The outcome or the thing you are trying to *predict* (e.g., house price). Also known as the *response* or *target* variable.\n*   **Independent Variable ($X$):** The input or the information you are *using* to make the prediction (e.g., house size). Also known as the *feature* or *predictor* variable.\n*   **Slope ($m$ or $w$):** How steep the line is. It tells you how much $Y$ changes when $X$ increases by one unit.\n*   **Y-Intercept ($b$ or $c$):** Where the line crosses the vertical $Y$-axis when $X$ is zero.\n*   **Best-Fit Line:** The single line that gets as close as possible to all the data points on your graph.\n\n---\n\n## 3. Detailed Explanation\n\nThe foundation of linear regression is the classic slope-intercept equation you might remember from algebra:\n\n$$Y = mX + b$$\n\nIn the context of machine learning, it is often written slightly differently:\n\n$$Y = \\beta_0 + \\beta_1X$$\n\n*   $\\beta_0$ is the **Y-intercept**.\n*   $\\beta_1$ is the **slope**.\n\n### How does the computer find the \"Best\" Line?\nIf you give 10 different people a ruler and a graph with dots, you might get 10 slightly different lines. How does an algorithm decide which line is truly the *best*?\n\nIt uses a concept called **Ordinary Least Squares (OLS)**. \n1. The algorithm measures the vertical distance between each actual data point and the prediction line. These distances are called **residuals** (or errors).\n2. It squares each of these distances (so that negative and positive errors don't cancel each other out).\n3. It adjusts the line until the **sum of all those squared errors is as small as possible**. \n\nThat's why it's called \"least squares\"—it minimizes the least amount of error!\n\n---\n\n## 4. Practical Examples\n\n### Example 1: Study Time vs. Exam Score\n*   **Independent Variable ($X$):** Hours spent studying.\n*   **Dependent Variable ($Y$):** Exam score (out of 100).\n*   **Scenario:** You collect data from your classmates and find the equation: \n    $$\\text{Score} = 10(\\text{Hours}) + 50$$\n*   **Prediction:** If a student studies for 3 hours, what score can we expect?\n    $$\\text{Score} = 10(3) + 50 = 80$$\n    The model predicts an 80 on the exam.\n\n### Example 2: Advertising Spend vs. Product Sales\n*   **Independent Variable ($X$):** Money spent on social media ads ($).\n*   **Dependent Variable ($Y$):** Number of units sold.\n*   **Usage:** A business uses linear regression to figure out if spending an extra $1,000 on ads will generate enough extra sales to be profitable.\n\n---\n\n## 5. Common Misconceptions\n\n*   **Misconception 1: \"Linear regression can predict any kind of data.\"**\n    *   *Correction:* Linear regression *only* works well if the relationship between your variables is roughly a **straight line**. If your data curves up and down like a roller coaster, linear regression will give poor predictions.\n*   **Misconception 2: \"Correlation equals causation.\"**\n    *   *Correction:* Just because linear regression shows a strong relationship between ice cream sales and shark attacks (both go up in the summer), it doesn't mean eating ice cream causes shark attacks! It just means they move together.\n*   **Misconception 3: \"Linear regression is only for one input variable.\"**\n    *   *Correction:* While *Simple* Linear Regression uses one $X$, **Multiple Linear Regression** allows you to use many $X$ variables (e.g., predicting house size using square footage *plus* number of bedrooms *plus* neighborhood safety).\n\n---\n\n## 6. Summary\n\n*   **Linear Regression** models the relationship between an independent variable ($X$) and a dependent variable ($Y$) using a straight line.\n*   The equation is **$Y = mX + b$** (or $Y = \\beta_0 + \\beta_1X$).\n*   It finds the **best-fit line** by minimizing the squared errors between the line and the actual data points.\n*   It is widely used for **forecasting and prediction** (like predicting prices, sales, or scores).\n*   Always check that your data actually follows a straight-line trend before using it!\n\n---\n*Keep up the great work! If you have any questions about this guide or want to try a practice problem, just let me know.*",
+      "quiz": {
+        "questions": [
+          {
+            "question": "What is the primary goal of linear regression?",
+            "options": [
+              "To test whether two independent variables are correlated with each other",
+              "To classify items into categories based on text labels",
+              "To group similar data points into distinct clusters",
+              "To find the best straight line to describe the relationship between variables"
+            ],
+            "correct_answer": 3,
+            "explanation": "Linear regression is a statistical tool used to find the best straight line representing the relationship between two variables, enabling us to make predictions."
+          },
+          {
+            "question": "In the equation Y = mX + b, what does the variable Y represent?",
+            "options": [
+              "The input feature or predictor variable",
+              "The dependent or target variable we want to predict",
+              "The slope or steepness of the line",
+              "The vertical distance between the line and a data point"
+            ],
+            "correct_answer": 1,
+            "explanation": "The variable Y stands for the dependent variable, which is the outcome or target value we are trying to predict."
+          },
+          {
+            "question": "How does the Ordinary Least Squares (OLS) method determine the best-fit line?",
+            "options": [
+              "It minimizes the sum of the squared vertical distances between the line and the actual data points",
+              "It calculates the average of all horizontal gaps between neighboring data points",
+              "It maximizes the total number of data points that touch the prediction line perfectly",
+              "It connects the highest data point directly to the lowest data point on the graph"
+            ],
+            "correct_answer": 0,
+            "explanation": "Ordinary Least Squares finds the best line by measuring the vertical distances (residuals) from each point to the line, squaring them, and adjusting the line until that sum is as small as possible."
+          },
+          {
+            "question": "Which of the following describes a key limitation or misconception about linear regression?",
+            "options": [
+              "It only works well if the relationship between the variables follows a roughly straight-line trend",
+              "A strong linear relationship between two variables always proves that one causes the other",
+              "It can successfully predict any pattern, including curves and roller-coaster shapes",
+              "It is restricted to using exactly one independent variable and cannot handle multiple inputs"
+            ],
+            "correct_answer": 0,
+            "explanation": "Linear regression only works well when the data follows a straight-line pattern; if data curves dramatically, linear regression will provide poor predictions."
+          },
+          {
+            "question": "Suppose you use study hours to predict exam scores with the equation Score = 10(Hours) + 50. What score does the model predict for a student who studies for 2 hours?",
+            "options": [
+              "80",
+              "60",
+              "70",
+              "50"
+            ],
+            "correct_answer": 2,
+            "explanation": "Substituting 2 for the hours into the equation gives 10 times 2 plus 50, which equals 70."
+          }
+        ],
+        "flashcards": [
+          {
+            "front": "Dependent Variable (Y)",
+            "back": "The outcome or target variable that you are trying to predict in a regression model."
+          },
+          {
+            "front": "Independent Variable (X)",
+            "back": "The input or feature variable that you use to make your prediction."
+          },
+          {
+            "front": "Slope (m or β₁)",
+            "back": "The steepness of the regression line, showing how much Y changes when X increases by one unit."
+          },
+          {
+            "front": "Y-Intercept (b or β₀)",
+            "back": "The point where the regression line crosses the vertical Y-axis when the independent variable X is zero."
+          },
+          {
+            "front": "Ordinary Least Squares (OLS)",
+            "back": "The algorithm used to find the best-fit line by minimizing the sum of the squared errors between the line and the actual data points."
+          }
+        ]
+      },
+      "evaluation": {
+        "accuracy": 100.0,
+        "coverage": 95.0,
+        "clarity": 98.0,
+        "quiz_quality": 100.0,
+        "overall_score": 98.2,
+        "strengths": [
+          "Clear, intuitive real-world examples (house prices, study time vs. exam score) that perfectly suit a beginner level.",
+          "Excellent explanation of OLS (Ordinary Least Squares) breaking it down into simple steps.",
+          "Useful and accurate handling of common misconceptions, specifically addressing causation vs. correlation.",
+          "Quiz questions are well-aligned with the study guide text, featuring plausible distractors and correct math/logic."
+        ],
+        "weaknesses": [
+          "Brief mention of Multiple Linear Regression in the misconceptions section, but it could be expanded slightly in the key concepts or examples section to give a complete picture of why multiple variables matter.",
+          "No major factual errors found in either the study guide or the quiz."
+        ],
+        "teaching_feedback": "The study guide is exceptionally well-written for beginners. To make it even better, consider adding a brief subsection or sentence in the practical examples showing what a multiple linear regression equation looks like (e.g., adding a second variable like study hours plus sleep hours), since it's already teased in the misconceptions section.",
+        "quiz_feedback": "The quiz is solid, accurate, and matches the content well. Keep up the high standard of question design, ensuring distractors remain plausible and directly tied to common student misunderstandings."
+      },
+      "grade": {
+        "accuracy": 95.0,
+        "coverage": 50.0,
+        "clarity": 98.0,
+        "quiz_correctness": 100.0,
+        "overall": 85.8,
+        "covered_concepts": [
+          "Weights and intercept",
+          "Mean squared error / least squares",
+          "Linearity and other assumptions"
+        ],
+        "factual_errors": [],
+        "incorrect_questions": [],
+        "keyword_coverage": 33.3
+      }
+    },
+    "refined": {
+      "lesson": "# Study Guide: Linear Regression\n\nWelcome to StudyMate AI! I am your Teaching Agent, and today we are going to explore **Linear Regression**. Don't worry if you are completely new to this—we will break it down step-by-step using everyday examples.\n\n---\n\n## 1. Introduction\n\nImagine you are trying to guess how much a house will cost based on its size. Naturally, bigger houses cost more, and smaller houses cost less. If you were to draw a line on a graph to show the general relationship between house size and price, you would be doing **linear regression**!\n\nIn simple terms, linear regression is a statistical tool used to find the relationship between two (or more) variables. It helps us make predictions about the future by looking at past data.\n\n---\n\n## 2. Key Concepts\n\nBefore we dive deeper, let’s learn the basic vocabulary:\n*   **Variable:** A characteristic or number that can change (e.g., house size, test scores, temperature).\n*   **Independent Variable ($X$):** The \"cause\" or the predictor variable. (e.g., *Hours spent studying*).\n*   **Dependent Variable ($Y$):** The \"effect\" or the outcome we want to predict. (e.g., *Exam score*).\n*   **The Line of Best Fit:** The straight line drawn through your data points that best represents the overall trend.\n\n---\n\n## 3. Detailed Explanation\n\nLinear regression works by finding the \"Line of Best Fit.\" This line is defined by a famous mathematical equation you might remember from algebra class:\n\n$$\\hat{y} = mx + b$$\n\n*(Note: In statistics, you will often see it written as $\\hat{y} = \\beta_0 + \\beta_1x$)*\n\nLet's break down the parts of this equation:\n*   $\\hat{y}$ (Y-hat): The **predicted value** (what we want to find out).\n*   $x$: The **input data** we already know.\n*   $m$ (or $\\beta_1$): The **slope** of the line. It tells us how steep the line is and how much $Y$ changes when $X$ increases by 1.\n*   $b$ (or $\\beta_0$): The **y-intercept**. This is where the line crosses the vertical $Y$-axis when $X$ is zero.\n\nThe goal of linear regression is to find the *best* values for $m$ and $b$ so that the distance between our line and the actual data points is as small as possible.\n\n---\n\n## 4. Practical Examples\n\n### Example 1: Simple Linear Regression (One Input)\nLet's predict a student's **Exam Score** based on the **Hours Studied**.\n\n*   **Data collected:** \n    *   Studying 2 hours $\\rightarrow$ Score: 60\n    *   Studying 4 hours $\\rightarrow$ Score: 80\n*   **The Model:** After calculating the line of best fit, our computer program gives us the equation: \n    $$\\text{Exam Score} = (10 \\times \\text{Hours Studied}) + 40$$\n*   **Making a Prediction:** If a new student studies for **3 hours**, what will their score be?\n    $$\\text{Exam Score} = (10 \\times 3) + 40 = 70$$\n    The model predicts they will score a 70!\n\n---\n\n### Example 2: Multiple Linear Regression (More Than One Input)\nWhat if an exam score depends on more than just study hours? In the real world, it usually does! When we use **two or more** independent variables ($X_1, X_2$, etc.), it is called **Multiple Linear Regression**.\n\nBuilding on our previous example, what if we also want to factor in **Hours Slept** the night before? \n\n*   **The Model:** Our equation now looks like this:\n    $$\\text{Exam Score} = (\\beta_1 \\times \\text{Study Hours}) + (\\beta_2 \\times \\text{Sleep Hours}) + \\text{Intercept}$$\n*   **Example Equation:** \n    $$\\text{Exam Score} = (8 \\times \\text{Study Hours}) + (5 \\times \\text{Sleep Hours}) + 30$$\n*   **Making a Prediction:** If a student studies for **3 hours** and gets **7 hours of sleep**:\n    $$\\text{Exam Score} = (8 \\times 3) + (5 \\times 7) + 30 = 24 + 35 + 30 = 89$$\n    By adding a second variable (sleep hours), our model gives us a more complete and accurate prediction!\n\n---\n\n## 5. Common Misconceptions\n\n*   **Misconception 1: \"Linear regression can predict any kind of data.\"**\n    *   *Reality:* Linear regression assumes the relationship between your variables is **linear** (meaning it forms a straight line). If your data curves like a roller coaster, linear regression will not work well.\n*   **Misconception 2: \"Correlation equals causation.\"**\n    *   *Reality:* Just because linear regression shows a strong relationship between ice cream sales and shark attacks (both go up in the summer!) does not mean eating ice cream causes shark attacks. It only shows a statistical association.\n*   **Misconception 3: \"Linear regression only looks at one variable.\"**\n    *   *Reality:* As we saw in our second example, while *Simple* Linear Regression uses one variable, *Multiple* Linear Regression allows you to use many variables at the same time to make better predictions.\n\n---\n\n## 6. Summary\n\n*   **Linear regression** is a method for predicting a numeric outcome ($Y$) based on one or more input variables ($X$).\n*   It relies on finding the **Line of Best Fit**, represented by the equation $\\hat{y} = mx + b$.\n*   It is widely used in business, science, and everyday life to make informed forecasts.\n*   Always remember: it assumes a straight-line relationship and shows correlation, not necessarily causation! \n\n---\n*Keep up the great work! Let me know if you would like to practice solving a linear regression problem together.*",
+      "quiz": {
+        "questions": [
+          {
+            "question": "What is the main purpose of linear regression in data analysis?",
+            "options": [
+              "To summarize text documents into shorter, easier-to-read paragraphs",
+              "To prove definitively that one variable causes another to change",
+              "To group items into completely separate categories based on labels",
+              "To find the relationship between variables and make numerical predictions"
+            ],
+            "correct_answer": 3,
+            "explanation": "Linear regression is a statistical tool used to examine the relationship between variables so that we can make informed numerical predictions about the future based on past data."
+          },
+          {
+            "question": "In the equation for the line of best fit, what does the symbol y-hat represent?",
+            "options": [
+              "The actual observed data point collected from the real world",
+              "The predicted value of the outcome that we want to find out",
+              "The slope or steepness of the line drawn on the graph",
+              "The starting point where the line crosses the horizontal axis"
+            ],
+            "correct_answer": 1,
+            "explanation": "The symbol y-hat stands for the predicted value, which is the estimated outcome generated by our model using the input data."
+          },
+          {
+            "question": "How does multiple linear regression differ from simple linear regression?",
+            "options": [
+              "It uses two or more independent input variables to make a prediction",
+              "It can only be calculated without using any mathematical equations",
+              "It focuses entirely on categorical groups rather than numbers",
+              "It uses curved lines instead of a straight line to fit the data points"
+            ],
+            "correct_answer": 0,
+            "explanation": "While simple linear regression uses just one independent variable, multiple linear regression allows you to incorporate two or more independent variables simultaneously to improve the accuracy of your prediction."
+          },
+          {
+            "question": "Which of the following statements represents a correct understanding of linear regression limitations?",
+            "options": [
+              "It assumes that the relationship between the variables forms a straight line",
+              "It works equally well for straight-line trends and complex roller-coaster curves",
+              "It automatically proves that the independent variable causes the dependent variable",
+              "It can only predict outcomes if you have zero independent variables"
+            ],
+            "correct_answer": 0,
+            "explanation": "Linear regression assumes that the underlying relationship between variables is linear, meaning it can be represented by a straight line. If data curves dramatically, linear regression will not be effective."
+          },
+          {
+            "question": "What does the y-intercept represent in a linear regression model?",
+            "options": [
+              "The total distance between all actual data points and the line of best fit",
+              "The exact point where the trend line crosses the vertical axis when the input is zero",
+              "The maximum possible score a student can achieve on an exam",
+              "The amount the predicted value changes when the input increases by one"
+            ],
+            "correct_answer": 1,
+            "explanation": "The y-intercept is the value of the outcome when the input variable is zero, which corresponds to the point where the line crosses the vertical axis on a graph."
+          }
+        ],
+        "flashcards": [
+          {
+            "front": "Linear Regression",
+            "back": "A statistical tool used to find the relationship between variables and make numerical predictions based on past data."
+          },
+          {
+            "front": "Independent Variable (X)",
+            "back": "The cause or predictor variable that helps us determine the outcome."
+          },
+          {
+            "front": "Dependent Variable (Y)",
+            "back": "The effect or outcome that we want to predict using our model."
+          },
+          {
+            "front": "Line of Best Fit",
+            "back": "The straight line drawn through data points that best represents the overall trend with the smallest possible distance to the points."
+          },
+          {
+            "front": "Equation of a Line (Algebra form)",
+            "back": "Expressed as y-hat = mx + b, where m is the slope and b is the y-intercept."
+          }
+        ]
+      },
+      "evaluation": {
+        "accuracy": 95.0,
+        "coverage": 90.0,
+        "clarity": 95.0,
+        "quiz_quality": 95.0,
+        "overall_score": 93.8,
+        "strengths": [
+          "Clear, intuitive real-world examples (house prices, exam scores, sleep hours) that resonate well with beginners.",
+          "Excellent differentiation between simple and multiple linear regression.",
+          "Strong and explicit call-out of common misconceptions, specifically addressing the 'correlation does not equal causation' fallacy.",
+          "Quiz questions directly test comprehension of core terms, equations, and limitations without being overly obscure or misleading."
+        ],
+        "weaknesses": [
+          "Minor missing detail: The study guide mentions finding the best values for $m$ and $b$ so that distance is minimized, but doesn't explicitly name 'Least Squares' or 'Residuals' as the underlying mechanism, which is standard introductory terminology.",
+          "Flashcard 5 covers the algebra form, but could benefit from explicitly linking it to the statistical notation ($\beta_0$ and $\beta_1$)."
+        ],
+        "teaching_feedback": "To elevate the study guide further, introduce the term 'residuals' or 'least squares' briefly when explaining how the line of best fit is calculated, as beginners frequently encounter these terms in introductory statistics courses.",
+        "quiz_feedback": "The quiz is well-constructed, accurate, and appropriately leveled. No major changes needed, but future quizzes could include one simple calculation question based on the example equations provided in the guide."
+      },
+      "grade": {
+        "accuracy": 85.0,
+        "coverage": 16.7,
+        "clarity": 95.0,
+        "quiz_correctness": 100.0,
+        "overall": 74.2,
+        "covered_concepts": [
+          "Weights and intercept"
+        ],
+        "factual_errors": [],
+        "incorrect_questions": [],
+        "keyword_coverage": 16.7
+      }
+    },
+    "agent_log": [
+      {
+        "Agent": "Teaching Agent",
+        "Action": "Generated study guide",
+        "Duration": 4.39,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:17:14"
+      },
+      {
+        "Agent": "Quiz Agent",
+        "Action": "Generated quiz and flashcards",
+        "Duration": 2.55,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:17:16"
+      },
+      {
+        "Agent": "Evaluation Agent",
+        "Action": "Reviewed lesson and quiz",
+        "Duration": 2.89,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:17:19"
+      },
+      {
+        "Agent": "Teaching Agent",
+        "Action": "Refined study guide with feedback",
+        "Duration": 6.21,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:17:25"
+      },
+      {
+        "Agent": "Quiz Agent",
+        "Action": "Refined quiz and flashcards",
+        "Duration": 9.6,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:17:35"
+      },
+      {
+        "Agent": "Evaluation Agent",
+        "Action": "Reviewed refined materials",
+        "Duration": 1.58,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:17:36"
+      }
+    ]
+  }
+}

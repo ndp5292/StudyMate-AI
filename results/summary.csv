@@ -1,0 +1,19 @@
+system,metric,mean,std,n
+Single-agent baseline,Accuracy,97.8,4.1,20
+Single-agent baseline,Coverage,88.2,19.4,20
+Single-agent baseline,Keyword coverage (auto),85.7,16.5,20
+Single-agent baseline,Clarity,98.5,2.4,20
+Single-agent baseline,Quiz correctness,100.0,0.0,20
+Single-agent baseline,Overall,96.1,5.9,20
+Multi-agent (initial),Accuracy,97.2,4.1,20
+Multi-agent (initial),Coverage,83.1,19.3,20
+Multi-agent (initial),Keyword coverage (auto),83.2,18.3,20
+Multi-agent (initial),Clarity,98.4,2.3,20
+Multi-agent (initial),Quiz correctness,100.0,0.0,20
+Multi-agent (initial),Overall,94.7,5.8,20
+Multi-agent (refined),Accuracy,95.4,7.2,20
+Multi-agent (refined),Coverage,83.8,23.4,20
+Multi-agent (refined),Keyword coverage (auto),80.4,23.8,20
+Multi-agent (refined),Clarity,98.6,2.2,20
+Multi-agent (refined),Quiz correctness,100.0,0.0,20
+Multi-agent (refined),Overall,94.5,7.8,20

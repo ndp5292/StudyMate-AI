@@ -1,0 +1,395 @@
+{
+  "id": "T16",
+  "topic": "Big-O Notation",
+  "level": "Beginner",
+  "baseline": {
+    "lesson": "# Study Guide: Big-O Notation\n\n## 1. Introduction\nWelcome, StudyMate here! When you write code, you want to know how well it performs as the input size grows. Will your program run in a fraction of a second, or will it freeze your computer when given a million items? Big-O notation is the mathematical language we use to analyze and describe the efficiency of algorithms. It focuses on the big picture—how execution time or memory usage scales—rather than micro-details like processor speed.\n\n## 2. Key Concepts\n* **Scalability:** How an algorithm's performance changes as the input data ($n$) increases.\n* **Time Complexity:** How the running time increases as the input size grows.\n* **Space Complexity:** How the memory usage increases as the input size grows.\n* **Worst-Case Scenario:** Big-O typically measures the worst-case performance, meaning the maximum number of operations an algorithm might take.\n* **Dropping Constants:** In Big-O, we ignore constant multipliers (like $2n$ or $5n$) and lower-order terms (like $n^2 + n$) because they matter very little as $n$ becomes extremely large.\n\n## 3. Detailed Explanation\nImagine you are searching for a specific name in a phone book. \n* If you read every single page from start to finish, that takes a long time for a thick book. If the book is twice as thick, it takes twice as long. That is linear scaling.\n* If you open the book right to the middle, see if the name is before or after, and rip the remaining half in half repeatedly, you find the name much faster, even in a massive book. That is logarithmic scaling.\n\nBig-O notation categorizes these behaviors into standard \"classes\" of efficiency, ordered from fastest to slowest:\n\n1. **$O(1)$ - Constant Time:** The algorithm takes the exact same number of steps regardless of the input size. (e.g., looking up an array element by its index).\n2. **$O(\\log n)$ - Logarithmic Time:** The problem size is cut in half with each step. (e.g., Binary Search).\n3. **$O(n)$ - Linear Time:** The running time increases directly and proportionally with the input size. (e.g., looping through a list once).\n4. **$O(n \\log n)$ - Linearithmic Time:** Slightly slower than linear, commonly found in efficient sorting algorithms. (e.g., Merge Sort).\n5. **$O(n^2)$ - Quadratic Time:** The running time is the square of the input size, often created by nested loops. (e.g., comparing every element in a list to every other element).\n\n## 4. Practical Examples\n\n### Constant Time: $O(1)$\n```python\ndef get_first_item(items):\n    return items[0]  # Always takes one step, no matter how long the list is\n```\n\n### Linear Time: $O(n)$\n```python\ndef print_all_items(items):\n    for item in items:\n        print(item)  # Runs once for every item in the list\n```\n\n### Quadratic Time: $O(n^2)$\n```python\ndef print_pairs(items):\n    for outer in items:\n        for inner in items:\n            print(outer, inner)  # Runs n times for every single n item\n```\n\n## 5. Common Misconceptions\n* **Misconception 1: Big-O measures exact execution time in seconds.** \n  * *Correction:* Big-O measures the *rate of growth*, not actual seconds. A fast computer running an $O(n^2)$ algorithm might still feel slower on a tiny input than a slow computer running an $O(1)$ algorithm, but the growth rate tells us what happens at scale.\n* **Misconception 2: Big-O only applies to time.** \n  * *Correction:* Big-O is equally important for measuring space complexity, which tracks how much extra memory your algorithm consumes.\n* **Misconception 3: We must count every single line of code precisely.** \n  * *Correction:* Big-O intentionally ignores constants and minor operations to focus purely on the asymptotic behavior as input approaches infinity.\n\n## 6. Summary\nBig-O notation is an essential tool for programmers to evaluate the efficiency and scalability of algorithms. By focusing on worst-case scenarios and dropping constants, we categorize algorithms into growth rates like $O(1)$, $O(n)$, and $O(n^2)$. Understanding Big-O helps you write cleaner, faster code that performs well even when dealing with massive datasets.",
+    "quiz": {
+      "questions": [
+        {
+          "question": "What is the primary focus of Big-O notation when analyzing an algorithm?",
+          "options": [
+            "Measuring the exact execution time in milliseconds",
+            "Evaluating how scalability changes as input size grows",
+            "Calculating the power consumption of the processor",
+            "Determining the exact number of lines of source code"
+          ],
+          "correct_answer": 1,
+          "explanation": "Big-O notation is specifically designed to describe how an algorithm's performance scales as the input size increases."
+        },
+        {
+          "question": "Which Big-O complexity represents an algorithm whose execution time is completely unaffected by the size of the input?",
+          "options": [
+            "Quadratic time complexity",
+            "Constant time complexity",
+            "Logarithmic time complexity",
+            "Linear time complexity"
+          ],
+          "correct_answer": 1,
+          "explanation": "Constant time complexity, written as O(1), takes the same amount of steps regardless of how large the input data gets."
+        },
+        {
+          "question": "Why are constant multipliers like the 2 in O(2n) ignored in Big-O notation?",
+          "options": [
+            "Because constants have virtually no impact on growth rate as input size approaches infinity",
+            "Because constants change depending on the programming language used",
+            "Because constants make the math incorrect in programming",
+            "Because multiplication is not allowed in algorithm analysis"
+          ],
+          "correct_answer": 0,
+          "explanation": "Big-O looks at the big picture of scalability; as input sizes grow massive, minor constant multipliers become insignificant."
+        },
+        {
+          "question": "What type of time complexity is typically produced by a single loop that iterates through every element of an array?",
+          "options": [
+            "Quadratic time complexity",
+            "Linear time complexity",
+            "Constant time complexity",
+            "Logarithmic time complexity"
+          ],
+          "correct_answer": 1,
+          "explanation": "A single loop iterating through a list of size n takes n steps, resulting in linear time complexity or O(n)."
+        },
+        {
+          "question": "Which scenario does Big-O notation traditionally measure when evaluating algorithm performance?",
+          "options": [
+            "The absolute best-case scenario",
+            "The worst-case scenario",
+            "The average or typical scenario",
+            "The random distribution scenario"
+          ],
+          "correct_answer": 1,
+          "explanation": "Big-O notation conventionally describes the worst-case scenario, guaranteeing the maximum operations an algorithm might require."
+        }
+      ],
+      "flashcards": [
+        {
+          "front": "What does Big-O notation measure?",
+          "back": "The rate of growth of an algorithm's time or space requirements as the input size increases."
+        },
+        {
+          "front": "What does O(1) represent?",
+          "back": "Constant time complexity, where execution time remains the same regardless of input size."
+        },
+        {
+          "front": "What type of code structure typically results in O(n^2) quadratic time complexity?",
+          "back": "Nested loops where an outer loop and an inner loop both iterate over the input data."
+        },
+        {
+          "front": "Why are lower-order terms and constants dropped in Big-O analysis?",
+          "back": "To focus purely on the dominant term that dictates scalability as input size grows infinitely large."
+        },
+        {
+          "front": "What is space complexity?",
+          "back": "A measure of the amount of memory an algorithm uses relative to the size of the input."
+        }
+      ]
+    },
+    "grade": {
+      "accuracy": 100.0,
+      "coverage": 85.7,
+      "clarity": 100.0,
+      "quiz_correctness": 100.0,
+      "overall": 96.4,
+      "covered_concepts": [
+        "Growth with input size n",
+        "Upper bound",
+        "Dropping constants and lower-order terms",
+        "Common complexity classes",
+        "Worst, best and average case",
+        "Space complexity"
+      ],
+      "factual_errors": [],
+      "incorrect_questions": [],
+      "keyword_coverage": 71.4
+    }
+  },
+  "multi_agent": {
+    "initial": {
+      "lesson": "# Study Guide: Understanding Big-O Notation 📈\n\nWelcome to your beginner's guide to **Big-O Notation**! If you are starting your journey in computer science or programming, you might have heard developers talking about how \"fast\" or \"efficient\" their code is. Big-O notation is the universal language we use to measure and describe that efficiency.\n\n---\n\n## 1. Introduction: What is Big-O Notation?\n\nImagine you are searching for a specific name in a phone book. \n* Method A: You start at the very first page and read every single name until you find the one you want.\n* Method B: You open the phone book right to the middle. Since the names are alphabetical, you instantly know whether to look in the first half or the second half, and you repeat this process.\n\nWhich method is faster? Method B, obviously! \n\nIn computer science, **Big-O Notation** is a mathematical way to describe how the running time or memory usage of an algorithm grows as the input data gets larger. We don't measure time in seconds (because a supercomputer runs code faster than an old laptop); instead, we measure how the **number of operations** scales.\n\n---\n\n## 2. Key Concepts\n\n* **Algorithm:** A step-by-step set of instructions for solving a problem or completing a task.\n* **Input Size ($n$):** The amount of data you feed into your algorithm (e.g., the number of items in a list).\n* **Time Complexity:** How the execution time increases as the input size ($n$) grows.\n* **Space Complexity:** How much extra memory (RAM) the algorithm requires as the input size grows.\n* **Worst-Case Scenario:** Big-O usually measures the *worst possible* scenario—how the algorithm performs if it hits the maximum possible difficulty.\n\n---\n\n## 3. Detailed Explanation: The Most Common Big-O Classes\n\nWhen looking at Big-O, we drop constants and smaller details to focus on the big picture. Here are the most common ones you will encounter as a beginner, ordered from **fastest to slowest**:\n\n### 1. $\\mathcal{O}(1)$ – Constant Time\n* **What it means:** No matter how large your input data is, the algorithm takes the exact same amount of time to run.\n* **Analogy:** Looking at the first item in a numbered list. Whether the list has 5 items or 5 million items, it takes one step.\n\n### 2. $\\mathcal{O}(\\log n)$ – Logarithmic Time\n* **What it means:** Every time the input size doubles, the number of steps only increases by one. This is extremely fast!\n* **Analogy:** The phone book binary search example mentioned earlier. \n\n### 3. $\\mathcal{O}(n)$ – Linear Time\n* **What it means:** The running time increases directly and proportionally with the input size. If you double the data, the algorithm takes twice as long.\n* **Analogy:** Reading every book on a shelf one by one.\n\n### 4. $\\mathcal{O}(n^2)$ – Quadratic Time\n* **What it means:** The running time is the square of the input size. This usually happens when you have nested loops (a loop inside a loop). As $n$ gets large, this gets very slow very quickly.\n* **Analogy:** Comparing every person in a room with every other person in the room to see who has matching shoes.\n\n---\n\n## 4. Practical Examples in Code (Python)\n\nLet's look at how these look in real code.\n\n### Example 1: $\\mathcal{O}(1)$ – Constant Time\n```python\ndef get_first_item(my_list):\n    # This only ever takes 1 step, no matter how big my_list is\n    return my_list[0]\n```\n\n### Example 2: $\\mathcal{O}(n)$ – Linear Time\n```python\ndef print_all_items(my_list):\n    # As the list grows, the loop runs 'n' times\n    for item in my_list:\n        print(item)\n```\n\n### Example 3: $\\mathcal{O}(n^2)$ – Quadratic Time\n```python\ndef print_all_pairs(my_list):\n    # For every item in the outer loop, the inner loop runs completely\n    for i in my_list:\n        for j in my_list:\n            print(i, j)\n```\n\n---\n\n## 5. Common Misconceptions ⚠️\n\n* **Misconception 1: Big-O measures exact execution time in seconds.**\n  * *Correction:* Big-O does *not* measure seconds. A fast computer running an $\\mathcal{O}(n^2)$ algorithm might still feel faster on a tiny dataset than a slow computer running an $\\mathcal{O}(1)$ algorithm. Big-O is about **scaling trends** as data approaches infinity.\n* **Misconception 2: Big-O only cares about the best-case scenario.**\n  * *Correction:* It is actually the opposite! We almost always care about the **worst-case scenario**. We want to know how bad things could possibly get if our app gets millions of users.\n* **Misconception 3: Lower-case letters or constants matter in Big-O.**\n  * *Correction:* If an algorithm takes $3n + 2$ steps, we drop the constants and call it $\\mathcal{O}(n)$. We only care about the dominant term that grows the fastest.\n\n---\n\n## 6. Summary\n\n* **Big-O Notation** measures how an algorithm's performance scales as the input data gets larger.\n* **$\\mathcal{O}(1)$ (Constant):** Instant, independent of data size.\n* **$\\mathcal{O}(\\log n)$ (Logarithmic):** Very fast, cuts the problem in half each step.\n* **$\\mathcal{O}(n)$ (Linear):** Grows steadily with the data.\n* **$\\mathcal{O}(n^2)$ (Quadratic):** Slows down fast; avoid with large datasets if possible.\n* We focus on **growth rate** and the **worst-case scenario**, ignoring minor constants.",
+      "quiz": {
+        "questions": [
+          {
+            "question": "What does Big-O notation primarily measure in computer science?",
+            "options": [
+              "The exact amount of memory used in gigabytes",
+              "How execution time and memory usage grow as input data gets larger",
+              "The exact speed of a computer processor measured in seconds",
+              "The number of lines of code written in a specific programming language"
+            ],
+            "correct_answer": 1,
+            "explanation": "Big-O notation is a mathematical way to describe how the running time or memory usage of an algorithm scales and grows as the input data size increases, rather than measuring exact seconds or hardware-dependent speeds."
+          },
+          {
+            "question": "Which Big-O complexity class describes an algorithm whose running time increases directly and proportionally with the input size?",
+            "options": [
+              "Linear time",
+              "Logarithmic time",
+              "Quadratic time",
+              "Constant time"
+            ],
+            "correct_answer": 0,
+            "explanation": "Linear time means the running time increases directly and proportionally with the input size, meaning if you double the input data, the algorithm takes twice as long to complete."
+          },
+          {
+            "question": "When developers evaluate an algorithm using Big-O notation, which scenario do they almost always focus on?",
+            "options": [
+              "The average-case scenario",
+              "The randomized-case scenario",
+              "The worst-case scenario",
+              "The best-case scenario"
+            ],
+            "correct_answer": 2,
+            "explanation": "Big-O notation almost always measures the worst-case scenario, which shows how the algorithm performs if it hits the maximum possible difficulty and how bad things could get with large datasets."
+          },
+          {
+            "question": "What is the Big-O classification for an algorithm that takes the exact same amount of time to run regardless of how large the input data becomes?",
+            "options": [
+              "Quadratic time",
+              "Linear time",
+              "Logarithmic time",
+              "Constant time"
+            ],
+            "correct_answer": 3,
+            "explanation": "Constant time means that no matter how large your input data is, the algorithm takes the exact same amount of time to run because it only performs a fixed number of steps."
+          },
+          {
+            "question": "Why do we drop constants and smaller details when analyzing an algorithm with Big-O notation?",
+            "options": [
+              "To focus entirely on the big picture of how the growth rate scales with large inputs",
+              "To calculate the exact number of seconds the program will take to execute",
+              "To make the code run faster on older computer processors",
+              "To ensure the program uses zero memory space in RAM"
+            ],
+            "correct_answer": 0,
+            "explanation": "We drop constants and smaller terms because Big-O focuses on the big picture of scaling trends and dominant growth rates as data approaches infinity."
+          }
+        ],
+        "flashcards": [
+          {
+            "front": "What is Big-O Notation?",
+            "back": "A mathematical way to describe how the running time or memory usage of an algorithm grows as the input data gets larger."
+          },
+          {
+            "front": "What does O(1) Constant Time mean?",
+            "back": "An algorithm takes the exact same amount of time to run no matter how large the input data is."
+          },
+          {
+            "front": "What does O(n) Linear Time mean?",
+            "back": "The running time increases directly and proportionally with the input size, meaning doubling the data doubles the execution time."
+          },
+          {
+            "front": "What scenario does Big-O notation typically measure?",
+            "back": "The worst-case scenario, indicating how the algorithm performs at maximum possible difficulty."
+          },
+          {
+            "front": "What type of code structure typically causes O(n^2) Quadratic Time complexity?",
+            "back": "Nested loops, such as having a loop running inside another loop, where performance slows down rapidly as data grows."
+          }
+        ]
+      },
+      "evaluation": {
+        "accuracy": 100.0,
+        "coverage": 95.0,
+        "clarity": 100.0,
+        "quiz_quality": 100.0,
+        "overall_score": 98.8,
+        "strengths": [
+          "Excellent real-world analogies (phone book, searching for names, books on a shelf) that make abstract mathematical concepts accessible for beginners.",
+          "Clear distinction between different complexity classes with accompanying clean Python code examples.",
+          "Good coverage of common misconceptions which clears up typical early confusions.",
+          "High-quality quiz questions with plausible distractors and clear, educational explanations."
+        ],
+        "weaknesses": [
+          "The guide covers O(1), O(log n), O(n), and O(n^2), but omitting a brief mention of space complexity with a quick example could slightly round out the coverage since space complexity is defined in the key concepts."
+        ],
+        "teaching_feedback": "The study guide is exceptionally well-written for a beginner. To make it even better, consider adding a brief code example or explanation for space complexity in Section 4, since space complexity is introduced in the key concepts but only time complexity is shown in the code examples.",
+        "quiz_feedback": "The quiz is well-crafted, accurate, and perfectly matched to the beginner level. No changes are required."
+      },
+      "grade": {
+        "accuracy": 95.0,
+        "coverage": 85.7,
+        "clarity": 100.0,
+        "quiz_correctness": 100.0,
+        "overall": 95.2,
+        "covered_concepts": [
+          "Growth with input size n",
+          "Upper bound",
+          "Dropping constants and lower-order terms",
+          "Common complexity classes",
+          "Worst, best and average case",
+          "Space complexity"
+        ],
+        "factual_errors": [],
+        "incorrect_questions": [],
+        "keyword_coverage": 57.1
+      }
+    },
+    "refined": {
+      "lesson": "# Study Guide: Big-O Notation (Beginner Level)\n\nWelcome to your beginner-friendly guide on **Big-O Notation**! If you are learning how to write computer code, you will eventually hear programmers talk about how \"efficient\" or \"fast\" their code is. Big-O notation is the universal language we use to measure and describe that efficiency.\n\n---\n\n## 1. Introduction\n\nImagine you are looking for a specific name in a phone book. \n* Method A: You start at the very first page and read every single name until you find the right one.\n* Method B: You open the book to the middle. Is your name alphabetically before or after? You eliminate half the book instantly and repeat the process.\n\nWhich method is better? Method B, obviously! As the phone book gets thicker (say, 10 times larger), Method A takes 10 times longer, while Method B barely takes any extra steps. \n\n**Big-O Notation** is simply a mathematical way to describe how the running time or memory usage of an algorithm grows as the input data gets larger.\n\n---\n\n## 2. Key Concepts\n\nBefore we dive into the math and code, let's establish the core vocabulary:\n\n* **Algorithm:** A step-by-step set of instructions to solve a problem.\n* **Input Size ($n$):** The amount of data you are giving to your algorithm (e.g., the number of items in a list).\n* **Time Complexity:** How the running time of an algorithm increases as the input size ($n$) grows.\n* **Space Complexity:** How much extra memory (RAM) an algorithm consumes as the input size ($n$) grows.\n* **Worst-Case Scenario:** Big-O almost always measures the worst-case scenario—meaning, what is the maximum number of steps your code could possibly take?\n\n---\n\n## 3. Detailed Explanation\n\nWhen we write Big-O, we use the letter **$O$** followed by a formula in parentheses. For example, $O(n)$. \n\nHere are the most common Big-O complexities you will encounter as a beginner, ordered from **fastest to slowest**:\n\n1. **$O(1)$ — Constant Time/Space:** The algorithm takes the exact same number of steps (or uses the exact same amount of memory) no matter how big the input is.\n2. **$O(\\log n)$ — Logarithmic Time/Space:** The algorithm cuts the problem in half with every step (like our phone book example using binary search). \n3. **$O(n)$ — Linear Time/Space:** The running time/memory grows directly in proportion to the input size. If you double the data, it takes twice as long/uses twice as much memory.\n4. **$O(n^2)$ — Quadratic Time/Space:** The running time/memory grows quadratically, usually seen in nested loops (doing a loop inside a loop). If you double the data, it takes *four times* as long.\n\n> **Golden Rule of Big-O:** We drop constants and smaller terms. If an algorithm takes $3n^2 + 5n + 2$ steps, we only care about the fastest-growing part. We call it **$O(n^2)$** because as $n$ gets massive, the $n^2$ part completely dominates the equation.\n\n---\n\n## 4. Practical Examples\n\nLet's look at how both **Time Complexity** and **Space Complexity** work in Python code.\n\n### Example 1: $O(1)$ — Constant Time and Space\nThis function just looks at the first item in a list. It doesn't matter if the list has 5 items or 5 million items; it always takes 1 step and creates no new variables in memory.\n\n```python\ndef get_first_item(my_list):\n  # Time Complexity: O(1) - Only one operation happens here\n  # Space Complexity: O(1) - No new memory is allocated\n  return my_list[0]\n```\n\n### Example 2: $O(n)$ — Linear Time and Space\nThis function loops through every single item in a list to find the maximum value. It also creates a variable to keep track of the maximum.\n\n```python\ndef find_max(my_list):\n  # Space Complexity: O(1) for the 'max_val' variable,\n  # but overall space is O(1) since it scales independently of list size.\n  max_val = my_list[0]\n\n  # Time Complexity: O(n) - We must look at every item once\n  for item in my_list:\n    if item > max_val:\n      max_val = item\n\n  return max_val\n```\n\n*What about a true **$O(n)$ Space Complexity** example?* \nImagine a function that takes a list and creates a brand-new copy of it containing only even numbers:\n\n```python\ndef get_evens(my_list):\n  # Space Complexity: O(n)\n  # The 'evens' list grows in direct proportion to the size of my_list.\n  # In the worst case (all numbers are even), it stores 'n' elements in memory.\n  evens = []\n\n  for item in my_list:\n    if item % 2 == 0:\n      evens.append(item)\n\n  return evens\n```\n\n### Example 3: $O(n^2)$ — Quadratic Time\nThis function compares every item in a list against every other item using nested loops.\n\n```python\ndef print_all_pairs(my_list):\n  # Time Complexity: O(n^2) - For every item in the outer loop,\n  # the inner loop runs completely from start to finish.\n  for i in my_list:\n    for j in my_list:\n      print(i, j)\n```\n\n---\n\n## 5. Common Misconceptions\n\n* **Misconception 1:** *\"Big-O measures the exact time in seconds it takes for code to run.\"*\n  * **Reality:** Big-O does *not* measure seconds. A supercomputer running an $O(n^2)$ algorithm might finish faster than a smartphone running an $O(n)$ algorithm for a small input. Big-O measures *how scalability behaves* as inputs grow towards infinity.\n* **Misconception 2:** *\"Big-O only applies to time.\"*\n  * **Reality:** As we saw in Section 4, Big-O applies just as heavily to **space (memory)**. Programmers frequently balance time complexity against space complexity (e.g., using more memory to cache data so the program runs faster).\n* **Misconception 3:** *\"If my code is fast on my laptop right now, it is an O(1) algorithm.\"*\n  * **Reality:** Just because a dataset is small today doesn't mean the algorithm is efficient. An $O(n^2)$ algorithm will feel instant with 10 items, but will completely freeze your computer if you feed it 100,000 items.\n\n---\n\n## 6. Summary\n\n* **Big-O Notation** is a tool to measure the scalability and efficiency of algorithms regarding **Time** and **Space**.\n* **$O(1)$** is the best (constant), **$O(\\log n)$** is very efficient (logarithmic), **$O(n)$** grows steadily (linear), and **$O(n^2)$** grows rapidly and can become slow quickly (quadratic).\n* We always look at the **worst-case scenario** and drop constants when evaluating Big-O.\n* Balancing **Time Complexity** (how fast it runs) and **Space Complexity** (how much memory it uses) is a core skill in software development.",
+      "quiz": {
+        "questions": [
+          {
+            "question": "What does Big-O notation primarily measure about an algorithm?",
+            "options": [
+              "The exact time in seconds the code takes to execute on a computer",
+              "How the running time or memory usage grows as the input data gets larger",
+              "The amount of power consumed by the computer processor while running",
+              "The total number of lines of source code written by the programmer"
+            ],
+            "correct_answer": 1,
+            "explanation": "Big-O notation is a mathematical way to describe how the running time or memory usage of an algorithm scales and grows as the input data gets larger, rather than measuring exact seconds or lines of code."
+          },
+          {
+            "question": "Which of the following scenarios best represents constant time complexity, or O(1)?",
+            "options": [
+              "Comparing every item in a list against every other item using nested loops",
+              "Looping through every single item in a list once to find a specific value",
+              "Cutting a phone book in half repeatedly until you find a specific name",
+              "Looking at the very first item in a list, no matter how large the list is"
+            ],
+            "correct_answer": 3,
+            "explanation": "An algorithm with constant time complexity takes the exact same number of steps regardless of how big the input is, such as directly accessing the first item in a list of any size."
+          },
+          {
+            "question": "When programmers evaluate an algorithm using Big-O notation, what specific scenario are they almost always measuring?",
+            "options": [
+              "The absolute best-case scenario where the algorithm finishes instantly",
+              "The median resource usage observed over multiple test runs",
+              "The average performance when given randomly sorted data inputs",
+              "The worst-case scenario, representing the maximum possible steps the code could take"
+            ],
+            "correct_answer": 3,
+            "explanation": "Big-O notation almost always focuses on the worst-case scenario, which tells us the maximum number of steps or maximum memory your code could possibly consume."
+          },
+          {
+            "question": "What happens to the running time of an algorithm with O(n^2) quadratic time complexity if you double the size of the input data?",
+            "options": [
+              "The running time stays exactly the same",
+              "The running time becomes twice as long",
+              "The running time becomes four times as long",
+              "The running time becomes ten times as long"
+            ],
+            "correct_answer": 2,
+            "explanation": "Quadratic time complexity grows quadratically, meaning that if you double the input size, the running time increases by a factor of four, which is commonly seen when using nested loops."
+          },
+          {
+            "question": "What does Space Complexity measure in the context of computer algorithms?",
+            "options": [
+              "How much extra memory or RAM an algorithm consumes as the input size grows",
+              "The amount of blank whitespace required between lines of clean source code",
+              "The physical amount of storage space your project folder takes up on a hard drive",
+              "The screen resolution needed to properly view and debug the application"
+            ],
+            "correct_answer": 0,
+            "explanation": "Space complexity measures how much extra memory and RAM an algorithm consumes as the size of the input data grows larger."
+          }
+        ],
+        "flashcards": [
+          {
+            "front": "What is Big-O Notation?",
+            "back": "A mathematical way to describe how the running time or memory usage of an algorithm grows as the input data gets larger."
+          },
+          {
+            "front": "What does O(1) represent?",
+            "back": "Constant time or space, meaning the algorithm takes the exact same number of steps or uses the same memory no matter how large the input is."
+          },
+          {
+            "front": "What does O(n) represent?",
+            "back": "Linear time or space, meaning the running time or memory usage grows directly in proportion to the input size."
+          },
+          {
+            "front": "What scenario does Big-O notation almost always measure?",
+            "back": "The worst-case scenario, which is the maximum number of steps or memory your code could possibly take."
+          },
+          {
+            "front": "What is Space Complexity?",
+            "back": "A measure of how much extra memory or RAM an algorithm consumes as the input size grows."
+          }
+        ]
+      },
+      "evaluation": {
+        "accuracy": 100.0,
+        "coverage": 95.0,
+        "clarity": 100.0,
+        "quiz_quality": 100.0,
+        "overall_score": 98.8,
+        "strengths": [
+          "Exceptional use of relatable analogies (phone book) for a beginner audience.",
+          "Clear differentiation between time and space complexity with concrete Python code examples.",
+          "Addresses common misconceptions directly, which helps prevent early misunderstandings.",
+          "The quiz questions accurately test core concepts and align well with the study guide material without any flawed distractors."
+        ],
+        "weaknesses": [
+          "O(log n) was introduced in the overview and common complexities list, but was not demonstrated with a practical code example like the other complexities were."
+        ],
+        "teaching_feedback": "The study guide is exceptionally well-written for beginners. To make it even better, add a simple code example or walkthrough for O(log n) (such as a basic description or iterative binary search) since it is introduced in the key complexities list but skipped in the practical code examples section.",
+        "quiz_feedback": "The quiz is well-crafted, appropriate for the student level, and features clear distractors and accurate answers. No changes are required."
+      },
+      "grade": {
+        "accuracy": 85.0,
+        "coverage": 85.7,
+        "clarity": 95.0,
+        "quiz_correctness": 100.0,
+        "overall": 91.4,
+        "covered_concepts": [
+          "Growth with input size n",
+          "Upper bound",
+          "Dropping constants and lower-order terms",
+          "Common complexity classes",
+          "Worst, best and average case",
+          "Space complexity"
+        ],
+        "factual_errors": [
+          "The study guide and quiz omit mention of Big-Omega, Big-Theta, binary search running time ($O(\\log n)$), and merge sort running time ($O(n \\log n)$) despite them being in the reference key concepts and facts."
+        ],
+        "incorrect_questions": [],
+        "keyword_coverage": 71.4
+      }
+    },
+    "agent_log": [
+      {
+        "Agent": "Teaching Agent",
+        "Action": "Generated study guide",
+        "Duration": 4.29,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:26:56"
+      },
+      {
+        "Agent": "Quiz Agent",
+        "Action": "Generated quiz and flashcards",
+        "Duration": 3.71,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:27:00"
+      },
+      {
+        "Agent": "Evaluation Agent",
+        "Action": "Reviewed lesson and quiz",
+        "Duration": 1.4,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:27:01"
+      },
+      {
+        "Agent": "Teaching Agent",
+        "Action": "Refined study guide with feedback",
+        "Duration": 5.72,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:27:07"
+      },
+      {
+        "Agent": "Quiz Agent",
+        "Action": "Refined quiz and flashcards",
+        "Duration": 2.9,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:27:10"
+      },
+      {
+        "Agent": "Evaluation Agent",
+        "Action": "Reviewed refined materials",
+        "Duration": 2.95,
+        "Status": "Completed",
+        "Timestamp": "2026-12-03 22:27:13"
+      }
+    ]
+  }
+}

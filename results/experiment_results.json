@@ -1,0 +1,2243 @@
+{
+  "meta": {
+    "started": "2026-12-03 22:10:04",
+    "updated": "2026-12-03 22:29:31"
+  },
+  "results": [
+    {
+      "id": "T01",
+      "topic": "Breadth-First Search and Depth-First Search",
+      "category": "Artificial Intelligence",
+      "level": "Beginner",
+      "timestamp": "2026-12-03 22:10:04",
+      "baseline": {
+        "duration": 12.106,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 85.0,
+          "coverage": 83.3,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 90.8,
+          "covered_concepts": [
+            "Queue for BFS",
+            "Stack or recursion for DFS",
+            "Shortest path in unweighted graphs",
+            "Backtracking",
+            "Visited set to avoid revisiting nodes"
+          ],
+          "factual_errors": [
+            "The study guide and quiz omit the O(V + E) time complexity for both BFS and DFS."
+          ],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 90.0,
+          "coverage": 83.3,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 92.1,
+          "covered_concepts": [
+            "Queue for BFS",
+            "Stack or recursion for DFS",
+            "Shortest path in unweighted graphs",
+            "Backtracking",
+            "Visited set to avoid revisiting nodes"
+          ],
+          "factual_errors": [
+            "The study guide omits the time complexity O(V + E) for both BFS and DFS."
+          ],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 83.3,
+          "coverage": 66.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 86.2,
+          "covered_concepts": [
+            "Queue for BFS",
+            "Stack or recursion for DFS",
+            "Shortest path in unweighted graphs",
+            "Backtracking"
+          ],
+          "factual_errors": [
+            "The study guide omits time complexity O(V + E) and the visited set concept."
+          ],
+          "incorrect_questions": [],
+          "keyword_coverage": 66.7
+        }
+      },
+      "multi_agent": {
+        "duration": 31.44,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Exceptional analogy use (maze, stack of plates, line at a store) tailored perfectly for a beginner level.",
+            "Clear separation of BFS and DFS strategies, use cases, and underlying data structures.",
+            "Addresses common misconceptions directly and accurately, including the necessity of a visited list.",
+            "Quiz questions are well-crafted with plausible distractors, unambiguous correct answers, and clear explanations."
+          ],
+          "weaknesses": [
+            "Could briefly mention space complexity differences (e.g., BFS keeping wide levels in memory vs. DFS keeping deep paths on the stack) in a high-level way, though the memory trade-off is lightly touched upon."
+          ],
+          "teaching_feedback": "The study guide is remarkably clear and well-structured. Keep using concrete analogies like mazes and family trees for beginner topics. To make it even better, you could include a tiny text-based diagram of a simple graph to visually show how BFS vs. DFS visits nodes in a different order.",
+          "quiz_feedback": "The quiz is well-balanced, aligned with the study guide, and appropriately challenging for beginners. No changes are required; continue maintaining this standard of distinct distractors and helpful explanations."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Exceptionally clear, beginner-friendly analogies (social media degrees of separation, physical mazes).",
+            "Precise definitions of key graph terminology (node, edge, queue, stack).",
+            "Well-structured sections with strong formatting and readable ASCII graph diagrams.",
+            "The quiz questions accurately test core concepts and feature plausible distractors."
+          ],
+          "weaknesses": [
+            "Minor missed opportunity to explicitly mention visited sets/tracking visited nodes to prevent infinite loops in cyclic graphs, though for a beginner introduction this is acceptable."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written for a beginner. To make it even better, briefly mention the concept of a 'visited' tracking mechanism or visited set, explaining why algorithms need it to avoid getting stuck in loops on cyclic graphs.",
+          "quiz_feedback": "The quiz is well-designed, aligned with the beginner level, and has unambiguous correct answers. No changes needed."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T02",
+      "topic": "A* Search",
+      "category": "Artificial Intelligence",
+      "level": "Intermediate",
+      "timestamp": "2026-12-03 22:10:44",
+      "baseline": {
+        "duration": 14.136,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Evaluation function f = g + h",
+            "Heuristic function",
+            "Admissibility",
+            "Consistency",
+            "Optimality",
+            "Relation to Dijkstra or uniform-cost search"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 66.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 89.2,
+          "covered_concepts": [
+            "Evaluation function f = g + h",
+            "Heuristic function",
+            "Admissibility",
+            "Optimality"
+          ],
+          "factual_errors": [
+            "Misconception 2 in section 5 states that A* is vastly more efficient than Dijkstra's algorithm because Dijkstra's is an 'exhaustive search' that explores every node, whereas Dijkstra's is actually a special case of A* (with h=0) and uses a priority queue to explore nodes in order of cost rather than blindly exploring everything."
+          ],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 83.3,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 95.8,
+          "covered_concepts": [
+            "Evaluation function f = g + h",
+            "Heuristic function",
+            "Admissibility",
+            "Consistency",
+            "Optimality"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_agent": {
+        "duration": 22.69,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Clear, intuitive analogies used in the introduction (city routes, obstacles).",
+            "Accurate breakdown of the core formula $f(n) = g(n) + h(n)$ and data structures (Open/Closed lists).",
+            "Good coverage of admissibility and misconceptions regarding heuristics.",
+            "Quiz questions are well-crafted with plausible distractors and target both conceptual and procedural understanding."
+          ],
+          "weaknesses": [
+            "Slight omission: Does not explicitly mention consistency (monotonicity), though admissibility is well covered.",
+            "Flashcard 5 mentions skipping nodes in the Closed List, which is generally true for standard graph search, but in grid-based paths with variable costs sometimes re-opening is discussed—though for standard A* on graphs with consistent heuristics, skipping is correct. Minor detail."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and clear. To make it even better for an intermediate student, briefly introduce the concept of 'consistency' (monotonicity) alongside admissibility in the misconceptions or key concepts section.",
+          "quiz_feedback": "The quiz is solid, accurate, and tightly aligned with the study guide. No major changes required."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Exceptionally clear and engaging explanation of A* search tailored perfectly for an intermediate level.",
+            "Comprehensive coverage of core concepts including g(n), h(n), f(n), Open Set, Closed Set, admissibility, and consistency.",
+            "Great practical example using grid navigation and Manhattan distance.",
+            "The quiz questions are robust, well-constructed, feature plausible distractors, and accurately test conceptual understanding rather than mere rote memorization."
+          ],
+          "weaknesses": [
+            "Minor missing concept: Mentioning tie-breaking strategies in A* (e.g., favoring lower $h$ when $f$ values are equal) could enhance performance and completeness for intermediate students, though not strictly required."
+          ],
+          "teaching_feedback": "The study guide is of very high quality. To make it even better for intermediate students, consider adding a brief note on tie-breaking strategies in the priority queue (e.g., preferring nodes with lower heuristic values when $f(n)$ scores are tied) to optimize performance in grid-based environments.",
+          "quiz_feedback": "The quiz is exceptionally well-written, with accurate answer keys, clear explanations, and strong conceptual distractors. No changes needed."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T03",
+      "topic": "Minimax and Alpha-Beta Pruning",
+      "category": "Artificial Intelligence",
+      "level": "Advanced",
+      "timestamp": "2026-12-03 22:15:34",
+      "baseline": {
+        "duration": 38.564,
+        "api_calls": 3,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "MAX and MIN players",
+            "Zero-sum game",
+            "Alpha and beta bounds",
+            "Pruning does not change the result",
+            "Move ordering",
+            "Evaluation function for depth-limited search"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 66.7
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "MAX and MIN players",
+            "Zero-sum game",
+            "Alpha and beta bounds",
+            "Pruning does not change the result",
+            "Move ordering",
+            "Evaluation function for depth-limited search"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "MAX and MIN players",
+            "Zero-sum game",
+            "Alpha and beta bounds",
+            "Pruning does not change the result",
+            "Move ordering",
+            "Evaluation function for depth-limited search"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_agent": {
+        "duration": 42.59,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Exception choice of concrete numerical walk-through in the study guide, making the mechanics of alpha-beta pruning crystal clear.",
+            "Advanced-level terminology and depth are well-calibrated (e.g., discussing $O(b^{d/2})$ time complexity, move ordering effects, and localized bounds).",
+            "Quiz questions are well-written, multi-layered, and avoid superficial recall by testing conceptual understanding and application.",
+            "Comprehensive coverage of common misconceptions."
+          ],
+          "weaknesses": [
+            "Minor point: Could briefly mention transposition tables or iterative deepening as advanced extensions for completeness at an advanced level, though current coverage is already very strong."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written, rigorous, and clear. Maintain this high standard of pedagogical framing and precise mathematical definitions for future modules.",
+          "quiz_feedback": "The quiz questions are pristine. They use sophisticated phrasing appropriate for advanced students while remaining completely unambiguous and tightly aligned with the study guide material."
+        },
+        "internal_refined": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Rigorous, mathematically sound explanations of Minimax and Alpha-Beta pruning tailored well to an advanced level.",
+            "Clear pseudocode and a concrete trace walkthrough that illustrates the mechanics of pruning.",
+            "Well-crafted multiple-choice questions with plausible distractors and thorough explanations.",
+            "Excellent inclusion of common misconceptions to deepen conceptual understanding."
+          ],
+          "weaknesses": [
+            "Minor notation nuance: In Section 4 (Beta Cutoff), it states 'If a Max node's current value alpha becomes >= beta...'. Usually, alpha is maintained at the Max node and compared against the ancestor's beta, but phrasing it as the node's value can occasionally blur the distinction between alpha and beta updates depending on local vs inherited bounds. However, the logic remains clear overall."
+          ],
+          "teaching_feedback": "Maintain the rigorous tone and clear structural organization. Ensure that the distinction between bounds local to a node versus inherited bounds from ancestors is kept crystal clear to prevent any minor confusion regarding alpha and beta propagation.",
+          "quiz_feedback": "The quiz is of very high quality, featuring rigorous conceptual questions that align perfectly with advanced-level adversarial search. No major changes needed."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T04",
+      "topic": "Supervised vs Unsupervised Learning",
+      "category": "Machine Learning",
+      "level": "Beginner",
+      "timestamp": "2026-12-03 22:16:24",
+      "baseline": {
+        "duration": 6.105,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Labeled data",
+            "Classification",
+            "Regression",
+            "Unlabeled data",
+            "Clustering",
+            "Dimensionality reduction"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 50.0,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 85.0,
+          "covered_concepts": [
+            "Labeled data",
+            "Unlabeled data",
+            "Clustering"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Labeled data",
+            "Classification",
+            "Regression",
+            "Unlabeled data",
+            "Clustering",
+            "Dimensionality reduction"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_agent": {
+        "duration": 30.24,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Excellent, relatable analogies (child learning with animals) that suit a beginner audience perfectly.",
+            "Clear definitions of key terms like Data, Labels, Features, and Algorithms.",
+            "Pragmatic distinction between supervised and unsupervised learning with strong real-world examples.",
+            "Quiz questions are well-crafted, highly relevant, and feature strong, plausible distractors."
+          ],
+          "weaknesses": [
+            "Minor missed opportunity to explicitly mention sub-categories (like classification/regression for supervised, and clustering/association for unsupervised) in the main text body, though they appear briefly in the summary.",
+            "Flashcards are comprehensive but could include a flashcard specifically for 'Feature' vs 'Label' contrast."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written for beginners. To make it a 100/100, briefly elaborate on the sub-categories mentioned in the summary (classification vs. regression, and clustering) within the detailed explanation sections so students have full context before reaching the summary.",
+          "quiz_feedback": "The quiz is of very high quality with accurate answers and strong distractors. No major improvements needed; keep maintaining this standard of question design."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 95.0,
+          "quiz_quality": 100.0,
+          "overall_score": 97.5,
+          "strengths": [
+            "Clear, intuitive analogies (e.g., flashcard tutor vs. sorting Lego bricks) that resonate well with beginners.",
+            "Well-structured breakdown distinguishing between classification, regression, clustering, and association.",
+            "Effective use of a comparison table to summarize core differences.",
+            "High-quality quiz questions with plausible distractors and accurate marked answers that directly test the study guide's learning objectives.",
+            "Solid flashcards covering the core definitions."
+          ],
+          "weaknesses": [
+            "Could briefly mention semi-supervised learning or reinforcement learning in passing to contextualize where supervised and unsupervised fit into the broader ML landscape, though not strictly required for a beginner guide on these two specific topics."
+          ],
+          "teaching_feedback": "The study guide is exceptionally clear, well-formatted, and appropriately scoped for a beginner. Maintain this standard of using relatable analogies and clear sub-categorizations in future guides.",
+          "quiz_feedback": "The quiz questions are robust, clear, and well-aligned with both the beginner level and the content of the study guide. No changes needed."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T05",
+      "topic": "Linear Regression",
+      "category": "Machine Learning",
+      "level": "Beginner",
+      "timestamp": "2026-12-03 22:17:08",
+      "baseline": {
+        "duration": 34.937,
+        "api_calls": 2,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 33.3,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 80.8,
+          "covered_concepts": [
+            "Weights and intercept",
+            "Mean squared error / least squares"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 50.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 50.0,
+          "clarity": 98.0,
+          "quiz_correctness": 100.0,
+          "overall": 85.8,
+          "covered_concepts": [
+            "Weights and intercept",
+            "Mean squared error / least squares",
+            "Linearity and other assumptions"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 33.3
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 85.0,
+          "coverage": 16.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 74.2,
+          "covered_concepts": [
+            "Weights and intercept"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 16.7
+        }
+      },
+      "multi_agent": {
+        "duration": 27.23,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 98.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.2,
+          "strengths": [
+            "Clear, intuitive real-world examples (house prices, study time vs. exam score) that perfectly suit a beginner level.",
+            "Excellent explanation of OLS (Ordinary Least Squares) breaking it down into simple steps.",
+            "Useful and accurate handling of common misconceptions, specifically addressing causation vs. correlation.",
+            "Quiz questions are well-aligned with the study guide text, featuring plausible distractors and correct math/logic."
+          ],
+          "weaknesses": [
+            "Brief mention of Multiple Linear Regression in the misconceptions section, but it could be expanded slightly in the key concepts or examples section to give a complete picture of why multiple variables matter.",
+            "No major factual errors found in either the study guide or the quiz."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written for beginners. To make it even better, consider adding a brief subsection or sentence in the practical examples showing what a multiple linear regression equation looks like (e.g., adding a second variable like study hours plus sleep hours), since it's already teased in the misconceptions section.",
+          "quiz_feedback": "The quiz is solid, accurate, and matches the content well. Keep up the high standard of question design, ensuring distractors remain plausible and directly tied to common student misunderstandings."
+        },
+        "internal_refined": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Clear, intuitive real-world examples (house prices, exam scores, sleep hours) that resonate well with beginners.",
+            "Excellent differentiation between simple and multiple linear regression.",
+            "Strong and explicit call-out of common misconceptions, specifically addressing the 'correlation does not equal causation' fallacy.",
+            "Quiz questions directly test comprehension of core terms, equations, and limitations without being overly obscure or misleading."
+          ],
+          "weaknesses": [
+            "Minor missing detail: The study guide mentions finding the best values for $m$ and $b$ so that distance is minimized, but doesn't explicitly name 'Least Squares' or 'Residuals' as the underlying mechanism, which is standard introductory terminology.",
+            "Flashcard 5 covers the algebra form, but could benefit from explicitly linking it to the statistical notation ($\beta_0$ and $\beta_1$)."
+          ],
+          "teaching_feedback": "To elevate the study guide further, introduce the term 'residuals' or 'least squares' briefly when explaining how the line of best fit is calculated, as beginners frequently encounter these terms in introductory statistics courses.",
+          "quiz_feedback": "The quiz is well-constructed, accurate, and appropriately leveled. No major changes needed, but future quizzes could include one simple calculation question based on the example equations provided in the guide."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T06",
+      "topic": "Logistic Regression",
+      "category": "Machine Learning",
+      "level": "Intermediate",
+      "timestamp": "2026-12-03 22:17:46",
+      "baseline": {
+        "duration": 5.916,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 98.8,
+          "covered_concepts": [
+            "Sigmoid function",
+            "Probability output",
+            "Decision boundary and threshold",
+            "Cross-entropy / log loss",
+            "Log-odds",
+            "Softmax for multiclass"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Sigmoid function",
+            "Probability output",
+            "Decision boundary and threshold",
+            "Cross-entropy / log loss",
+            "Log-odds",
+            "Softmax for multiclass"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 80.0,
+          "coverage": 66.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 85.4,
+          "covered_concepts": [
+            "Sigmoid function",
+            "Probability output",
+            "Decision boundary and threshold",
+            "Log-odds"
+          ],
+          "factual_errors": [
+            "The study guide omits training mechanics such as optimization, cross-entropy loss, and multiclass extension via softmax."
+          ],
+          "incorrect_questions": [],
+          "keyword_coverage": 66.7
+        }
+      },
+      "multi_agent": {
+        "duration": 60.47,
+        "api_calls": 9,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Clear distinction between linear and logistic regression, specifically addressing why MSE fails due to non-convexity.",
+            "Comprehensive coverage of core concepts including log-odds, sigmoid transformation, MLE, and decision boundaries.",
+            "Well-crafted practical examples and realistic common misconceptions that target typical student confusions at the intermediate level.",
+            "Quiz and flashcard questions directly test conceptual understanding rather than mere memorization, featuring high-quality distractors."
+          ],
+          "weaknesses": [
+            "Minor detail: While multinomial logistic regression is briefly mentioned in misconceptions, the actual mechanics of the logit link function or odds ratio calculation could be slightly expanded for a deeper intermediate dive.",
+            "No major factual errors or structural flaws found in either the guide or quiz."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-structured and clear. To make it even stronger for an intermediate audience, you could add a brief mathematical expansion showing the log-odds (logit) equation explicitly linked to the linear combination of weights.",
+          "quiz_feedback": "The quiz is well-designed with plausible distractors and accurate answer keys. No changes are strictly necessary, but maintaining this high standard of scenario-based questioning across future topics is highly recommended."
+        },
+        "internal_refined": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Clear, intuitive introduction bridging linear regression to logistic regression.",
+            "Excellent step-by-step mathematical breakdown showing odds, log-odds, and the sigmoid function derivation.",
+            "Practical example with concrete calculations (study hours vs. exam pass) makes abstract math digestible.",
+            "Well-designed quiz questions that appropriately test conceptual understanding rather than rote memorization at an intermediate level."
+          ],
+          "weaknesses": [
+            "Minor omission: The study guide mentions how parameters are evaluated or learned conceptually, but does not explicitly mention *Binary Cross-Entropy Loss* or maximum likelihood estimation (MLE), which are core concepts for an intermediate study guide on logistic regression.",
+            "The quiz is slightly short (5 questions), though the questions themselves are high quality."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and clear. To make it fully comprehensive for an intermediate level, add a brief section on how logistic regression models are trained—specifically introducing Binary Cross-Entropy (Log Loss) and the concept of Maximum Likelihood Estimation (MLE), as optimization is a critical pillar of machine learning algorithms.",
+          "quiz_feedback": "The quiz questions and distractors are well-crafted and directly tied to the study guide. To improve further, consider adding 2-3 more questions covering model training/loss functions (like Binary Cross-Entropy) once that is added to the study guide."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T07",
+      "topic": "Bias-Variance Tradeoff",
+      "category": "Machine Learning",
+      "level": "Intermediate",
+      "timestamp": "2026-12-03 22:19:03",
+      "baseline": {
+        "duration": 15.464,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 85.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 93.9,
+          "covered_concepts": [
+            "Bias",
+            "Variance",
+            "Irreducible error",
+            "Underfitting",
+            "Overfitting",
+            "Model complexity"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Bias",
+            "Variance",
+            "Irreducible error",
+            "Underfitting",
+            "Overfitting",
+            "Model complexity",
+            "Regularization or ensembling as remedies"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Bias",
+            "Variance",
+            "Irreducible error",
+            "Underfitting",
+            "Overfitting",
+            "Model complexity",
+            "Regularization or ensembling as remedies"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_agent": {
+        "duration": 46.37,
+        "api_calls": 7,
+        "internal_initial": {
+          "accuracy": 98.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.2,
+          "strengths": [
+            "Clear, intuitive analogies (e.g., straight ruler for bias, memorizing test answers for variance).",
+            "Flawless integration of the mathematical formula for total generalization error.",
+            "Well-crafted, scenario-based multiple-choice questions that test deep conceptual understanding rather than rote memorization.",
+            "Effective use of formatting, headings, and clear separation of common misconceptions."
+          ],
+          "weaknesses": [
+            "Could slightly expand on concrete mitigation techniques (such as regularization, cross-validation, or ensemble methods) to better equip an intermediate student for practical applications."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and clear. To make it even better for an intermediate student, consider adding a brief subsection on how we actually manage or mitigate bias and variance in practice (e.g., introducing regularization like L1/L2, pruning for decision trees, or using cross-validation).",
+          "quiz_feedback": "The quiz is of very high quality. All questions are accurate, distractors are plausible and target common misunderstandings, and the explanations are concise and educational. No changes are required for the quiz."
+        },
+        "internal_refined": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Clear, intuitive explanations of bias, variance, underfitting, and overfitting tailored well to an intermediate level.",
+            "Good practical examples (house prices) and actionable mitigation strategies.",
+            "Quiz questions are well-designed with plausible distractors and accurate key markings."
+          ],
+          "weaknesses": [
+            "Could briefly mention the mathematical formulation or expected test error decomposition formula (Error = Bias^2 + Variance + Irreducible Error) to better ground intermediate learners.",
+            "Minor depth omission regarding the trade-off curve visualization details (e.g., total error curve vs. individual curves)."
+          ],
+          "teaching_feedback": "The study guide is exceptionally clear and well-structured. To make it even better for intermediate students, include the formal mathematical breakdown of expected prediction error ($Bias^2 + Variance + Irreducible Error$) to bridge conceptual understanding with statistical learning theory.",
+          "quiz_feedback": "The quiz is solid, accurate, and directly aligns with the study guide. No major changes are needed, but future quizzes could incorporate a scenario-based question involving cross-validation or learning curves."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T08",
+      "topic": "Decision Trees",
+      "category": "Machine Learning",
+      "level": "Beginner",
+      "timestamp": "2026-12-03 22:19:54",
+      "baseline": {
+        "duration": 7.106,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Root, internal nodes and leaves",
+            "Splitting on features",
+            "Impurity measures",
+            "Overfitting",
+            "Pruning and depth limits",
+            "Interpretability"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 85.0,
+          "coverage": 66.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 86.7,
+          "covered_concepts": [
+            "Root, internal nodes and leaves",
+            "Splitting on features",
+            "Overfitting",
+            "Interpretability"
+          ],
+          "factual_errors": [
+            "The study guide mentions how the algorithm finds the best split by picking the one that best separates data, but it omits quantitative impurity measures like Gini impurity or entropy (information gain) required by the key facts."
+          ],
+          "incorrect_questions": [],
+          "keyword_coverage": 66.7
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 83.3,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 94.6,
+          "covered_concepts": [
+            "Root, internal nodes and leaves",
+            "Splitting on features",
+            "Impurity measures",
+            "Overfitting",
+            "Interpretability"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 50.0
+        }
+      },
+      "multi_agent": {
+        "duration": 34.35,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Excellent use of everyday analogies (choosing whether to play soccer) to make beginner concepts intuitive.",
+            "Clear definitions of key structural components (Root Node, Internal Nodes, Leaf Nodes, Branches).",
+            "Great inclusion of common misconceptions to clarify edge cases like non-binary splits and overfitting.",
+            "The quiz questions accurately test the core concepts presented in the study guide with plausible distractors."
+          ],
+          "weaknesses": [
+            "Minor missing concept: Mentioning how algorithms choose the 'best split' (e.g., a brief intuition about purity or information gain) could enhance the explanation of how trees are built, though it is optional for an absolute beginner level."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-structured and clear. To make it even better for absolute beginners, you could add a tiny teaser about *how* the computer picks the best split (mentioning 'sorting things into clean, organized groups' using information or purity) in Section 3.",
+          "quiz_feedback": "The quiz is well-crafted, aligned with the study guide, and appropriately tuned to a beginner level. No changes needed."
+        },
+        "internal_refined": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Engaging and beginner-friendly tone with relatable analogies (like deciding to play basketball or approving a loan).",
+            "Clear definitions of key architectural terms (Root node, Internal node, Leaf node, Branches).",
+            "Effective addressing of common misconceptions, especially explaining overfitting in simple terms.",
+            "Well-structured quiz with plausible distractors that directly reinforce the study guide content."
+          ],
+          "weaknesses": [
+            "Does not explicitly mention standard technical terminology for purity metrics like Entropy or Gini Impurity, even though the intuitive concept of purity is covered.",
+            "Quiz questions are all multiple-choice; could slightly benefit from varying question formats if possible, though current questions are high quality."
+          ],
+          "teaching_feedback": "The study guide is exceptionally clear and well-suited for beginners. To make it even better, briefly introduce the term 'Gini Impurity' or 'Information Gain' in Section 3 as a parenthetical or bonus concept, just so students hear the actual terminology used in data science.",
+          "quiz_feedback": "The quiz is well-crafted, aligned with the beginner level, and has unambiguous correct answers. Maintain this standard of question design, ensuring distractors remain plausible yet clearly incorrect."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T09",
+      "topic": "Support Vector Machines",
+      "category": "Machine Learning",
+      "level": "Advanced",
+      "timestamp": "2026-12-03 22:20:37",
+      "baseline": {
+        "duration": 8.569,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Maximum margin hyperplane",
+            "Support vectors",
+            "Soft margin and slack",
+            "Regularization parameter C",
+            "Kernel trick",
+            "Hinge loss"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Maximum margin hyperplane",
+            "Support vectors",
+            "Soft margin and slack",
+            "Regularization parameter C",
+            "Kernel trick",
+            "Hinge loss"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 66.7
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Maximum margin hyperplane",
+            "Support vectors",
+            "Soft margin and slack",
+            "Regularization parameter C",
+            "Kernel trick",
+            "Hinge loss"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_agent": {
+        "duration": 65.72,
+        "api_calls": 10,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Exceptionally clear and mathematically rigorous explanations of both primal and dual SVM formulations.",
+            "Brings in advanced concepts like KKT conditions, slack variables, and structural risk minimization accurately.",
+            "Code example correctly uses scikit-learn best practices including pipelines and GridSearchCV.",
+            "Quiz questions are challenging, conceptually deep, and feature extremely plausible distractors suitable for an advanced student."
+          ],
+          "weaknesses": [
+            "Minor omission: Could briefly mention the dual representation's dependency on Mercer's Theorem to make the kernel section completely comprehensive for an advanced level.",
+            "Could have included a brief mention of hinge loss as the surrogate loss function equivalent to soft-margin SVMs."
+          ],
+          "teaching_feedback": "The study guide is of exceptionally high quality. To make it even more comprehensive for advanced students, consider adding a brief note on Mercer's Theorem regarding valid kernel functions and connecting the soft-margin formulation to hinge loss optimization.",
+          "quiz_feedback": "The quiz is exceptionally well-crafted, rigorous, and directly tests conceptual understanding rather than mere memorization. No changes required."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Rigorous, mathematically sound coverage of advanced SVM concepts including primal/dual formulations, Mercer's theorem, and hinge loss equivalence.",
+            "Well-structured sections that smoothly transition from theory to practical implementation.",
+            "High-quality quiz questions with plausible distractors and precise, educational explanations tailored to an advanced level.",
+            "Effective use of clear Python examples and explicit debunking of common misconceptions."
+          ],
+          "weaknesses": [
+            "Minor omission: Could briefly mention KKT (Karush-Kuhn-Tucker) conditions explicitly in the context of support vectors and dual variables, which is standard for advanced treatments of SVM duality."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written for an advanced level. To make it absolute top-tier, consider adding a brief subsection on KKT (Karush-Kuhn-Tucker) conditions to complete the theoretical picture of Lagrangian duality and why only support vectors have non-zero Lagrange multipliers.",
+          "quiz_feedback": "The quiz is pristine. All questions have correct keys, highly plausible distractors, and appropriately challenging phrasing for advanced students."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T10",
+      "topic": "Neural Networks and Backpropagation",
+      "category": "Machine Learning",
+      "level": "Advanced",
+      "timestamp": "2026-12-03 22:21:47",
+      "baseline": {
+        "duration": 12.3,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Layers, weights and biases",
+            "Activation functions",
+            "Forward pass",
+            "Chain rule",
+            "Gradient descent and learning rate",
+            "Vanishing or exploding gradients"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Layers, weights and biases",
+            "Activation functions",
+            "Forward pass",
+            "Chain rule",
+            "Gradient descent and learning rate",
+            "Vanishing or exploding gradients"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Layers, weights and biases",
+            "Activation functions",
+            "Forward pass",
+            "Chain rule",
+            "Gradient descent and learning rate",
+            "Vanishing or exploding gradients"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_agent": {
+        "duration": 58.14,
+        "api_calls": 8,
+        "internal_initial": {
+          "accuracy": 95.0,
+          "coverage": 95.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 95.0,
+          "strengths": [
+            "Rigorous mathematical formulation using vectorization and proper matrix notation.",
+            "Clear distinction between backpropagation and optimization algorithms.",
+            "Advanced conceptual coverage including reverse-mode automatic differentiation and computation graphs."
+          ],
+          "weaknesses": [
+            "Minor potential ambiguity in notation regarding matrix dimensions during batch vectorization, though mathematically sound in context."
+          ],
+          "teaching_feedback": "Maintain the current level of rigor and technical depth. Ensure all matrix-vector dimension dimensions are explicitly stated where helpful for advanced practitioners.",
+          "quiz_feedback": "The quiz is well-designed, challenging, and directly aligned with advanced concepts. Keep the focus on conceptual mechanics and mathematical derivations."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Rigorously treats the mathematical foundations, including dimensions and vector-jacobian products, appropriate for an advanced level.",
+            "Provides a clean, functional NumPy implementation that clearly mirrors the theoretical equations.",
+            "Addresses common misconceptions directly and accurately.",
+            "The quiz questions are challenging, conceptually deep, and feature highly plausible distractors."
+          ],
+          "weaknesses": [
+            "Could briefly touch upon computational graph memory overhead (storing activations for the backward pass) as an advanced consideration.",
+            "Could mention vanishing/exploding gradients explicitly in the context of deep architectures and the recurrent nature of backpropagation equations."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and precise. To make it truly exhaustive for advanced students, consider adding a brief subsection on memory complexity during training (e.g., storing intermediate activations $A^{[l]}$ for the backward pass) and a short discussion on numerical stability (e.g., vanishing/exploding gradients through repeated VJP chain multiplications).",
+          "quiz_feedback": "The quiz is of very high quality, with robust questions and unambiguous correct answers. No changes are required. Maintain this level of rigor and pedagogical design in future quizzes."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T11",
+      "topic": "K-Means Clustering",
+      "category": "Machine Learning",
+      "level": "Intermediate",
+      "timestamp": "2026-12-03 22:22:55",
+      "baseline": {
+        "duration": 6.198,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Centroids",
+            "Assignment and update steps",
+            "Within-cluster sum of squares",
+            "Initialization and local optima",
+            "Choosing k",
+            "Feature scaling and limitations"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 83.3,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 95.8,
+          "covered_concepts": [
+            "Centroids",
+            "Assignment and update steps",
+            "Initialization and local optima",
+            "Choosing k",
+            "Feature scaling and limitations"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Centroids",
+            "Assignment and update steps",
+            "Within-cluster sum of squares",
+            "Initialization and local optima",
+            "Choosing k",
+            "Feature scaling and limitations"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_agent": {
+        "duration": 44.8,
+        "api_calls": 9,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Exceptionally clear, well-structured explanation of K-Means suitable for an intermediate learner.",
+            "Great practical examples (customer segmentation, image compression) that ground abstract concepts in reality.",
+            "Comprehensive coverage of common misconceptions, addressing initialization, shape limitations, and feature scaling.",
+            "High-quality quiz questions with plausible distractors, accurate correct answers, and thorough explanations."
+          ],
+          "weaknesses": [
+            "Minor omission of the objective function (minimizing within-cluster variance / inertia) which could elevate the explanation to a true intermediate-to-advanced depth.",
+            "Could briefly mention the sensitivity of K-Means to random initialization (and why k-means++ mitigates local optima)."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written. To make it even stronger for intermediate students, consider adding a brief section on the objective function (minimizing inertia or within-cluster sum of squares) and how k-means++ specifically helps avoid poor local optima compared to purely random initialization.",
+          "quiz_feedback": "The quiz is well-designed, accurate, and directly aligned with the study guide. No major changes are required. Keep up the high standard of question construction and plausible distractor design."
+        },
+        "internal_refined": {
+          "accuracy": 98.0,
+          "coverage": 95.0,
+          "clarity": 95.0,
+          "quiz_quality": 100.0,
+          "overall_score": 97.0,
+          "strengths": [
+            "Clear, rigorous explanations of core mathematical concepts like inertia and the Expectation-Maximization steps.",
+            "Excellent inclusion of K-Means++ and why it solves random initialization issues.",
+            "High-quality quiz questions with plausible distractors and precise, accurate alignment with the study guide material.",
+            "Great practical context including scaling, the Elbow method, and Scikit-Learn code."
+          ],
+          "weaknesses": [
+            "Minor formatting point: avoid using backslashes or special unescaped control characters inside JSON string values that might disrupt standard parsers.",
+            "Could briefly mention computational complexity (e.g., $O(NKIt)$) for a deeper intermediate/advanced perspective."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and hits the intermediate level perfectly. To make it even better, briefly add a note about the time complexity of the algorithm ($O(NKIt)$ where $N$ is samples, $K$ is clusters, $I$ is iterations, and $t$ is dimensions) to give students a complete picture of its performance characteristics.",
+          "quiz_feedback": "The quiz questions are robust, well-targeted, and feature unambiguous correct answers with strong distractors. No changes needed."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T12",
+      "topic": "Principal Component Analysis",
+      "category": "Data Science",
+      "level": "Advanced",
+      "timestamp": "2026-12-03 22:23:44",
+      "baseline": {
+        "duration": 18.945,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Dimensionality reduction",
+            "Maximum variance directions",
+            "Eigenvectors and eigenvalues of the covariance matrix",
+            "Orthogonal components",
+            "Centering or standardizing data",
+            "Explained variance and choosing k",
+            "Singular value decomposition"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 85.7
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Dimensionality reduction",
+            "Maximum variance directions",
+            "Eigenvectors and eigenvalues of the covariance matrix",
+            "Orthogonal components",
+            "Centering or standardizing data",
+            "Explained variance and choosing k",
+            "Singular value decomposition"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Dimensionality reduction",
+            "Maximum variance directions",
+            "Eigenvectors and eigenvalues of the covariance matrix",
+            "Orthogonal components",
+            "Centering or standardizing data",
+            "Explained variance and choosing k",
+            "Singular value decomposition"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_agent": {
+        "duration": 39.03,
+        "api_calls": 7,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 100.0,
+          "strengths": [
+            "Rigorous, mathematically sound explanation tailored perfectly to an advanced student level.",
+            "Excellent inclusion of advanced nuances such as SVD numerical stability, loadings vs. scores, and the unsupervised blind spot regarding low-variance predictors.",
+            "The quiz features high-quality, challenging scenario-based questions with plausible distractors and precise explanations."
+          ],
+          "weaknesses": [
+            "None identified. The study guide and quiz are exceptionally well-crafted, accurate, and comprehensive."
+          ],
+          "teaching_feedback": "Maintain this high standard of technical depth, clear formatting, and precise terminology for future advanced modules.",
+          "quiz_feedback": "No changes needed. The questions are well-aligned with the study guide and accurately test advanced conceptual and applied understanding."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Rigorous mathematical formulation including mean centering, covariance computation, eigendecomposition, and SVD.",
+            "Excellent Python implementation leveraging scikit-learn with practical steps such as variance threshold selection.",
+            "Clear distinction between feature selection and feature extraction, addressing common misconceptions directly.",
+            "High-quality quiz questions with advanced-level conceptual depth, precise correct answers, and plausible distractors."
+          ],
+          "weaknesses": [
+            "Minor omission of kernel PCA or probabilistic PCA extensions, though the coverage is still very strong for an advanced linear treatment."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and mathematically sound. To make it even more comprehensive for advanced students, consider adding a brief section on Kernel PCA or probabilistic PCA to bridge the gap between linear methods and non-linear manifold learning.",
+          "quiz_feedback": "The quiz is flawless, perfectly aligned with the advanced student level, and features well-crafted distractors and detailed explanations. No changes required."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T13",
+      "topic": "Markov Decision Processes",
+      "category": "Reinforcement Learning",
+      "level": "Intermediate",
+      "timestamp": "2026-12-03 22:24:35",
+      "baseline": {
+        "duration": 11.918,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "States and actions",
+            "Transition probabilities",
+            "Rewards and discount factor",
+            "Markov property",
+            "Policy",
+            "Bellman equation and value functions",
+            "Value or policy iteration"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 85.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 93.9,
+          "covered_concepts": [
+            "States and actions",
+            "Transition probabilities",
+            "Rewards and discount factor",
+            "Markov property",
+            "Policy",
+            "Bellman equation and value functions"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 85.7,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 96.4,
+          "covered_concepts": [
+            "States and actions",
+            "Transition probabilities",
+            "Rewards and discount factor",
+            "Markov property",
+            "Policy",
+            "Bellman equation and value functions"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_agent": {
+        "duration": 28.17,
+        "api_calls": 7,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Clear, engaging, and well-structured introduction that connects MDPs to real-world applications like autonomous vehicles and robotics.",
+            "Precise mathematical definitions (the 5-tuple) and conceptual explanations tailored well for an intermediate student level.",
+            "Excellent inclusion of common misconceptions which effectively targets typical student misunderstandings.",
+            "The quiz questions are robust, feature plausible distractors, and precisely map to the content covered in the study guide."
+          ],
+          "weaknesses": [
+            "Minor omission of Bellman Equations, which are typically a core intermediate-level concept for understanding how value functions and policies are iteratively solved in MDPs."
+          ],
+          "teaching_feedback": "To elevate the guide to perfection for an intermediate level, consider adding a brief section introducing the Bellman Equations for $V(s)$ and $Q(s,a)$, as they bridge the gap between definitions and actual solution methods like dynamic programming.",
+          "quiz_feedback": "The quiz is exceptionally well-written, with accurate marked answers and strong distractors. No changes are strictly necessary, though a future iteration could include one question involving a simple Bellman backup computation if the study guide is expanded."
+        },
+        "internal_refined": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Clear, well-structured explanation of the 5-tuple definition of MDPs.",
+            "Excellent inclusion of Bellman Equations for both state-value and action-value functions, complete with clear interpretations.",
+            "Practical and relatable gridworld example that illustrates stochastic transitions.",
+            "Quiz questions are well-crafted, targeting conceptual understanding rather than mere memorization with plausible distractors."
+          ],
+          "weaknesses": [
+            "Minor notation note: The transition probability is typically written as $P(s' \\mid s, a)$, and reward as $R(s, a, s')$ or $R(s, a)$, but the guide uses $R(s, a, s')$ in the tuple explanation and then sums over rewards in Bellman equations without explicit expectation formatting. However, this is standard for intermediate texts.",
+            "Could slightly expand on the difference between Model-Based and Model-Free contexts as a brief teaser for intermediate learners transitioning into RL."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written. To elevate it further for an intermediate level, consider adding a brief paragraph introducing the distinction between model-based methods (which use the explicit transition and reward functions $P$ and $R$) and model-free methods (which learn without knowing $P$ or $R$), as this is a crucial conceptual milestone for intermediate students.",
+          "quiz_feedback": "The quiz is of high quality with clear, unambiguous correct answers and solid distractors. No major changes needed."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T14",
+      "topic": "Q-Learning",
+      "category": "Reinforcement Learning",
+      "level": "Advanced",
+      "timestamp": "2026-12-03 22:25:13",
+      "baseline": {
+        "duration": 10.406,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Action-value function Q(s, a)",
+            "Update rule / temporal difference",
+            "Model-free",
+            "Off-policy",
+            "Epsilon-greedy exploration",
+            "Learning rate and discount factor",
+            "Deep Q-networks"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Action-value function Q(s, a)",
+            "Update rule / temporal difference",
+            "Model-free",
+            "Off-policy",
+            "Epsilon-greedy exploration",
+            "Learning rate and discount factor",
+            "Deep Q-networks"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Action-value function Q(s, a)",
+            "Update rule / temporal difference",
+            "Model-free",
+            "Off-policy",
+            "Epsilon-greedy exploration",
+            "Learning rate and discount factor",
+            "Deep Q-networks"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_agent": {
+        "duration": 37.83,
+        "api_calls": 8,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Comprehensive coverage of advanced Q-learning topics including convergence conditions, the Deadly Triad, and maximization bias.",
+            "Rigorous mathematical definitions and equations are clearly stated and contextualized.",
+            "High-quality quiz questions with plausible distractors and precise, educational explanations.",
+            "Well-structured pseudocode and connection to Deep Q-Networks (DQN)."
+          ],
+          "weaknesses": [
+            "Could briefly mention Double Q-learning mechanics in slightly more detail given the advanced student level, though it is referenced in text."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and pitched perfectly for an advanced level. Keep up the high standard of blending formal mathematics with practical code and architectural insights.",
+          "quiz_feedback": "The quiz is challenging, well-aligned with the study guide, and features robust distractors. No changes needed."
+        },
+        "internal_refined": {
+          "accuracy": 95.0,
+          "coverage": 95.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 95.0,
+          "strengths": [
+            "Rigorous mathematical formulations and correct Bellman equations for advanced learners.",
+            "Excellent Python implementation using Farama Gymnasium with proper handling of terminal states.",
+            "Comprehensive coverage of advanced nuances like maximization bias and the deadly triad.",
+            "High-quality quiz questions with plausible distractors and precise explanations."
+          ],
+          "weaknesses": [
+            "Minor typographic formatting in the Bellman equation definition where states/actions could be explicitly detailed regarding the sampling approximation."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written for an advanced level. Maintain this depth of rigor, clear code implementations, and nuanced discussion of limitations.",
+          "quiz_feedback": "The quiz questions are robust and accurately test advanced understanding without ambiguities. Keep up the high standard."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T15",
+      "topic": "Exploration vs Exploitation",
+      "category": "Reinforcement Learning",
+      "level": "Beginner",
+      "timestamp": "2026-12-03 22:26:00",
+      "baseline": {
+        "duration": 11.312,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 90.0,
+          "coverage": 50.0,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 83.8,
+          "covered_concepts": [
+            "Exploration",
+            "Exploitation",
+            "Multi-armed bandit"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 50.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 50.0,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 86.2,
+          "covered_concepts": [
+            "Exploration",
+            "Exploitation",
+            "Multi-armed bandit"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 85.0,
+          "coverage": 33.3,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 78.3,
+          "covered_concepts": [
+            "Exploration",
+            "Exploitation"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 33.3
+        }
+      },
+      "multi_agent": {
+        "duration": 42.03,
+        "api_calls": 7,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Excellent real-world analogies (restaurants, Netflix, exams) tailored perfectly for a beginner level.",
+            "Clear structure with distinct sections for definitions, examples, and common misconceptions.",
+            "The Multi-Armed Bandit concept is introduced intuitively without overwhelming math.",
+            "The quiz questions accurately test understanding of both definitions and nuances, with strong, plausible distractors."
+          ],
+          "weaknesses": [
+            "Could briefly mention how reinforcement learning agents formally balance this (e.g., epsilon-greedy action selection in passing) to bridge beginner intuition slightly closer to the technical domain, though it's well-handled for the current level."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written for a beginner audience. No major changes needed; keep using relatable analogies and clear structural breakdowns.",
+          "quiz_feedback": "The quiz is well-designed, aligned with the study guide, and features solid distractors and accurate keys. No changes required."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Fantastic, highly relatable analogies (ice cream, slot machines, Netflix) that make an abstract computer science/AI concept instantly understandable for beginners.",
+            "Clear, well-defined distinctions between exploration and exploitation with an explicit focus on debunking common linguistic misconceptions.",
+            "The quiz features well-crafted multiple-choice questions with plausible distractors and accurate mapping to the study guide content."
+          ],
+          "weaknesses": [
+            "While excellent for a beginner, it could briefly touch upon how algorithms (like epsilon-greedy) operationalize this balance in AI without getting overly technical.",
+            "Minor depth gap regarding the trade-off horizon (short-term vs. long-term reward), though well-covered conceptually."
+          ],
+          "teaching_feedback": "The study guide is exceptionally clear and well-structured. To make it even better for a beginner, you could add a brief, non-mathematical nod to how simple algorithms handle this (e.g., 'Sometimes an AI flips a coin: 90% of the time it exploits its best choice, and 10% of the time it explores something completely random'). Otherwise, keep up the fantastic tone and formatting.",
+          "quiz_feedback": "The quiz is well-aligned with the text, features clear questions, and has unambiguous correct answers. No changes are strictly necessary; maintain this standard for future modules."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T16",
+      "topic": "Big-O Notation",
+      "category": "Computer Science",
+      "level": "Beginner",
+      "timestamp": "2026-12-03 22:26:51",
+      "baseline": {
+        "duration": 16.213,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 85.7,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 96.4,
+          "covered_concepts": [
+            "Growth with input size n",
+            "Upper bound",
+            "Dropping constants and lower-order terms",
+            "Common complexity classes",
+            "Worst, best and average case",
+            "Space complexity"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 71.4
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 85.7,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 95.2,
+          "covered_concepts": [
+            "Growth with input size n",
+            "Upper bound",
+            "Dropping constants and lower-order terms",
+            "Common complexity classes",
+            "Worst, best and average case",
+            "Space complexity"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 57.1
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 85.0,
+          "coverage": 85.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 91.4,
+          "covered_concepts": [
+            "Growth with input size n",
+            "Upper bound",
+            "Dropping constants and lower-order terms",
+            "Common complexity classes",
+            "Worst, best and average case",
+            "Space complexity"
+          ],
+          "factual_errors": [
+            "The study guide and quiz omit mention of Big-Omega, Big-Theta, binary search running time ($O(\\log n)$), and merge sort running time ($O(n \\log n)$) despite them being in the reference key concepts and facts."
+          ],
+          "incorrect_questions": [],
+          "keyword_coverage": 71.4
+        }
+      },
+      "multi_agent": {
+        "duration": 20.96,
+        "api_calls": 7,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Excellent real-world analogies (phone book, searching for names, books on a shelf) that make abstract mathematical concepts accessible for beginners.",
+            "Clear distinction between different complexity classes with accompanying clean Python code examples.",
+            "Good coverage of common misconceptions which clears up typical early confusions.",
+            "High-quality quiz questions with plausible distractors and clear, educational explanations."
+          ],
+          "weaknesses": [
+            "The guide covers O(1), O(log n), O(n), and O(n^2), but omitting a brief mention of space complexity with a quick example could slightly round out the coverage since space complexity is defined in the key concepts."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written for a beginner. To make it even better, consider adding a brief code example or explanation for space complexity in Section 4, since space complexity is introduced in the key concepts but only time complexity is shown in the code examples.",
+          "quiz_feedback": "The quiz is well-crafted, accurate, and perfectly matched to the beginner level. No changes are required."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Exceptional use of relatable analogies (phone book) for a beginner audience.",
+            "Clear differentiation between time and space complexity with concrete Python code examples.",
+            "Addresses common misconceptions directly, which helps prevent early misunderstandings.",
+            "The quiz questions accurately test core concepts and align well with the study guide material without any flawed distractors."
+          ],
+          "weaknesses": [
+            "O(log n) was introduced in the overview and common complexities list, but was not demonstrated with a practical code example like the other complexities were."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written for beginners. To make it even better, add a simple code example or walkthrough for O(log n) (such as a basic description or iterative binary search) since it is introduced in the key complexities list but skipped in the practical code examples section.",
+          "quiz_feedback": "The quiz is well-crafted, appropriate for the student level, and features clear distractors and accurate answers. No changes are required."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T17",
+      "topic": "Dynamic Programming",
+      "category": "Computer Science",
+      "level": "Intermediate",
+      "timestamp": "2026-12-03 22:27:23",
+      "baseline": {
+        "duration": 14.846,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Optimal substructure",
+            "Overlapping subproblems",
+            "Memoization (top-down)",
+            "Tabulation (bottom-up)",
+            "Fibonacci example",
+            "Classic problems"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Optimal substructure",
+            "Overlapping subproblems",
+            "Memoization (top-down)",
+            "Tabulation (bottom-up)",
+            "Fibonacci example",
+            "Classic problems"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 83.3,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 95.8,
+          "covered_concepts": [
+            "Optimal substructure",
+            "Overlapping subproblems",
+            "Memoization (top-down)",
+            "Tabulation (bottom-up)",
+            "Fibonacci example"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_agent": {
+        "duration": 24.31,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Clear, engaging, and well-structured study guide tailored for intermediate students.",
+            "Excellent real-world analogies (homework/notebook vs. pyramid building) that illuminate top-down vs. bottom-up differences.",
+            "Strong misconceptions section addressing common conceptual traps.",
+            "High-quality quiz questions that test conceptual understanding and trade-offs rather than rote memorization."
+          ],
+          "weaknesses": [
+            "Space complexity for the Fibonacci example in code is stated as O(n), but can be optimized to O(1) space, which is worth mentioning for intermediate learners.",
+            "The study guide could briefly introduce space optimization techniques (like rolling arrays) since it targets intermediate students."
+          ],
+          "teaching_feedback": "Expand the practical examples section slightly to discuss space optimization (e.g., reducing Fibonacci or similar DP space complexity from O(n) to O(1) by keeping only the last two states). This fits the intermediate student level well.",
+          "quiz_feedback": "The quiz is well-crafted, robust, and free of flaws. Maintain this high standard of scenario-based questions in future quizzes."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Clear, structured introduction to Dynamic Programming tailored well to an intermediate level.",
+            "Excellent practical Python examples showing both tabulation and space optimization.",
+            "Addresses common misconceptions directly to clarify frequent developer confusions.",
+            "High-quality quiz questions with plausible distractors, correct answers, and thorough explanations.",
+            "Concise and effective flashcards reinforcing the foundational pillars."
+          ],
+          "weaknesses": [
+            "Minor missing concept: Could briefly mention memoization cache overhead or hash-map lookup costs compared to flat array indexing, though this is a minor detail for an intermediate overview."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and clear. To make it even stronger, consider adding a brief mention of 2D DP problems (like Knapsack or Edit Distance) and how space optimization applies to them (e.g., reducing $O(N \times M)$ to $O(N)$ space by keeping only the previous row).",
+          "quiz_feedback": "The quiz is well-crafted, highly aligned with the study guide, and features robust distractors and clear explanations. No changes are required."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T18",
+      "topic": "Bayes' Theorem",
+      "category": "Mathematics",
+      "level": "Intermediate",
+      "timestamp": "2026-12-03 22:27:52",
+      "baseline": {
+        "duration": 13.217,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 85.7,
+          "clarity": 95.0,
+          "quiz_correctness": 100.0,
+          "overall": 93.9,
+          "covered_concepts": [
+            "Formula P(A|B) = P(B|A)P(A)/P(B)",
+            "Prior",
+            "Likelihood",
+            "Posterior",
+            "Law of total probability / evidence",
+            "Base rate fallacy or medical test example"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 85.7
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Formula P(A|B) = P(B|A)P(A)/P(B)",
+            "Prior",
+            "Likelihood",
+            "Posterior",
+            "Law of total probability / evidence",
+            "Base rate fallacy or medical test example",
+            "Naive Bayes"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 85.7
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Formula P(A|B) = P(B|A)P(A)/P(B)",
+            "Prior",
+            "Likelihood",
+            "Posterior",
+            "Law of total probability / evidence",
+            "Base rate fallacy or medical test example",
+            "Naive Bayes"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_agent": {
+        "duration": 27.87,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Exceptionally clear and engaging introduction that hooks the reader with real-world context.",
+            "Flawless step-by-step mathematical breakdown of the medical test example, including accurate arithmetic.",
+            "Comprehensive coverage of the terminology (prior, likelihood, posterior, marginal probability).",
+            "High-quality quiz questions that test conceptual understanding rather than mere memorization, complete with plausible distractors."
+          ],
+          "weaknesses": [
+            "Could briefly mention alternative formulations or continuous versions of Bayes' Theorem (e.g., probability density functions) for a complete intermediate-level overview, though this is a minor omission."
+          ],
+          "teaching_feedback": "The study guide is well-written, mathematically accurate, and appropriately targeted for an intermediate level. To make it even better, consider adding a brief conceptual mention of how Bayes' Theorem applies to continuous random variables or machine learning classifiers (like Naive Bayes) to tie the theory into modern applications.",
+          "quiz_feedback": "The quiz is exceptionally well-crafted, featuring accurate correct answers, robust distractors, and direct alignment with the study guide's content and learning objectives. No changes are strictly necessary."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Clear, engaging, and well-structured breakdown of Bayes' Theorem suitable for an intermediate audience.",
+            "Excellent, mathematically sound practical example (medical testing) that vividly illustrates base rate neglect.",
+            "Strong connection to real-world applications such as continuous variables and Naive Bayes classifiers.",
+            "Well-crafted quiz questions with plausible distractors and precise explanations."
+          ],
+          "weaknesses": [
+            "Minor missed opportunity to explicitly mention how successive updates work (iterative Bayesian updating), which is a core intermediate concept."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written. To elevate it further for an intermediate level, consider adding a brief paragraph on iterative or sequential Bayesian updating—showing how a posterior probability can become the prior probability for the next round of incoming evidence.",
+          "quiz_feedback": "The quiz is of very high quality with accurate keys and plausible distractors. No changes are strictly necessary, though adding a calculation-based question could further test intermediate mastery."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T19",
+      "topic": "Gradient Descent",
+      "category": "Mathematics",
+      "level": "Intermediate",
+      "timestamp": "2026-12-03 22:28:24",
+      "baseline": {
+        "duration": 17.797,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 83.3,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 95.8,
+          "covered_concepts": [
+            "Negative gradient direction",
+            "Learning rate",
+            "Batch, stochastic and mini-batch",
+            "Convergence and divergence",
+            "Local minima and convexity"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 83.3
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 83.3,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 95.8,
+          "covered_concepts": [
+            "Negative gradient direction",
+            "Learning rate",
+            "Batch, stochastic and mini-batch",
+            "Convergence and divergence",
+            "Local minima and convexity"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 66.7
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 100.0,
+          "coverage": 100.0,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 100.0,
+          "covered_concepts": [
+            "Negative gradient direction",
+            "Learning rate",
+            "Batch, stochastic and mini-batch",
+            "Convergence and divergence",
+            "Local minima and convexity",
+            "Momentum or Adam"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 100.0
+        }
+      },
+      "multi_agent": {
+        "duration": 19.63,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 95.0,
+          "coverage": 90.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 93.8,
+          "strengths": [
+            "Excellent, intuitive analogy using the foggy valley to explain a mathematical optimization process.",
+            "Clear mathematical formulation and step-by-step breakdown of the update rule.",
+            "Strong handling of common misconceptions, distinguishing between batch, stochastic, and mini-batch gradient descent.",
+            "High-quality quiz questions with plausible distractors that target conceptual understanding rather than rote memorization."
+          ],
+          "weaknesses": [
+            "Minor missed opportunity to briefly touch upon vanishing/exploding gradients or alternative optimizers (like Adam) for an intermediate level, though current coverage is still strong.",
+            "Flashcards are clear but could include a formula-based card for the update rule itself."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and pitched at the right level. To make it even better for intermediate students, consider adding a brief note on why second-order methods or advanced optimizers (like Adam or RMSprop) are sometimes used to address saddle points and poor conditioning.",
+          "quiz_feedback": "The quiz is well-designed with strong distractors and accurate keys. No major changes needed. Keep maintaining this standard of linking questions directly to real-world symptoms (like oscillating loss)."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 98.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 99.5,
+          "strengths": [
+            "Clear, intuitive metaphors (blindfolded hiker on mountainous terrain) that effectively communicate the abstract mathematics of gradient descent.",
+            "Comprehensive coverage of variants (Batch, SGD, Mini-batch) and modern extensions like Adam and RMSprop.",
+            "High-quality quiz questions with plausible distractors that rigorously test conceptual understanding rather than rote memorization.",
+            "Well-structured sections that progress logically from core definitions to algorithms, practical examples, and common misconceptions."
+          ],
+          "weaknesses": [
+            "Minor missing mention of momentum-based methods as a stepping stone between standard SGD and Adam, though Adam handles this indirectly."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and pitched perfectly for an intermediate student. No major changes are needed. Maintain this high standard of clarity, accurate mathematical grounding, and practical context in future modules.",
+          "quiz_feedback": "The quiz questions, marked answers, distractors, and flashcards are all flawless, tightly aligned with the study guide content, and appropriately challenging for an intermediate learner. Keep up the great work."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    },
+    {
+      "id": "T20",
+      "topic": "Overfitting and Cross-Validation",
+      "category": "Data Science",
+      "level": "Beginner",
+      "timestamp": "2026-12-03 22:28:59",
+      "baseline": {
+        "duration": 11.053,
+        "api_calls": 1,
+        "reused_saved_output": true,
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 57.1,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 88.0,
+          "covered_concepts": [
+            "Overfitting",
+            "Underfitting",
+            "K-fold cross-validation",
+            "Generalization"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 71.4
+        }
+      },
+      "multi_initial": {
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 57.1,
+          "clarity": 100.0,
+          "quiz_correctness": 100.0,
+          "overall": 88.0,
+          "covered_concepts": [
+            "Overfitting",
+            "Underfitting",
+            "K-fold cross-validation",
+            "Generalization"
+          ],
+          "factual_errors": [
+            "The study guide mentions train and testing data, but omits explicit explanation of validation sets and data leakage (though it mentions unseen data)."
+          ],
+          "incorrect_questions": [],
+          "keyword_coverage": 71.4
+        }
+      },
+      "multi_refined": {
+        "grade": {
+          "accuracy": 95.0,
+          "coverage": 71.4,
+          "clarity": 98.0,
+          "quiz_correctness": 100.0,
+          "overall": 91.1,
+          "covered_concepts": [
+            "Overfitting",
+            "Underfitting",
+            "K-fold cross-validation",
+            "Generalization",
+            "Remedies such as regularization"
+          ],
+          "factual_errors": [],
+          "incorrect_questions": [],
+          "keyword_coverage": 85.7
+        }
+      },
+      "multi_agent": {
+        "duration": 19.66,
+        "api_calls": 6,
+        "internal_initial": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 95.0,
+          "overall_score": 97.5,
+          "strengths": [
+            "Excellent use of relatable, everyday analogies (math exams, driving instructions) tailored perfectly to a beginner audience.",
+            "Clear structure with logical progression from introduction to definitions, detailed explanations, and common misconceptions.",
+            "Quiz questions are well-written, directly reference the study guide content, and include highly plausible distractors."
+          ],
+          "weaknesses": [
+            "Could briefly mention the trade-off between bias and variance, or regularization/hyperparameter tuning as a solution to overfitting, though this might be slightly advanced for a pure beginner.",
+            "Question 3's distractor options are a bit too obviously incorrect compared to some of the subtler questions, though still acceptable."
+          ],
+          "teaching_feedback": "The study guide is exceptionally clear and well-structured for a beginner. To make it even better, you could add a brief concluding sentence or section on *how* we fix overfitting (e.g., stopping training early, simplifying the model, or getting more data) to give students a complete narrative arc.",
+          "quiz_feedback": "The quiz is of very high quality, accurately reflecting the study guide and appropriate for a beginner. Ensure future quizzes continue to craft distractors that target common misconceptions as effectively as Questions 1 and 2."
+        },
+        "internal_refined": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 95.0,
+          "overall_score": 97.5,
+          "strengths": [
+            "Excellent use of relatable analogies (studying for a history exam, bright pink house paint) suitable for beginners.",
+            "Clear structure with distinct sections covering definitions, detailed explanations, practical examples, and common misconceptions.",
+            "Quiz questions are well-aligned with the study guide content, featuring plausible distractors and clear explanations."
+          ],
+          "weaknesses": [
+            "Minor typographic error in Example 2 where it mentions testing on 'group 20' when the dataset was split into 5 groups of 20 (it should be group 5).",
+            "Could briefly mention the bias-variance tradeoff conceptually, though it might be slightly advanced for absolute beginners, keeping it out keeps things simple."
+          ],
+          "teaching_feedback": "Fix the minor numbering slip in Example 2 under Section 4: you state 'test it on group 20' after saying you split the photos into '5 groups of 20'. It should be group 5, not group 20.",
+          "quiz_feedback": "The quiz is well-crafted, accurate, and appropriate for beginners. No major changes needed."
+        }
+      },
+      "errors": [],
+      "status": "complete"
+    }
+  ]
+}
