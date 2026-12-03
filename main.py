@@ -1,6 +1,5 @@
 
-import time
-from agents.teaching_agent import teaching_agent
+from pipeline import run_pipeline
 
 
 def main():
@@ -38,32 +37,33 @@ def main():
 
     try:
 
-        start_time = time.perf_counter()
-
-        print("\n[Teaching Agent] Generating study guide...")
-
-        lesson = teaching_agent(topic, level)
-
-        if not lesson:
-            raise ValueError("Empty response received.")
-
-        duration = time.perf_counter() - start_time
+        result = run_pipeline(
+            topic, level, on_step=lambda text: print(f"\n{text}"))
+        final = result["final"]
 
         print("\n" + "=" * 60)
         print("GENERATED STUDY GUIDE")
         print("=" * 60)
+        print(final["lesson"])
 
-        print(lesson)
+        for n, item in enumerate((final["quiz"] or {}).get("questions", []), 1):
+            print(f"\nQ{n}. {item['question']}")
+            for letter, option in zip("ABCD", item["options"]):
+                print(f"  {letter}. {option}")
 
         print("\n" + "=" * 60)
         print("SESSION SUMMARY")
         print("=" * 60)
-
         print(f"Topic: {topic}")
         print(f"Learning Level: {level}")
-        print(f"Agents Executed: 1")
-        print(f"Execution Time: {duration:.2f} seconds")
-        print("Status: Successfully completed")
+        for name in ("original", "refined"):
+            review = (result[name] or {}).get("evaluation")
+            if review:
+                print(f"{name.title()} score: {review['overall_score']}")
+        print(f"API calls: {result['api_calls']}")
+        print(f"Execution Time: {result['execution_time']:.2f} seconds")
+        for problem in result["errors"]:
+            print(f"Warning: {problem}")
 
     except Exception as error:
 
