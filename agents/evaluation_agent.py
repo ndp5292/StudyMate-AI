@@ -102,9 +102,8 @@ def validate_evaluation(data):
     }
 
 
-# ------------------------------------------------------------------
 # Prompts
-# ------------------------------------------------------------------
+
 
 SYSTEM_PROMPT = """
 You are the Evaluation Agent in StudyMate AI,
@@ -204,9 +203,8 @@ Fix this problem and return the complete JSON object again.
     return prompt
 
 
-# ------------------------------------------------------------------
 # Agent
-# ------------------------------------------------------------------
+
 
 def evaluation_agent(
     topic,
