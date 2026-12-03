@@ -2130,129 +2130,6 @@
       }
     },
     {
-      "topic_id": "T09",
-      "topic": "Support Vector Machines",
-      "level": "Advanced",
-      "status": "incomplete",
-      "execution_time": 16.843,
-      "api_calls": 4,
-      "errors": [
-        "Evaluation Agent (reviewing materials): Evaluation Agent could not produce a valid review after 2 attempt(s). Last problem: Response is not valid JSON: Invalid \\escape: line 13 column 50 (char 599)"
-      ],
-      "original": {
-        "lesson": "# Advanced Study Guide: Support Vector Machines (SVM)\n\nWelcome to the advanced study guide on **Support Vector Machines (SVMs)**. As an advanced learner, this guide will move beyond the basic intuition of separating classes with a line and dive deep into the optimization mechanics, kernel theory, duality, and regularization strategies that make SVMs one of the most powerful and mathematically elegant supervised learning models.\n\n---\n\n## 1. Introduction\n\nSupport Vector Machines, introduced by Vladimir Vapnik and colleagues in the 1990s, are a class of generalized linear classifiers used primarily for classification, though they are easily extended to regression (SVR) and novelty detection (One-Class SVM). \n\nUnlike logistic regression, which optimizes the conditional probability of the outputs using a log-loss function and can be sensitive to outliers, **SVMs geometric approach focuses on the decision boundary itself**. The core philosophy of an SVM is to find a hyperplane that not only separates the classes but does so with the **maximum possible margin**, ensuring optimal generalization to unseen data based on the principles of Statistical Learning Theory and Structural Risk Minimization (SRM).\n\n---\n\n## 2. Key Concepts\n\nBefore diving into the mathematics, let’s define the core architectural components of an SVM:\n\n*   **Hyperplane:** An affine subspace of dimensionality $D-1$ in a $D$-dimensional feature space, defined by the equation $\\mathbf{w}^T\\mathbf{x} + b = 0$.\n*   **Margin:** The perpendicular distance between the decision boundary (hyperplane) and the closest data points from any class. SVMs maximize this distance.\n*   **Support Vectors:** The critical data points that lie closest to the decision boundary. **The entire decision function is defined solely by these vectors;** removing all other points from the training set would not change the resulting model.\n*   **Soft Margin & Slack Variables ($\\xi_i$):** Variables introduced to handle non-linearly separable data by allowing a controlled degree of misclassification.\n*   **The Kernel Trick:** A method of computing the inner product of data in a higher-dimensional feature space without explicitly mapping the data into that space, circumventing the curse of dimensionality.\n\n---\n\n## 3. Detailed Explanation\n\n### 3.1 Hard-Margin SVM (Linearly Separable Case)\nLet our training dataset be $\\{(\\mathbf{x}_1, y_1), (\\mathbf{x}_2, y_2), \\dots, (\\mathbf{x}_n, y_n)\\}$, where $\\mathbf{x}_i \\in \\mathbb{R}^D$ and $y_i \\in \\{-1, +1\\}$.\n\nThe decision rule is given by:\n$$f(\\mathbf{x}) = \\text{sign}(\\mathbf{w}^T\\mathbf{x} + b)$$\n\nThe geometric distance of a point $\\mathbf{x}_i$ to the hyperplane is $\\frac{y_i(\\mathbf{w}^T\\mathbf{x}_i + b)}{\\|\\mathbf{w}\\|}$. To maximize the margin, we want to maximize $\\frac{2}{\\|\\mathbf{w}\\|}$, which is mathematically equivalent to **minimizing $\\frac{1}{2}\\|\\mathbf{w}\\|^2$** subject to the constraints:\n$$y_i(\\mathbf{w}^T\\mathbf{x}_i + b) \\ge 1, \\quad \\forall i$$\n\n### 3.2 Lagrangian Duality and the Dual Problem\nBecause this is a constrained optimization problem, we solve it using **Lagrange multipliers** ($\\alpha_i \\ge 0$):\n\n$$\\mathcal{L}(\\mathbf{w}, b, \\boldsymbol{\\alpha}) = \\frac{1}{2}\\|\\mathbf{w}\\|^2 - \\sum_{i=1}^{n} \\alpha_i [y_i(\\mathbf{w}^T\\mathbf{x}_i + b) - 1]$$\n\nSetting the partial derivatives with respect to $\\mathbf{w}$ and $b$ to zero yields:\n1. $\\mathbf{w} = \\sum_{i=1}^{n} \\alpha_i y_i \\mathbf{x}_i$\n2. $\\sum_{i=1}^{n} \\alpha_i y_i = 0$\n\nSubstituting these back into the primal Lagrangian gives us the **Wolfe Dual Problem**:\n$$\\max_{\\boldsymbol{\\alpha}} \\sum_{i=1}^{n} \\alpha_i - \\frac{1}{2} \\sum_{i=1}^{n} \\sum_{j=1}^{n} \\alpha_i \\alpha_j y_i y_j (\\mathbf{x}_i^T \\mathbf{x}_j)$$\nSubject to:\n*   $\\sum_{i=1}^{n} \\alpha_i y_i = 0$\n*   $0 \\le \\alpha_i \\le \\infty \\quad \\forall i$\n\n*Karush-Kuhn-Tucker (KKT) conditions* reveal that either $\\alpha_i = 0$ (points far from the margin) or $y_i(\\mathbf{w}^T\\mathbf{x}_i + b) = 1$ (support vectors where $\\alpha_i > 0$).\n\n### 3.3 Soft-Margin SVM (Non-Separable Case)\nReal-world data is rarely linearly separable. We introduce **slack variables** $\\xi_i \\ge 0$ to allow margin violations. The optimization problem becomes:\n\n$$\\min_{\\mathbf{w}, b, \\boldsymbol{\\xi}} \\left( \\frac{1}{2}\\|\\mathbf{w}\\|^2 + C \\sum_{i=1}^{n} \\xi_i \\right)$$\nSubject to:\n$$y_i(\\mathbf{w}^T\\mathbf{x}_i + b) \\ge 1 - \\xi_i, \\quad \\xi_i \\ge 0$$\n\n*   **Hyperparameter $C$:** Controls the trade-off between maximizing the margin and minimizing the training error. A large $C$ penalizes misclassifications heavily (risk of overfitting), while a small $C$ prioritizes a wider margin, allowing more misclassifications (risk of underfitting).\n*   The dual problem remains identical except for an upper bound on the Lagrange multipliers: $0 \\le \\alpha_i \\le C$.\n\n### 3.4 The Kernel Trick\nWhen data is non-linearly separable in input space $\\mathbb{R}^D$, we map it to a high-dimensional space $\\mathcal{H}$ via a mapping $\\phi(\\mathbf{x})$. The dual problem relies *only* on inner products $\\langle \\phi(\\mathbf{x}_i), \\phi(\\mathbf{x}_j) \\rangle$. \n\nA **Kernel function** $K(\\mathbf{x}_i, \\mathbf{x}_j) = \\langle \\phi(\\mathbf{x}_i), \\phi(\\mathbf{x}_j) \\rangle$ computes this inner product implicitly without ever computing $\\phi(\\mathbf{x})$ explicitly. By **Mercer's Theorem**, any symmetric, positive semi-definite function can serve as a valid kernel.\n\nCommon Kernels:\n*   **Linear:** $K(\\mathbf{x}, \\mathbf{x}') = \\mathbf{x}^T \\mathbf{x}'$\n*   **Polynomial:** $K(\\mathbf{x}, \\mathbf{x}') = (\\gamma \\mathbf{x}^T \\mathbf{x}' + r)^d$\n*   **Radial Basis Function (RBF / Gaussian):** $K(\\mathbf{x}, \\mathbf{x}') = \\exp(-\\gamma \\|\\mathbf{x} - \\mathbf{x}'\\|^2)$ — maps data into an infinite-dimensional Hilbert space.\n*   **Sigmoid:** $K(\\mathbf{x}, \\mathbf{x}') = \\tanh(\\gamma \\mathbf{x}^T \\mathbf{x}' + r)$\n\n---\n\n## 4. Practical Examples\n\n### Python Implementation using `scikit-learn`\nHere is an advanced implementation utilizing an RBF kernel, hyperparameter tuning via cross-validation, and visualization of the decision boundary and support vectors.\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import datasets\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.svm import SVC\n\n# 1. Generate a non-linear dataset (Moons dataset)\nX, y = datasets.make_moons(n_samples=300, noise=0.2, random_state=42)\n\n# 2. Set up Grid Search for hyperparameter tuning (C and gamma)\nparam_grid = {\n    'C': [0.1, 1, 10, 100],\n    'gamma': ['scale', 0.1, 1, 10],\n    'kernel': ['rbf'],\n}\n\ngrid = GridSearchCV(SVC(), param_grid, cv=5)\ngrid.fit(X, y)\n\nprint(f'Optimal Hyperparameters: {grid.best_params_}')\nbest_model = grid.best_estimator_\n\n# 3. Plotting decision boundary and support vectors\nxx, yy = np.meshgrid(\n    np.linspace(X[:, 0].min() - 0.5, X[:, 0].max() + 0.5, 200),\n    np.linspace(X[:, 1].min() - 0.5, X[:, 1].max() + 0.5, 200),\n)\nZ = best_model.decision_function(np.c_[xx.ravel(), yy.ravel()])\nZ = Z.reshape(xx.shape)\n\nplt.figure(figsize=(8, 6))\nplt.contourf(xx, yy, Z, levels=[-1, 0, 1], alpha=0.3, colors=['red', 'blue'])\nplt.contour(\n    xx,\n    yy,\n    Z,\n    colors='k',\n    levels=[-1, 0, 1],\n    alpha=0.5,\n    linestyles=['--', '-', '--'],\n)\n\n# Scatter plot of data points\nplt.scatter(\n    X[:, 0], X[:, 1], c=y, cmap=plt.cm.Paired, edgecolors='k', s=40\n)\n\n# Highlight Support Vectors\nplt.scatter(\n    best_model.support_vectors_[:, 0],\n    best_model.support_vectors_[:, 1],\n    s=150,\n    facecolors='none',\n    edgecolors='k',\n    linewidths=1.5,\n    label='Support Vectors',\n)\n\nplt.title('SVM with RBF Kernel & Support Vectors Highlighted')\nplt.legend()\nplt.show()\n```\n\n---\n\n## 5. Common Misconceptions\n\n*   **Misconception 1: \"All training points influence the final SVM model.\"**\n    *   *Correction:* Only the **support vectors** dictate the position and orientation of the hyperplane. Removing non-support vector training data has zero impact on the resulting model parameters ($\\mathbf{w}$ and $b$).\n*   **Misconception 2: \"SVMs scale efficiently to massive datasets (millions of samples).\"**\n    *   *Correction:* Standard kernel SVM training scales roughly between $\\mathcal{O}(N^2)$ and $\\mathcal{O}(N^3)$ with respect to the number of samples $N$, due to the calculation and optimization of the Kernel matrix. For massive datasets, linear SVMs with primal solvers (like LinearSVC or SGDClassifier) or approximation techniques (e.g., Nystroem method) must be used.\n*   **Misconception 3: \"A higher $C$ parameter always yields better accuracy.\"**\n    *   *Correction:* A very high $C$ treats the slack penalties harshly, forcing the model to fit noisy training data perfectly, which typically results in **overfitting** and poor test performance.\n*   **Misconception 4: \"SVM output values are direct probabilities.\"**\n    *   *Correction:* Standard SVM outputs distances to the hyperplane (decision values), not probabilities. To obtain calibrated probabilities, post-processing methods such as **Platt Scaling** (fitting a logistic regression on top of SVM scores) must be applied.\n\n---\n\n## 6. Summary\n\n*   **Core Principle:** SVMs maximize the geometric margin between classes, adhering to Structural Risk Minimization to prevent overfitting.\n*   **Optimization:** Solved efficiently via Lagrangian Duality, transforming the primal problem into a quadratic programming dual problem dependent solely on inner products.\n*   **The Kernel Trick:** Allows linear algorithms to solve complex non-linear classification tasks by mapping data implicitly into high-dimensional feature spaces.\n*   **Trade-offs:** Highly effective in high-dimensional spaces and robust to outliers when tuned correctly, but computationally expensive for very large datasets ($N > 100,000$).",
-        "quiz": {
-          "questions": [
-            {
-              "question": "How does increasing the regularization parameter C in a soft-margin SVM typically affect the model's behavior?",
-              "options": [
-                "It reduces computational complexity by lowering the number of support vectors required in the dual formulation.",
-                "It broadens the decision margin by allowing more slack variables to violate the boundary constraints.",
-                "It increases the penalty for training errors, leading to a narrower margin and a higher risk of overfitting.",
-                "It forces the kernel function to map input features into a lower-dimensional space to prevent variance."
-              ],
-              "correct_answer": 2,
-              "explanation": "A larger value of C places a heavier penalty on misclassifications, forcing the optimization algorithm to find a decision boundary that strictly classifies training points at the expense of a narrower margin, which frequently leads to overfitting on noisy data."
-            },
-            {
-              "question": "What is the primary computational bottleneck when training a standard kernel-based SVM on large datasets with many samples?",
-              "options": [
-                "Iteratively mapping every individual training point explicitly into an infinite-dimensional Hilbert space.",
-                "Evaluating and optimizing the pairwise kernel matrix, which typically scales quadratically or cubically with sample size.",
-                "Computing the exact inverse of the weight vector dimensionality in linear input space.",
-                "Calculating the Platt scaling coefficients required to convert geometric distances into true probabilities."
-              ],
-              "correct_answer": 1,
-              "explanation": "Standard dual SVM optimization requires computing and solving a quadratic programming problem over a kernel matrix whose size depends on the number of samples, resulting in training time scaling between quadratic and cubic complexity with respect to sample size."
-            },
-            {
-              "question": "Consider a trained soft-margin SVM classifier. If you remove a training data point that lies far away from the decision boundary and has a corresponding Lagrange multiplier of zero, what happens to the resulting model?",
-              "options": [
-                "The model parameters and decision boundary remain entirely unchanged.",
-                "The optimization problem becomes infeasible because the total sum of slack variables is altered.",
-                "The kernel function must be recomputed to adjust for the change in dimensionality.",
-                "The decision hyperplane shifts slightly toward the origin to compensate for the missing density."
-              ],
-              "correct_answer": 0,
-              "explanation": "Points far from the boundary have a Lagrange multiplier equal to zero and do not participate in defining the decision function; only support vectors influence the parameters, so removing non-support vector points has zero impact on the model."
-            },
-            {
-              "question": "Why is Mercer's Theorem a fundamental requirement when defining a custom kernel function for an SVM?",
-              "options": [
-                "It proves that the primal optimization objective is strictly linear and free of local minima.",
-                "It ensures that the kernel function implicitly corresponds to a valid inner product in some high-dimensional Hilbert space.",
-                "It establishes an upper bound on the number of support vectors that can be selected during dual optimization.",
-                "It guarantees that the resulting decision values can be accurately converted into calibrated probabilities via logistic regression."
-              ],
-              "correct_answer": 1,
-              "explanation": "Mercer's Theorem states that any symmetric, positive semi-definite function can be represented as an inner product in a feature space, which guarantees that the kernel matrix is valid for quadratic programming optimization."
-            },
-            {
-              "question": "Which of the following best describes the structural relationship between the primal and dual formulations of a hard-margin SVM?",
-              "options": [
-                "The dual formulation removes the need for quadratic programming by transforming the convex loss into a linear regression task.",
-                "The dual problem eliminates slack variables by projecting them into an orthogonal subspace defined by the support vectors.",
-                "The dual problem reformulates the maximization of margin constraints into a maximization over Lagrange multipliers dependent entirely on inner products of data points.",
-                "The dual problem optimizes over weight vectors and bias terms, whereas the primal problem optimizes solely over Lagrangian multipliers."
-              ],
-              "correct_answer": 2,
-              "explanation": "The Wolfe dual problem expresses the optimization entirely in terms of Lagrange multipliers and data point inner products, allowing the use of kernel functions without ever explicitly computing high-dimensional coordinate mappings."
-            }
-          ],
-          "flashcards": [
-            {
-              "front": "What is the primary geometric objective of a Support Vector Machine?",
-              "back": "To find a decision hyperplane that separates classes while maximizing the geometric margin between them."
-            },
-            {
-              "front": "What defines a Support Vector?",
-              "back": "The critical training data points that lie closest to the decision boundary; the entire decision function depends solely on these vectors."
-            },
-            {
-              "front": "What purpose do slack variables serve in a soft-margin SVM?",
-              "back": "They allow for a controlled degree of misclassification or margin violation when dealing with non-linearly separable data."
-            },
-            {
-              "front": "What is the Kernel Trick?",
-              "back": "A method to compute inner products of data in a high-dimensional feature space implicitly without explicitly mapping the data into that space."
-            },
-            {
-              "front": "How do standard SVM outputs differ from probabilistic classifiers like logistic regression?",
-              "back": "SVM outputs represent geometric distances (decision values) to the hyperplane rather than direct class probabilities, requiring post-processing like Platt scaling for probabilities."
-            }
-          ]
-        },
-        "evaluation": null,
-        "lesson_keyword_coverage": {
-          "coverage": 66.7,
-          "covered": [
-            "Maximum margin hyperplane",
-            "Support vectors",
-            "Soft margin and slack",
-            "Kernel trick"
-          ],
-          "missing": [
-            "Regularization parameter C",
-            "Hinge loss"
-          ]
-        },
-        "quiz_keyword_coverage": {
-          "coverage": 83.3,
-          "covered": [
-            "Maximum margin hyperplane",
-            "Support vectors",
-            "Soft margin and slack",
-            "Regularization parameter C",
-            "Kernel trick"
-          ],
-          "missing": [
-            "Hinge loss"
-          ]
-        }
-      },
-      "refined": null
-    },
-    {
       "topic_id": "T10",
       "topic": "Neural Networks and Backpropagation",
       "level": "Advanced",
@@ -5185,6 +5062,272 @@
             "Underfitting",
             "Remedies such as regularization",
             "Data leakage"
+          ]
+        }
+      }
+    },
+    {
+      "topic_id": "T09",
+      "topic": "Support Vector Machines",
+      "level": "Advanced",
+      "status": "ok",
+      "execution_time": 39.135,
+      "api_calls": 7,
+      "errors": [],
+      "original": {
+        "lesson": "# Advanced Study Guide: Support Vector Machines (SVM)\n\nWelcome to the advanced study guide on **Support Vector Machines (SVMs)**. As an advanced learner, we will move past the basic geometric intuition and dive deep into the optimization mechanics, kernel theory, and duality that make SVMs one of the most powerful supervised learning models.\n\n---\n\n## 1. Introduction\n\nSupport Vector Machines are supervised learning models primarily used for classification (though adaptable for regression as Support Vector Regression, SVR). Formulated by Vladimir Vapnik and colleagues in the 1990s, SVMs are rooted in statistical learning theory and structural risk minimization (SRM). \n\nUnlike empirical risk minimization (which minimizes training error, like standard neural networks), SRM aims to minimize an upper bound on the generalization error. This is achieved by simultaneously maximizing the geometric margin and minimizing the training error, resulting in exceptional generalization performance on unseen data.\n\n---\n\n## 2. Key Concepts\n\n*   **Hyperplane:** An affine subspace of dimension $D-1$ in a $D$-dimensional feature space, defined by the equation $\\mathbf{w}^T \\mathbf{x} + b = 0$.\n*   **Support Vectors:** The critical data points that lie closest to the decision boundary. They define the margins and fully determine the optimal hyperplane; removing all other points would not change the model.\n*   **Geometric Margin:** The Euclidean distance from a data point to the decision hyperplane. SVMs maximize the *minimum* margin.\n*   **Primal vs. Dual Formulations:** The primal problem optimizes weights and bias subject to constraints. The dual problem (derived via Lagrange multipliers) allows the application of the \"Kernel Trick.\"\n*   **Kernel Trick:** A mathematical technique that implicitly maps input data into a higher-dimensional (potentially infinite-dimensional) Hilbert space without explicitly computing the coordinates, allowing linear classifiers to learn non-linear boundaries.\n*   **Soft Margin & Regularization ($C$):** A tuning parameter that balances the trade-off between maximizing the margin and minimizing training classification errors (slack variables, $\\xi_i$).\n\n---\n\n## 3. Detailed Explanation\n\n### A. The Optimization Problem (Primal Form)\nGiven a training dataset $\\{(\\mathbf{x}_i, y_i)\\}_{i=1}^N$ where $\\mathbf{x}_i \\in \\mathbb{R}^D$ and $y_i \\in \\{-1, +1\\}$, a separating hyperplane satisfies:\n$$y_i (\\mathbf{w}^T \\mathbf{x}_i + b) \\geq 1 \\quad \\forall i$$\n\nTo maximize the geometric margin $\\frac{2}{\\|\\mathbf{w}\\|}$, we minimize $\\|\\mathbf{w}\\|^2$ (for mathematical convenience). The primal quadratic programming (QP) problem with slack variables $\\xi_i$ (soft margin) is:\n\n$$\\min_{\\mathbf{w}, b, \\xi} \\frac{1}{2} \\|\\mathbf{w}\\|^2 + C \\sum_{i=1}^N \\xi_i$$\n\nSubject to:\n1. $y_i (\\mathbf{w}^T \\mathbf{x}_i + b) \\ge 1 - \\xi_i$\n2. $\\xi_i \\ge 0$\n\nHere, $C > 0$ controls the penalty for misclassifications and constraint violations.\n\n### B. Lagrange Duality and the Dual Form\nBy constructing the Lagrangian function (introducing multipliers $\\alpha_i \\ge 0$ and $\\beta_i \\ge 0$), and setting the derivatives with respect to $\\mathbf{w}$, $b$, and $\\xi_i$ to zero, we derive the **Wolfe Dual Problem**:\n\n$$\\max_{\\boldsymbol{\\alpha}} \\sum_{i=1}^N \\alpha_i - \\frac{1}{2} \\sum_{i=1}^N \\sum_{j=1}^N y_i y_j \\alpha_i \\alpha_j (\\mathbf{x}_i^T \\mathbf{x}_j)$$\n\nSubject to:\n1. $0 \\le \\alpha_i \\le C \\quad \\forall i$\n2. $\\sum_{i=1}^N \\alpha_i y_i = 0$\n\nNotice that the training data only appear in the dual problem as inner products ($\\mathbf{x}_i^T \\mathbf{x}_j$). This is the gateway to the kernel trick.\n\n### C. The Kernel Trick\nIf data is not linearly separable in input space $\\mathcal{X}$, we can map it via $\\phi: \\mathcal{X} \\to \\mathcal{H}$ to a Hilbert space $\\mathcal{H}$. Replacing dot products with a kernel function $K(\\mathbf{x}_i, \\mathbf{x}_j) = \\phi(\\mathbf{x}_i)^T \\phi(\\mathbf{x}_j)$ avoids explicit mapping.\n\nCommon Kernels:\n*   **Linear:** $K(\\mathbf{x}, \\mathbf{x}') = \\mathbf{x}^T \\mathbf{x}'$\n*   **Polynomial:** $K(\\mathbf{x}, \\mathbf{x}') = (\\gamma \\mathbf{x}^T \\mathbf{x}' + r)^d$\n*   **Radial Basis Function (RBF / Gaussian):** $K(\\mathbf{x}, \\mathbf{x}') = \\exp(-\\gamma \\|\\mathbf{x} - \\mathbf{x}'\\|^2)$\n*   **Sigmoid:** $K(\\mathbf{x}, \\mathbf{x}') = \\tanh(\\gamma \\mathbf{x}^T \\mathbf{x}' + r)$\n\n---\n\n## 4. Practical Examples\n\n### Python Implementation using Scikit-Learn\nIn an advanced context, we look at tuning hyperparameters like $C$ and $\\gamma$ (for RBF kernels) using cross-validation.\n\n```python\nfrom sklearn.datasets import make_moons\nfrom sklearn.model_selection import GridSearchCV\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\n# 1. Generate non-linear data (Moons dataset)\nX, y = make_moons(n_samples=500, noise=0.3, random_state=42)\n\n# 2. Build a pipeline with scaling and SVM\nsvm_pipeline = Pipeline(\n    [\n        (\"scaler\", StandardScaler()),\n        (\"svm\", SVC(kernel=\"rbf\")),  # RBF kernel handles non-linearity\n    ]\n)\n\n# 3. Hyperparameter tuning via Grid Search\nparam_grid = {\n    \"svm__C\": [0.1, 1, 10, 100],\n    \"svm__gamma\": [\"scale\", 0.1, 1, 10],\n}\n\ngrid_search = GridSearchCV(\n    svm_pipeline, param_grid, cv=5, scoring=\"accuracy\", n_jobs=-1\n)\ngrid_search.fit(X, y)\n\nprint(f\"Best Parameters: {grid_search.best_params_}\")\nprint(f\"Best Cross-Validation Accuracy: {grid_search.best_score_:.4f}\")\n```\n\n---\n\n## 5. Common Misconceptions\n\n*   **Misconception 1:** *All training points influence the final decision boundary.*\n    *   **Correction:** Only the **support vectors** (points where $\\alpha_i > 0$) determine the decision boundary. Deleting non-support vector data points has zero effect on the trained model.\n*   **Misconception 2:** *SVMs do not scale with feature dimensionality.*\n    *   **Correction:** While training complexity scales poorly with the number of *samples* (typically $\\mathcal{O}(N^2)$ to $\\mathcal{O}(N^3)$ due to quadratic programming), kernelized SVMs can efficiently handle very high-dimensional feature spaces because computation depends on the Gram matrix of size $N \\times N$, independent of feature dimension $D$ (the \"kernel trick\" advantage).\n*   **Misconception 3:** *The RBF kernel maps data to an infinite-dimensional space, making it prone to severe overfitting.*\n    *   **Correction:** While the feature space is infinite-dimensional, the regularization parameter $C$ and the kernel coefficient $\\gamma$ strictly control model capacity, keeping generalization tightly bounded.\n\n---\n\n## 6. Summary\n\n*   SVMs are powerful margin-maximizing classifiers built on **Structural Risk Minimization**.\n*   The **Primal formulation** minimizes weight norms and slack variables, while the **Dual formulation** exposes dot products, enabling the **Kernel Trick**.\n*   **Kernels** allow SVMs to project data into higher-dimensional spaces implicitly, efficiently solving complex non-linear classification problems.\n*   Hyperparameters **$C$** (regularization/slack penalty) and **$\\gamma$** (kernel spread) dictate the bias-variance trade-off and require careful tuning via cross-validation.",
+        "quiz": {
+          "questions": [
+            {
+              "question": "How does the dual formulation of a Support Vector Machine fundamentally alter the dependency on feature dimensionality compared to the primal formulation?",
+              "options": [
+                "The dual formulation requires explicitly computing the high-dimensional feature coordinates, whereas the primal formulation utilizes implicit kernel mappings.",
+                "The dual formulation scales exponentially with feature dimension while the primal formulation remains linear due to the elimination of slack variables.",
+                "The dual formulation depends on the number of training samples rather than the input feature dimensionality because data points appear exclusively through inner products.",
+                "The dual formulation removes all dependency on sample size by replacing the Gram matrix with a direct weight vector optimization."
+              ],
+              "correct_answer": 2,
+              "explanation": "In the dual formulation, the training data only enters through dot products between input vectors. This allows the computational complexity to depend on the number of samples rather than the ambient feature dimension, enabling the efficient use of high-dimensional or infinite-dimensional kernel spaces."
+            },
+            {
+              "question": "What is the primary consequence of increasing the regularization parameter C in a soft-margin Support Vector Machine?",
+              "options": [
+                "It enlarges the width of the margin by reducing the influence of support vectors located deep within the feasible region.",
+                "It forces the optimization algorithm to completely ignore misclassified points, thereby maximizing the geometric margin at all costs.",
+                "It increases the penalty for classification errors and slack violations, leading to a narrower margin and potentially higher model variance.",
+                "It transforms the objective function from structural risk minimization to purely empirical risk minimization by setting slack variables to zero."
+              ],
+              "correct_answer": 2,
+              "explanation": "The parameter C acts as a trade-off weight for the slack variable penalty sum in the objective function. A higher C assigns a severe penalty to constraint violations, forcing the model to select a narrower margin that strictly separates training points as much as possible, raising the risk of overfitting."
+            },
+            {
+              "question": "If you remove all training instances that are not support vectors from your dataset and retrain the Support Vector Machine, what will happen to the resulting decision boundary?",
+              "options": [
+                "The decision boundary will shift outward to compensate for the missing density of non-support vector data points.",
+                "The optimization problem will become ill-posed, causing the quadratic solver to fail due to insufficient rank in the Gram matrix.",
+                "The decision boundary will collapse to a trivial linear separator that maximizes empirical risk rather than geometric margin.",
+                "The decision boundary will remain completely unchanged because only the support vectors determine the optimal hyperplane."
+              ],
+              "correct_answer": 3,
+              "explanation": "Support vectors are the critical data points lying closest to or violating the margin, and they alone fully determine the optimal hyperplane. Removing non-support vector points, which have zero corresponding Lagrange multipliers, leaves the optimization problem and resulting boundary identical."
+            },
+            {
+              "question": "In the context of the Radial Basis Function (RBF) kernel, how does a very large value of the coefficient gamma affect the decision boundary?",
+              "options": [
+                "It maps the input data into a lower-dimensional subspace, drastically reducing the computational complexity of the dual problem.",
+                "It smooths out the decision boundary so significantly that the model behaves similarly to a standard linear classifier.",
+                "It forces the kernel function to approximate a polynomial kernel of an extremely high degree, widening the margin.",
+                "It creates a highly localized and complex decision boundary around individual training points, increasing the likelihood of overfitting."
+              ],
+              "correct_answer": 3,
+              "explanation": "The RBF kernel parameter gamma defines the radius of influence for single training examples. A larger gamma shrinks this radius, meaning each point exerts influence only over a very small neighborhood, creating erratic, highly localized decision boundaries that tend to overfit the training distribution."
+            },
+            {
+              "question": "Why does structural risk minimization (SRM) used in Support Vector Machines lead to superior generalization performance compared to purely minimizing empirical training error?",
+              "options": [
+                "It guarantees that every training sample is converted into a support vector, maximizing the amount of information retained during optimization.",
+                "It forces the weight vector norm to zero, thereby eliminating any dependence on the underlying data distribution and preventing bias.",
+                "It completely disregards training outliers by automatically assigning infinite slack penalties to points that fall on the wrong side of the hyperplane.",
+                "It balances minimizing training errors with maximizing the geometric margin, which simultaneously controls model capacity and generalization error bounds."
+              ],
+              "correct_answer": 3,
+              "explanation": "Structural risk minimization minimizes an upper bound on generalization error by trading off training error against model complexity, represented here by maximizing the margin (minimizing the squared norm of the weights). This prevents the model from overfitting to noise in the training set."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What mathematical principle distinguishes Support Vector Machines from models that rely strictly on empirical risk minimization?",
+              "back": "Structural Risk Minimization (SRM), which simultaneously minimizes training error and maximizes the geometric margin to bound generalization error."
+            },
+            {
+              "front": "What role do slack variables play in the primal formulation of a soft-margin SVM?",
+              "back": "They allow for a certain degree of constraint violations and misclassifications by quantifying the distance by which a data point falls inside the margin or on the wrong side of the hyperplane."
+            },
+            {
+              "front": "How does the Kernel Trick bypass the need to explicitly compute coordinates in high-dimensional feature spaces?",
+              "back": "It replaces inner products in the dual formulation with a kernel function that computes dot products directly in the target Hilbert space implicitly."
+            },
+            {
+              "front": "What defines a support vector in a trained SVM model?",
+              "back": "They are the critical data points with non-zero Lagrange multipliers that lie closest to the decision boundary and fully determine the optimal hyperplane."
+            },
+            {
+              "front": "How do the hyperparameters C and gamma interact to control the bias-variance trade-off in an RBF-kernel SVM?",
+              "back": "Higher values of C and gamma both increase model capacity and variance by penalizing errors heavily and localizing the kernel influence, raising the risk of overfitting."
+            }
+          ]
+        },
+        "evaluation": {
+          "accuracy": 100.0,
+          "coverage": 95.0,
+          "clarity": 100.0,
+          "quiz_quality": 100.0,
+          "overall_score": 98.8,
+          "strengths": [
+            "Rigorously addresses advanced SVM concepts including primal/dual formulations, Lagrange multipliers, and kernel theory.",
+            "Well-structured sections with clear mathematical derivations and Scikit-Learn code examples.",
+            "Addresses common misconceptions directly and accurately.",
+            "Quiz questions are challenging, advanced, and feature plausible distractors with precise explanations."
+          ],
+          "weaknesses": [
+            "Could briefly mention Mercer's Theorem when discussing valid kernel functions, which is standard for an advanced-level treatment of SVMs."
+          ],
+          "teaching_feedback": "The study guide is exceptionally well-written and pitched perfectly at an advanced level. To make it completely comprehensive, consider adding a brief note on Mercer's Theorem regarding what constitutes a valid kernel function.",
+          "quiz_feedback": "The quiz is of very high quality, perfectly aligned with the advanced level and the study guide content. No modifications are strictly required."
+        },
+        "lesson_keyword_coverage": {
+          "coverage": 83.3,
+          "covered": [
+            "Maximum margin hyperplane",
+            "Support vectors",
+            "Soft margin and slack",
+            "Regularization parameter C",
+            "Kernel trick"
+          ],
+          "missing": [
+            "Hinge loss"
+          ]
+        },
+        "quiz_keyword_coverage": {
+          "coverage": 83.3,
+          "covered": [
+            "Maximum margin hyperplane",
+            "Support vectors",
+            "Soft margin and slack",
+            "Regularization parameter C",
+            "Kernel trick"
+          ],
+          "missing": [
+            "Hinge loss"
+          ]
+        }
+      },
+      "refined": {
+        "lesson": "# Advanced Study Guide: Support Vector Machines (SVMs)\n\n---\n\n## 1. Introduction\n\nSupport Vector Machines (SVMs) represent one of the most robust and theoretically grounded paradigms in supervised learning, applicable to both classification and regression tasks. Developed within the framework of statistical learning theory by Vapnik and Chervonenkis, SVMs fundamentally differ from empirical risk minimization algorithms (like standard neural networks) by optimizing **structural risk minimization**. \n\nRather than merely minimizing training error, SVMs maximize the geometric margin, thereby controlling generalization error and mitigating the curse of dimensionality. For an advanced practitioner, viewing SVMs through the lens of convex optimization, Lagrange duality, and Reproducing Kernel Hilbert Spaces (RKHS) is essential for mastering their deployment and extension.\n\n---\n\n## 2. Key Concepts\n\n*   **Optimal Hyperplane:** A decision boundary defined in $d$-dimensional space as $\\mathbf{w}^T\\mathbf{x} + b = 0$ that separates classes while maximizing the margin.\n*   **Support Vectors:** The critical training samples that lie closest to the decision boundary. The entire solution of the optimization problem depends *exclusively* on these points.\n*   **Geometric Margin:** The Euclidean distance between the decision boundary and the closest data points. Maximizing this margin corresponds to minimizing $\\frac{1}{2}\\|\\mathbf{w}\\|^2$.\n*   **Soft Margin & Slack Variables ($\\xi_i$):** Variables introduced to handle non-linearly separable data by permitting a controlled degree of constraint violation governed by regularization parameter $C$.\n*   **The Kernel Trick:** A computational technique allowing algorithms to operate in a high-dimensional implicit feature space without explicitly computing coordinates, via inner-product evaluations $K(\\mathbf{x}, \\mathbf{x}') = \\langle \\phi(\\mathbf{x}), \\phi(\\mathbf{x}') \\rangle$.\n*   **Mercer's Theorem:** The mathematical criterion establishing whether a symmetric function can serve as a valid inner product in some Hilbert space.\n\n---\n\n## 3. Detailed Explanation\n\n### A. Primal Optimization Problem (Hard Margin)\nGiven a linearly separable dataset $\\{(\\mathbf{x}_i, y_i)\\}_{i=1}^N$ where $y_i \\in \\{-1, +1\\}$, we seek to find weight vector $\\mathbf{w}$ and bias $b$ satisfying:\n$$y_i(\\mathbf{w}^T\\mathbf{x}_i + b) \\geq 1 \\quad \\forall i$$\nTo maximize the margin ($\\frac{2}{\\|\\mathbf{w}\\|}$), we minimize the primal objective function:\n$$\\min_{\\mathbf{w}, b} \\frac{1}{2} \\|\\mathbf{w}\\|^2$$\nSubject to the linear constraints above.\n\n### B. Lagrangian Duality\nBecause the primal problem is a convex quadratic programming (QP) problem with linear constraints, we can construct the Lagrangian function by introducing dual multipliers $\\alpha_i \\ge 0$:\n$$\\mathcal{L}(\\mathbf{w}, b, \\boldsymbol{\\alpha}) = \\frac{1}{2}\\|\\mathbf{w}\\|^2 - \\sum_{i=1}^N \\alpha_i [y_i(\\mathbf{w}^T\\mathbf{x}_i + b) - 1]$$\nSetting the derivatives with respect to $\\mathbf{w}$ and $b$ to zero yields:\n1. $\\mathbf{w} = \\sum_{i=1}^N \\alpha_i y_i \\mathbf{x}_i$\n2. $\\sum_{i=1}^N \\alpha_i y_i = 0$\n\nSubstituting these back into $\\mathcal{L}$ yields the **Wolfe Dual Problem**:\n$$\\max_{\\boldsymbol{\\alpha}} \\sum_{i=1}^N \\alpha_i - \\frac{1}{2} \\sum_{i=1}^N \\sum_{j=1}^N \\alpha_i \\alpha_j y_i y_j \\langle \\mathbf{x}_i, \\mathbf{x}_j \\rangle$$\nSubject to:\n* $\\sum_{i=1}^N \\alpha_i y_i = 0$\n* $0 \\leq \\alpha_i \\leq C \\quad (\\text{for Soft Margin})$\n\nBy Karush-Kuhn-Tucker (KKT) conditions, $\\alpha_i > 0$ only for active constraints (the support vectors). \n\n### C. The Kernel Trick and Mercer's Theorem\nWhen data is not linearly separable in input space, we map $\\mathbf{x}$ to a higher-dimensional feature space $\\phi(\\mathbf{x})$. Because this mapping can be computationally prohibitive, we substitute inner products with a kernel function $K(\\mathbf{x}_i, \\mathbf{x}_j)$.\n\n> **Note on Mercer's Theorem:** \n> Not every arbitrary similarity function can be used as a kernel. **Mercer's Theorem** states that if a symmetric function $K(\\mathbf{x}, \\mathbf{x}')$ is continuous and **positive semi-definite**—meaning that for any square-integrable function $g(\\mathbf{x})$, the integral $\\iint K(\\mathbf{x}, \\mathbf{x}')g(\\mathbf{x})g(\\mathbf{x}')d\\mathbf{x}d\\mathbf{x}' \\geq 0$ holds—then it can be decomposed into an inner product in a Reproducing Kernel Hilbert Space (RKHS). Equivalently, for any finite set of points, the resulting kernel matrix (Gram matrix) must be positive semi-definite.\n\nCommon valid kernels include:\n*   **Linear:** $K(\\mathbf{x}, \\mathbf{x}') = \\mathbf{x}^T\\mathbf{x}'$\n*   **Polynomial:** $K(\\mathbf{x}, \\mathbf{x}') = (\\gamma \\mathbf{x}^T\\mathbf{x}' + c)^d$\n*   **Radial Basis Function (RBF / Gaussian):** $K(\\mathbf{x}, \\mathbf{x}') = \\exp(-\\gamma \\|\\mathbf{x} - \\mathbf{x}'\\|^2)$\n\n---\n\n## 4. Practical Examples\n\n### Python Implementation using Scikit-Learn (Non-linear RBF Kernel)\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import datasets\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\nfrom sklearn.metrics import classification_report\n\n# 1. Generate a non-linear dataset (Moons)\nX, y = datasets.make_moons(n_samples=500, noise=0.3, random_state=42)\n\n# 2. Split and scale data (crucial for RBF SVMs due to distance metrics)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\n# 3. Initialize and train SVM with RBF kernel\n# C controls regularization; gamma defines the radius of influence for RBF\nsvm_clf = SVC(kernel='rbf', C=10.0, gamma='scale')\nsvm_clf.fit(X_train_scaled, y_train)\n\n# 4. Evaluate\ny_pred = svm_clf.predict(X_test_scaled)\nprint(classification_report(y_test, y_pred))\n\n# Note: Accessing support vectors programmatically\nprint(f\"Number of Support Vectors per class: {svm_clf.n_support_}\")\nprint(f\"Indices of Support Vectors: {svm_clf.support_[:5]} (showing first 5)\")\n```\n\n---\n\n## 5. Common Misconceptions\n\n*   **Misconception 1: \"All training instances influence the final decision boundary.\"**\n    *   *Correction:* Only the support vectors matter. If you remove all non-support vector points from the training set and retrain, the resulting hyperplane will be identical.\n*   **Misconception 2: \"The RBF kernel maps data to an infinite-dimensional space, making computation infinitely slow.\"**\n    *   *Correction:* While the feature space induced by the RBF kernel is infinite-dimensional, the kernel trick computes the inner product implicitly in $O(d)$ or $O(1)$ time per pair, bypassing explicit high-dimensional vector representations altogether.\n*   **Misconception 3: \"SVMs are inherently non-parametric.\"**\n    *   *Correction:* SVMs are parametric in their dual formulation, where the number of parameters (the dual coefficients $\\alpha_i$ and support vectors) scales with the size of the training dataset, unlike parametric models like Logistic Regression where parameter size is fixed by feature dimensionality.\n\n---\n\n## 6. Summary\n\nSupport Vector Machines remain a cornerstone of machine learning, marrying rigorous geometric intuition with convex optimization theory. By maximizing the margin through structural risk minimization, SVMs provide superior generalization capabilities compared to purely empirical models. \n\nMastery of SVMs requires understanding:\n1. The **Primal-Dual relationship**, which shifts computational dependency from feature dimensionality to sample size.\n2. The **Kernel Trick**, which enables linear algorithms to capture complex non-linear manifolds.\n3. **Mercer's Theorem**, which mathematically guarantees the validity of kernel functions within a Hilbert space.",
+        "quiz": {
+          "questions": [
+            {
+              "question": "What is the primary computational advantage of solving the dual formulation of a Support Vector Machine over the primal formulation when dealing with high-dimensional feature spaces?",
+              "options": [
+                "The dual problem becomes non-convex, allowing gradient descent to escape local minima more easily.",
+                "The dual formulation eliminates the need to compute inner products between training vectors entirely.",
+                "The dual formulation depends on the number of training samples rather than the dimensionality of the feature space.",
+                "The dual formulation guarantees that every single training instance becomes a support vector."
+              ],
+              "correct_answer": 2,
+              "explanation": "In the dual problem, the optimization depends on the Gram matrix of inner products between samples, making the computational complexity scale with the number of training instances rather than the high feature dimensionality."
+            },
+            {
+              "question": "Suppose you train a soft-margin SVM and find that a specific training point has a dual multiplier value strictly equal to zero (alpha = 0). What can you definitively conclude about this data point?",
+              "options": [
+                "It does not affect the final position of the optimal hyperplane.",
+                "It is a support vector that violates the soft margin constraint.",
+                "It lies directly on the decision boundary separating the two classes.",
+                "It is misclassified by the current decision function."
+              ],
+              "correct_answer": 0,
+              "explanation": "Karush-Kuhn-Tucker conditions dictate that dual multipliers are strictly greater than zero only for active constraints, which correspond to the support vectors. Points with zero multipliers can be removed without altering the solution."
+            },
+            {
+              "question": "Why is feature scaling (such as standardization) explicitly critical when deploying an SVM with a Radial Basis Function (RBF) kernel?",
+              "options": [
+                "Feature scaling is only required for linear kernels to ensure the weight vector remains sparse.",
+                "Without scaling, the quadratic programming solver will encounter an infinite-dimensional constraint violation.",
+                "Scaling prevents Mercer's theorem from being violated by negative inner product values.",
+                "Unscaled features with larger numeric ranges will dominate the Euclidean distance calculation in the kernel evaluation."
+              ],
+              "correct_answer": 3,
+              "explanation": "The RBF kernel relies on the squared Euclidean distance between samples. If features have vastly different scales, the feature with the largest magnitude will disproportionately dominate the distance metric."
+            },
+            {
+              "question": "According to Mercer's Theorem, what mathematical property must a continuous symmetric function satisfy to be used as a valid kernel in an SVM?",
+              "options": [
+                "It must be bounded between negative one and positive one for all inputs.",
+                "It must yield a positive semi-definite kernel Gram matrix for any finite set of points.",
+                "It must be monotonically increasing with respect to the input dimensionality.",
+                "It must be strictly positive definite for all possible input vector pairings."
+              ],
+              "correct_answer": 1,
+              "explanation": "Mercer's theorem states that a continuous symmetric function is a valid inner product in a Hilbert space if and only if it is positive semi-definite, meaning its resulting Gram matrix is positive semi-definite for any finite point set."
+            },
+            {
+              "question": "How do Support Vector Machines fundamentally differ from empirical risk minimization algorithms like standard neural networks regarding generalization control?",
+              "options": [
+                "SVMs restrict model capacity by manually fixing the number of active parameters prior to training.",
+                "SVMs eliminate generalization error completely by requiring zero training classification errors.",
+                "SVMs rely entirely on stochastic gradient descent to approximate the global empirical error.",
+                "SVMs minimize training error while simultaneously maximizing the geometric margin via structural risk minimization."
+              ],
+              "correct_answer": 3,
+              "explanation": "SVMs optimize structural risk minimization by maximizing the margin, which explicitly controls generalization error rather than solely focusing on minimizing empirical training error."
+            }
+          ],
+          "flashcards": [
+            {
+              "front": "What is the primary objective of the primal optimization problem in a hard-margin SVM?",
+              "back": "To minimize one-half the squared norm of the weight vector, which corresponds to maximizing the geometric margin between classes."
+            },
+            {
+              "front": "What role do slack variables play in soft-margin SVM formulation?",
+              "back": "They permit a controlled degree of constraint violation for data points that lie within the margin or on the wrong side of the decision boundary."
+            },
+            {
+              "front": "What does Mercer's Theorem mathematically guarantee for a kernel function?",
+              "back": "It guarantees that a symmetric, continuous function is a valid inner product in a Reproducing Kernel Hilbert Space by ensuring positive semi-definiteness."
+            },
+            {
+              "front": "Are SVMs parametric or non-parametric models?",
+              "back": "They are parametric in their dual formulation because the number of parameters and support vectors scales with the size of the training dataset."
+            },
+            {
+              "front": "Why doesn't the RBF kernel incur infinite computational time despite mapping data to an infinite-dimensional space?",
+              "back": "The kernel trick computes inner products implicitly in the feature space without ever explicitly calculating the high-dimensional coordinates."
+            }
+          ]
+        },
+        "evaluation": {
+          "accuracy": 95.0,
+          "coverage": 95.0,
+          "clarity": 95.0,
+          "quiz_quality": 95.0,
+          "overall_score": 95.0,
+          "strengths": [
+            "Rigorous mathematical treatment appropriate for an advanced level (primal/dual formulation, Lagrangian duality, Mercer's theorem).",
+            "Clean, highly relevant Python example using scikit-learn with scaling and non-linear RBF kernels.",
+            "Excellent selection of common misconceptions that clear up frequent theoretical confusions.",
+            "Well-crafted quiz questions with plausible distractors and precise explanations."
+          ],
+          "weaknesses": [
+            "Minor semantic slip in Misconception 3 description: calling SVMs 'parametric in their dual formulation because the number of parameters... scales with the size of the training dataset' is slightly contradictory, as non-parametric models (like k-NN or SVM duals) grow with the data size. However, the text explains the concept correctly.",
+            "Could briefly mention Sequential Minimal Optimization (SMO) or general QP solvers as the standard algorithmic solvers for the dual."
+          ],
+          "teaching_feedback": "Maintain the high technical rigor and clear formatting. Consider adding a short sentence on how the dual problem is typically solved algorithmically (e.g., SMO) to round out the optimization section.",
+          "quiz_feedback": "The quiz is exceptionally well-aligned with the advanced level and requires deep conceptual understanding. No changes needed."
+        },
+        "lesson_keyword_coverage": {
+          "coverage": 83.3,
+          "covered": [
+            "Maximum margin hyperplane",
+            "Support vectors",
+            "Soft margin and slack",
+            "Regularization parameter C",
+            "Kernel trick"
+          ],
+          "missing": [
+            "Hinge loss"
+          ]
+        },
+        "quiz_keyword_coverage": {
+          "coverage": 66.7,
+          "covered": [
+            "Maximum margin hyperplane",
+            "Support vectors",
+            "Soft margin and slack",
+            "Kernel trick"
+          ],
+          "missing": [
+            "Regularization parameter C",
+            "Hinge loss"
           ]
         }
       }
