@@ -36,9 +36,8 @@ class EvaluationError(RuntimeError):
     """Raised when the Evaluation Agent cannot produce a valid review."""
 
 
-# ------------------------------------------------------------------
 # Validation
-# ------------------------------------------------------------------
+
 
 def _score(value, label):
 
