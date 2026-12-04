@@ -1,1043 +1,1534 @@
+import base64
+import json
+import re
+import time
+from pathlib import Path
+from datetime import datetime
+from html import escape
 
 import streamlit as st
-import time
 import pandas as pd
 import plotly.express as px
 
-from pathlib import Path
-from datetime import datetime
-from textwrap import dedent
-from html import escape
-
 from agents.teaching_agent import teaching_agent
+from agents.quiz_agent import quiz_agent
 
+try:
+    from agents.evaluation_agent import evaluation_agent
+except ImportError:
+    evaluation_agent = None
 
-# ==========================================
-# APPLICATION CONFIGURATION
-# ==========================================
 
 st.set_page_config(
-    page_title="StudyMate AI | Learning Studio",
-    page_icon="✦",
+    page_title="StudyMate AI",
+    page_icon=str(Path(__file__).resolve().parent / "assets" / "logo.svg"),
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
+ROOT = Path(__file__).resolve().parent
+CSS = ROOT / "assets" / "style.css"
+GRAPHIC = ROOT / "assets" / "graphics.svg"
 
-# ==========================================
-# HTML RENDERING AND DESIGN SYSTEM
-# ==========================================
-
-def render_html(content):
-    st.html(dedent(content).strip())
-
-
-css_path = Path(__file__).parent / "assets" / "style.css"
-
-if css_path.exists():
-    st.html(f"<style>{css_path.read_text()}</style>")
+if CSS.exists():
+    st.html("<style>" + CSS.read_text() + """
+    @keyframes card-reveal {
+        from { transform: rotateY(90deg); opacity: .3; }
+        to { transform: rotateY(180deg); opacity: 1; }
+    }
+    .flashcard-inner.is-flipped {
+        animation: card-reveal .5s ease both;
+    }
+    </style>""")
 
 
-# ==========================================
 # SESSION STATE
-# ==========================================
 
 defaults = {
-    "lesson": None,
-    "topic": "",
-    "level": "Beginner",
-    "duration": 0,
-    "history": [],
-    "agent_logs": [],
+    "navigation": "Overview",
     "topic_input": "",
-    "navigation": "Overview"
+    "session": None,
+    "history": [],
+    "logs": [],
+    "attempts": [],
+    "module_index": 0,
+    "card_index": 0,
+    "revealed": False,
+    "mastered": [],
+    "question_index": 0,
+    "answers": [],
+    "quiz_round": 0,
+    "quiz_finished": False,
+    "revision": None,
+    "review": None
 }
 
 for key, value in defaults.items():
     if key not in st.session_state:
         st.session_state[key] = value
 
-
-# ==========================================
-# REUSABLE UI COMPONENTS
-# ==========================================
-
-def section_label(text):
-
-    render_html(
-        f'<div class="section-label">'
-        f'{escape(text)}</div>'
-    )
+S = st.session_state
 
 
-def page_header(label, title, description):
+# HELPERS
 
-    render_html(f"""
-        <div class="eyebrow">
-            {escape(label)}
-        </div>
-        <div class="page-heading">
-            {escape(title)}
-        </div>
-        <div class="page-description">
-            {escape(description)}
-        </div>
+def html(content):
+    st.html(content)
+
+
+def clean(text):
+    return re.sub(
+        r"[\U0001F300-\U0001F6FF"
+        r"\U0001F900-\U0001FAFF"
+        r"\U0001F1E6-\U0001F1FF\uFE0F]",
+        "",
+        str(text)
+    ).strip()
+
+
+def safe(text):
+    return escape(clean(text))
+
+
+def navigate(page):
+    S.navigation = page
+
+
+def set_topic(topic):
+    S.topic_input = topic
+
+
+def header(label, title, description):
+    html(f"""
+    <div class="eyebrow">{safe(label)}</div>
+    <div class="page-title">{safe(title)}</div>
+    <div class="page-description">
+        {safe(description)}
+    </div>
     """)
+    st.write("")
 
 
-def empty_state(icon, title, description):
-
-    render_html(f"""
-        <div class="empty-state">
-            <div class="empty-icon">
-                {escape(icon)}
-            </div>
-            <div class="empty-title">
-                {escape(title)}
-            </div>
-            <div class="empty-description">
-                {escape(description)}
-            </div>
+def empty(title, description):
+    html(f"""
+    <div class="empty-state">
+        <div class="card-title">{safe(title)}</div>
+        <div class="card-description">
+            {safe(description)}
         </div>
+    </div>
     """)
-
-
-def agent_card(
-    number,
-    symbol,
-    name,
-    role,
-    description,
-    color,
-    active=False
-):
-
-    status_class = (
-        "status-active"
-        if active
-        else "status-pending"
-    )
-
-    status = (
-        "● OPERATIONAL"
-        if active
-        else "○ PENDING INTEGRATION"
-    )
-
-    render_html(f"""
-        <div class="agent-card">
-            <div class="agent-number">
-                AGENT / {number}
-            </div>
-
-            <div class="agent-icon {color}">
-                {symbol}
-            </div>
-
-            <div class="agent-name">
-                {name}
-            </div>
-
-            <div class="agent-number">
-                {role}
-            </div>
-
-            <div class="agent-description">
-                {description}
-            </div>
-
-            <div class="{status_class}">
-                {status}
-            </div>
-        </div>
-    """)
-
-
-def display_lesson():
-
-    if not st.session_state.lesson:
-
-        empty_state(
-            "✧",
-            "Your learning journey awaits",
-            "Start a learning session from the "
-            "Overview page to generate your "
-            "personalized study guide."
-        )
-
-        return
-
-    st.subheader(st.session_state.topic)
-
-    c1, c2, c3 = st.columns(3)
-
-    c1.metric(
-        "Learning Level",
-        st.session_state.level
-    )
-
-    c2.metric(
-        "Execution Time",
-        f"{st.session_state.duration:.2f}s"
-    )
-
-    c3.metric(
-        "Agents Executed",
-        "1 / 3"
-    )
-
-    st.divider()
-
-    st.markdown(st.session_state.lesson)
-
-    st.download_button(
-        label="Download Study Guide",
-        data=st.session_state.lesson,
-        file_name="studymate_study_guide.md",
-        mime="text/markdown",
+    st.button(
+        "Start learning",
+        on_click=navigate,
+        args=("Overview",),
         use_container_width=True
     )
 
-    st.caption(
-        "AI-generated educational content may "
-        "contain errors. Verify important "
-        "information using academic sources."
+
+def reset_progress():
+    S.module_index = 0
+    S.card_index = 0
+    S.revealed = False
+    S.mastered = []
+    S.question_index = 0
+    S.answers = []
+    S.quiz_finished = False
+    S.quiz_round += 1
+
+
+def run_agent(name, action, function, *args):
+    start = time.perf_counter()
+
+    try:
+        result = function(*args)
+        status = "Completed"
+        return result
+
+    except Exception:
+        status = "Failed"
+        raise
+
+    finally:
+        S.logs.append({
+            "Agent": name,
+            "Action": action,
+            "Duration": round(
+                time.perf_counter() - start, 2
+            ),
+            "Status": status,
+            "Timestamp": datetime.now().strftime(
+                "%H:%M:%S"
+            )
+        })
+
+
+def generate(topic, level):
+    start = time.perf_counter()
+
+    with st.status(
+        "Preparing your learning experience...",
+        expanded=True
+    ) as status:
+
+        try:
+            st.write("Teaching Agent: creating study modules")
+
+            lesson = run_agent(
+                "Teaching",
+                "Generate lesson",
+                teaching_agent,
+                topic,
+                level
+            )
+
+            st.write("Quiz Agent: creating assessments")
+
+            quiz = run_agent(
+                "Quiz",
+                "Generate quiz and flashcards",
+                quiz_agent,
+                topic,
+                lesson,
+                level
+            )
+
+            session = {
+                "id": time.time_ns(),
+                "topic": topic,
+                "level": level,
+                "lesson": lesson,
+                "quiz": quiz,
+                "duration": round(
+                    time.perf_counter() - start, 2
+                ),
+                "date": datetime.now().isoformat(
+                    timespec="seconds"
+                )
+            }
+
+            S.session = session
+            S.history.append(session)
+            S.review = None
+            S.revision = None
+            reset_progress()
+
+            status.update(
+                label="Learning experience ready",
+                state="complete",
+                expanded=False
+            )
+
+            return True
+
+        except Exception as error:
+            status.update(
+                label="Generation unsuccessful",
+                state="error"
+            )
+            st.error(
+                "Unable to generate materials. "
+                "The AI service may be temporarily unavailable."
+            )
+            st.caption(type(error).__name__)
+            return False
+
+
+def modules(lesson):
+    parts = re.split(
+        r"(?m)^###\s+",
+        clean(lesson)
+    )
+
+    result = []
+
+    for part in parts:
+        if not part.strip():
+            continue
+
+        lines = part.strip().splitlines()
+
+        if len(parts) == 1:
+            result.append(("Study Guide", part))
+        else:
+            result.append((
+                lines[0].strip(),
+                "\n".join(lines[1:])
+            ))
+
+    return result or [("Study Guide", lesson)]
+
+
+def download_session(session, key):
+    st.download_button(
+        "Download learning materials",
+        json.dumps(
+            session,
+            indent=2,
+            ensure_ascii=False
+        ),
+        file_name="studymate_session.json",
+        mime="application/json",
+        key=key
     )
 
 
-def select_topic(topic):
+# SIDEBAR
 
-    st.session_state.topic_input = topic
-
-
-# ==========================================
-# SIDEBAR NAVIGATION
-# ==========================================
+pages = [
+    "Overview",
+    "Learning Studio",
+    "Agent Observatory",
+    "Knowledge Arena",
+    "Flashcard Studio",
+    "Refinement Lab",
+    "Research Analytics",
+    "My Library"
+]
 
 with st.sidebar:
+    logo = (ROOT / "assets" / "logo.svg").read_text()
 
-    render_html("""
-        <div class="brand-name">
-            studymate<span class="brand-accent">.</span>
+    html(f"""
+    <div class="brand-lockup">
+        <img src="data:image/svg+xml;base64,{base64.b64encode(logo.encode()).decode()}" alt="StudyMate logo" width="36" height="36">
+        <div>
+            <div class="brand">studymate<span>.</span></div>
+            <div class="brand-subtitle">The art of learning</div>
         </div>
-
-        <div class="eyebrow">
-            AI Learning Studio
-        </div>
+    </div>
     """)
 
-    st.divider()
-
+    st.write("")
     st.caption("WORKSPACE")
 
     page = st.radio(
         "Navigation",
-        [
-            "Overview",
-            "Learning Studio",
-            "Agent Observatory",
-            "Knowledge Arena",
-            "Flashcard Studio",
-            "Refinement Lab",
-            "Research Analytics",
-            "My Library"
-        ],
+        pages,
         key="navigation",
         label_visibility="collapsed"
     )
 
     st.divider()
+    st.caption("YOUR ACTIVITY")
 
-    st.caption("SESSION ACTIVITY")
-
-    st.metric(
-        "Completed Sessions",
-        len(st.session_state.history)
-    )
-
-    st.caption("SYSTEM STATUS")
-
-    render_html("""
-        <div class="status-active">
-            ● TEACHING AGENT AVAILABLE
-        </div>
-    """)
+    st.metric("Study sessions", len(S.history))
+    st.metric("Assessments", len(S.attempts))
 
     st.divider()
+    st.caption("SYSTEM STATUS")
+    st.write("Teaching Agent — Available")
+    st.write("Quiz Agent — Available")
 
-    st.caption("ACADEMIC RESEARCH PROJECT")
+    st.write(
+        "Evaluation Agent — Available"
+        if evaluation_agent
+        else "Evaluation Agent — Pending merge"
+    )
 
-    st.write("CMPSC 448")
-
-    st.caption("Penn State University")
-    st.caption("Fall 2026 · Version 1.0")
-
-
-# ==========================================
-# TOP NAVIGATION LABEL
-# ==========================================
-
-render_html("""
-    <div class="top-label">
-        STUDYMATE AI / INTELLIGENT WORKSPACE
-    </div>
-""")
+    st.caption("StudyMate AI / Version 3.0")
 
 
-# ==========================================
 # OVERVIEW
-# ==========================================
 
 if page == "Overview":
 
-    render_html("""
-        <div class="hero">
-
-            <div class="orb"></div>
-
-            <div class="eyebrow">
-                The next era of learning
-            </div>
-
-            <div class="hero-title">
-                Think beyond.<br>
-                <span class="hero-accent">
-                    Learn without limits.
-                </span>
-            </div>
-
-            <div class="hero-description">
-                A collaborative AI learning ecosystem
-                designed to transform curiosity into
-                understanding through personalized
-                education, intelligent assessment
-                and continuous refinement.
-            </div>
-
-        </div>
-    """)
-
-    section_label("01 / Begin your journey")
-
-    st.subheader(
-        "What would you like to master?"
+    graphic = (
+        GRAPHIC.read_text()
+        if GRAPHIC.exists()
+        else ""
     )
 
-    st.caption("EXPLORE POPULAR TOPICS")
+    html(f"""
+    <div class="hero">
+        <div class="hero-copy">
+            <div class="eyebrow">
+                Your intelligent study space
+            </div>
+            <div class="hero-title">
+                Knowledge,<br>
+                <em>beautifully simplified.</em>
+            </div>
+            <div class="hero-description">
+                A more thoughtful way to learn.
+                Explore complex ideas, build knowledge
+                and master concepts through
+                collaborative artificial intelligence.
+            </div>
+        </div>
+        <div class="hero-graphic"><img src="data:image/svg+xml;base64,{base64.b64encode(graphic.encode()).decode()}" alt="StudyMate illustration"></div>
+    </div>
+    """)
 
-    topics = [
+    st.write("")
+    st.caption("EXPLORE A TOPIC")
+
+    cols = st.columns(4)
+
+    suggestions = [
         "Machine Learning",
         "Neural Networks",
-        "Reinforcement Learning",
-        "Principal Component Analysis"
+        "Gradient Descent",
+        "Reinforcement Learning"
     ]
 
-    topic_columns = st.columns(4)
+    for col, topic in zip(cols, suggestions):
+        col.button(
+            topic,
+            on_click=set_topic,
+            args=(topic,),
+            use_container_width=True
+        )
 
-    for column, suggested_topic in zip(
-        topic_columns,
-        topics
-    ):
-
-        with column:
-
-            st.button(
-                suggested_topic,
-                key=f"topic_{suggested_topic}",
-                on_click=select_topic,
-                args=(suggested_topic,),
-                use_container_width=True
-            )
-
-    with st.form("learning_session"):
-
+    with st.form("generate_form"):
         topic = st.text_input(
-            "Your topic",
-            placeholder=(
-                "Explore any academic concept..."
-            ),
+            "What would you like to learn?",
+            placeholder="Enter any academic topic...",
             key="topic_input"
         )
 
         level = st.select_slider(
-            "Personalize your learning level",
+            "Learning level",
             options=[
                 "Beginner",
                 "Intermediate",
                 "Advanced"
-            ],
-            value="Beginner"
+            ]
         )
 
-        generate = st.form_submit_button(
-            "✦ Launch Learning Session",
+        submitted = st.form_submit_button(
+            "Launch learning session",
             use_container_width=True
         )
 
-    if generate:
-
+    if submitted:
         if not topic.strip():
+            st.warning("Please enter a topic.")
+        elif generate(topic.strip(), level):
+            st.rerun()
 
-            st.warning(
-                "Please enter a topic to begin."
+    if S.session:
+        st.subheader("Continue your learning")
+
+        session = S.session
+
+        st.write(
+            f"**{clean(session['topic'])}** "
+            f" / {session['level']}"
+        )
+
+        cols = st.columns(4)
+        cols[0].metric(
+            "Modules",
+            len(modules(session["lesson"]))
+        )
+        cols[1].metric(
+            "Questions",
+            len(session["quiz"]["questions"])
+        )
+        cols[2].metric(
+            "Flashcards",
+            len(session["quiz"]["flashcards"])
+        )
+        cols[3].metric(
+            "Generation time",
+            f"{session['duration']}s"
+        )
+
+        st.button(
+            "Open Learning Studio",
+            type="primary",
+            on_click=navigate,
+            args=("Learning Studio",),
+            use_container_width=True
+        )
+
+    st.write("")
+    st.subheader("Designed around the way you learn")
+
+    features = [
+        (
+            "01 / DISCOVER",
+            "Learning Studio",
+            "Explore ideas through focused reading modules."
+        ),
+        (
+            "02 / MASTER",
+            "Flashcard Studio",
+            "Strengthen recall through active practice."
+        ),
+        (
+            "03 / CHALLENGE",
+            "Knowledge Arena",
+            "Test your understanding one question at a time."
+        )
+    ]
+
+    for col, feature in zip(st.columns(3), features):
+        number, title, description = feature
+
+        with col:
+            html(f"""
+            <div class="feature-card">
+                <div class="card-number">{number}</div>
+                <div class="card-title">{title}</div>
+                <div class="card-description">
+                    {description}
+                </div>
+            </div>
+            """)
+
+            st.button(
+                "Explore",
+                key=f"feature_{title}",
+                on_click=navigate,
+                args=(title,),
+                use_container_width=True
             )
 
-        else:
 
-            start_time = time.perf_counter()
-
-            try:
-
-                with st.status(
-                    "Initializing learning session...",
-                    expanded=True
-                ) as status:
-
-                    st.write(
-                        "Connecting to Teaching Agent..."
-                    )
-
-                    st.write(
-                        "Generating personalized content..."
-                    )
-
-                    lesson = teaching_agent(
-                        topic.strip(),
-                        level
-                    )
-
-                    if not lesson:
-
-                        raise ValueError(
-                            "Empty model response."
-                        )
-
-                    duration = (
-                        time.perf_counter()
-                        - start_time
-                    )
-
-                    st.session_state.lesson = lesson
-
-                    st.session_state.topic = (
-                        topic.strip()
-                    )
-
-                    st.session_state.level = level
-
-                    st.session_state.duration = (
-                        duration
-                    )
-
-                    timestamp = datetime.now().strftime(
-                        "%Y-%m-%d %H:%M:%S"
-                    )
-
-                    st.session_state.history.append({
-                        "Topic": topic.strip(),
-                        "Level": level,
-                        "Duration": round(duration, 2),
-                        "Date": timestamp,
-                        "Lesson": lesson
-                    })
-
-                    st.session_state.agent_logs.append({
-                        "Agent": "Teaching Agent",
-                        "Action": "Generated study guide",
-                        "Duration": round(duration, 2),
-                        "Status": "Completed",
-                        "Timestamp": timestamp
-                    })
-
-                    status.update(
-                        label="Learning session completed",
-                        state="complete",
-                        expanded=False
-                    )
-
-                st.rerun()
-
-            except Exception as error:
-
-                st.error(
-                    "Unable to generate study materials. "
-                    "Check your API configuration "
-                    "or available quota."
-                )
-
-                st.caption(
-                    f"Error type: {type(error).__name__}"
-                )
-
-    if st.session_state.lesson:
-
-        section_label(
-            "02 / Your learning experience"
-        )
-
-        display_lesson()
-
-    section_label("03 / Meet the intelligence")
-
-    st.subheader("Three minds. One mission.")
-
-    st.caption(
-        "Specialized agents working toward "
-        "a shared learning objective."
-    )
-
-    a1, a2, a3 = st.columns(3)
-
-    with a1:
-
-        agent_card(
-            "01",
-            "✧",
-            "The Educator",
-            "TEACHING AGENT",
-            "Transforms complex academic concepts "
-            "into structured, personalized "
-            "learning experiences.",
-            "educator",
-            True
-        )
-
-    with a2:
-
-        agent_card(
-            "02",
-            "◈",
-            "The Challenger",
-            "QUIZ AGENT",
-            "Challenges understanding through "
-            "intelligent questions, practice "
-            "and conceptual assessments.",
-            "challenger"
-        )
-
-    with a3:
-
-        agent_card(
-            "03",
-            "◎",
-            "The Reviewer",
-            "EVALUATION AGENT",
-            "Evaluates content quality and "
-            "provides actionable feedback "
-            "for continuous improvement.",
-            "reviewer"
-        )
-
-
-# ==========================================
 # LEARNING STUDIO
-# ==========================================
 
 elif page == "Learning Studio":
 
-    page_header(
-        "Your personalized workspace",
+    header(
+        "01 / Discover",
         "Learning Studio",
-        "Explore, understand and master new "
-        "concepts at your own pace."
+        "Understand one concept at a time."
     )
 
-    display_lesson()
+    if not S.session:
+        empty(
+            "Your study space awaits",
+            "Generate a learning session to begin."
+        )
+
+    else:
+        session = S.session
+        chapters = modules(session["lesson"])
+        total = len(chapters)
+
+        S.module_index = min(
+            S.module_index,
+            total - 1
+        )
+
+        index = S.module_index
+        title, content = chapters[index]
+
+        st.caption(
+            f"{session['topic']} / {session['level']}"
+        )
+
+        st.progress((index + 1) / total)
+
+        left, right = st.columns([1, 3])
+
+        with left:
+            st.caption("LEARNING MODULES")
+
+            for i, (name, _) in enumerate(chapters):
+                if st.button(
+                    clean(name),
+                    key=f"module_{i}",
+                    type=(
+                        "primary"
+                        if i == index
+                        else "secondary"
+                    ),
+                    use_container_width=True
+                ):
+                    S.module_index = i
+                    st.rerun()
+
+        with right:
+            html(f"""
+            <div class="reading-header">
+                <div class="module-number">
+                    Module {index + 1:02d} / {total:02d}
+                </div>
+                <div class="module-title">
+                    {safe(title)}
+                </div>
+            </div>
+            """)
+
+            st.markdown(clean(content))
+
+            st.divider()
+
+            previous, following = st.columns(2)
+
+            if previous.button(
+                "Previous module",
+                disabled=index == 0,
+                use_container_width=True
+            ):
+                S.module_index -= 1
+                st.rerun()
+
+            if index < total - 1:
+                if following.button(
+                    "Next module",
+                    type="primary",
+                    use_container_width=True
+                ):
+                    S.module_index += 1
+                    st.rerun()
+
+            else:
+                following.button(
+                    "Test your knowledge",
+                    type="primary",
+                    on_click=navigate,
+                    args=("Knowledge Arena",),
+                    use_container_width=True
+                )
+
+        st.divider()
+
+        st.download_button(
+            "Download study guide",
+            session["lesson"],
+            "study_guide.md"
+        )
+
+        st.caption(
+            "AI-generated material. Verify important "
+            "facts against course references."
+        )
 
 
-# ==========================================
 # AGENT OBSERVATORY
-# ==========================================
 
 elif page == "Agent Observatory":
 
-    page_header(
+    header(
         "System intelligence",
         "Agent Observatory",
-        "Explore the multi-agent architecture "
-        "and monitor actual agent execution."
+        "Explore how specialized agents collaborate."
     )
 
-    c1, c2, c3 = st.columns(3)
+    cols = st.columns(3)
 
-    c1.metric(
-        "Designed Agents",
-        "3"
+    cols[0].metric("Designed agents", 3)
+    cols[1].metric(
+        "Available agents",
+        3 if evaluation_agent else 2
     )
+    cols[2].metric("Recorded executions", len(S.logs))
 
-    c2.metric(
-        "Operational Agents",
-        "1"
-    )
+    agents = [
+        (
+            "01",
+            "Teaching Agent",
+            "Transforms academic topics into structured lessons."
+        ),
+        (
+            "02",
+            "Quiz Agent",
+            "Creates assessments and active recall cards."
+        ),
+        (
+            "03",
+            "Evaluation Agent",
+            "Reviews quality and provides improvement feedback."
+        )
+    ]
 
-    c3.metric(
-        "Recorded Executions",
-        len(st.session_state.agent_logs)
-    )
+    for col, agent in zip(st.columns(3), agents):
+        number, name, description = agent
 
-    st.divider()
+        available = (
+            name != "Evaluation Agent"
+            or evaluation_agent is not None
+        )
 
-    section_label("01 / System architecture")
+        with col:
+            html(f"""
+            <div class="agent-node
+                {'agent-active' if available else ''}">
+                <div class="eyebrow">Agent {number}</div>
+                <div class="card-title">{name}</div>
+                <div class="card-description">
+                    {description}
+                </div>
+                <div class="card-description">
+                    {'Available' if available else 'Pending merge'}
+                </div>
+            </div>
+            """)
+
+    st.write("")
+    st.caption("SYSTEM ARCHITECTURE")
 
     st.graphviz_chart("""
-        digraph {
-            rankdir=TB;
-            bgcolor="transparent";
-            nodesep=0.6;
-            ranksep=0.7;
-
-            node [
-                shape=box,
-                style="rounded,filled",
-                fontname="Arial",
-                fontsize=12,
-                fontcolor="#F8FAFC",
-                color="#64748B",
-                fillcolor="#151B29",
-                margin=0.2
-            ];
-
-            edge [
-                color="#A5B4FC",
-                fontcolor="#94A3B8",
-                fontname="Arial",
-                fontsize=10
-            ];
-
-            Student [
-                label="Student Input"
-            ];
-
-            Teacher [
-                label="Teaching Agent",
-                color="#A5B4FC"
-            ];
-
-            Quiz [
-                label="Quiz Agent",
-                color="#F0ABFC"
-            ];
-
-            Evaluator [
-                label="Evaluation Agent",
-                color="#6EE7B7"
-            ];
-
-            Output [
-                label="Refined Learning Materials"
-            ];
-
-            Student -> Teacher;
-
-            Teacher -> Quiz [
-                label="Study Guide"
-            ];
-
-            Teacher -> Evaluator [
-                label="Lesson"
-            ];
-
-            Quiz -> Evaluator [
-                label="Assessment"
-            ];
-
-            Evaluator -> Teacher [
-                label="Feedback",
-                style=dashed
-            ];
-
-            Evaluator -> Quiz [
-                label="Feedback",
-                style=dashed
-            ];
-
-            Evaluator -> Output;
-        }
+    digraph {
+        graph [
+            bgcolor="transparent",
+            rankdir=LR
+        ]
+        node [
+            shape=box,
+            style="rounded,filled",
+            fillcolor="#1D2435",
+            color="#A5B4FC",
+            fontcolor="#F4F1EA",
+            fontname="Arial"
+        ]
+        edge [color="#A5B4FC"]
+        Topic -> Teaching
+        Teaching -> Quiz
+        Teaching -> Evaluation [style=dashed]
+        Quiz -> Evaluation [style=dashed]
+        Evaluation -> Teaching [style=dashed]
+        Evaluation -> Quiz [style=dashed]
+    }
     """)
 
     st.caption(
-        "Planned multi-agent architecture. "
-        "Quiz and Evaluation Agents are "
-        "awaiting integration."
+        "Dashed connections represent the optional "
+        "evaluation and refinement workflow."
     )
 
-    st.divider()
+    st.subheader("Execution history")
 
-    section_label("02 / Execution activity")
-
-    st.subheader("Agent Execution Logs")
-
-    if st.session_state.agent_logs:
-
-        logs = pd.DataFrame(
-            st.session_state.agent_logs
-        )
-
+    if S.logs:
+        df = pd.DataFrame(S.logs)
         st.dataframe(
-            logs,
+            df,
             use_container_width=True,
             hide_index=True
         )
 
         st.download_button(
-            "Export Execution Logs",
-            data=logs.to_csv(index=False),
-            file_name="agent_execution_logs.csv",
-            mime="text/csv"
+            "Download execution logs",
+            df.to_csv(index=False),
+            "agent_logs.csv"
         )
-
     else:
-
-        empty_state(
-            "◎",
-            "No executions recorded",
-            "Generate a learning session to "
-            "observe actual agent activity."
-        )
+        st.info("No agent executions recorded yet.")
 
 
-# ==========================================
 # KNOWLEDGE ARENA
-# ==========================================
 
 elif page == "Knowledge Arena":
 
-    page_header(
-        "Challenge your understanding",
+    header(
+        "03 / Challenge",
         "Knowledge Arena",
-        "Intelligent assessments designed "
-        "around your learning journey."
+        "Build confidence through active assessment."
     )
 
-    empty_state(
-        "◈",
-        "Your next challenge awaits",
-        "Interactive quizzes, instant explanations "
-        "and knowledge scores will become available "
-        "after the Quiz Agent is integrated."
-    )
+    if not S.session:
+        empty(
+            "Your assessment awaits",
+            "Create a learning session first."
+        )
 
-    c1, c2, c3 = st.columns(3)
+    else:
+        questions = S.session["quiz"]["questions"]
+        total = len(questions)
 
-    c1.metric("Questions Answered", "0")
-    c2.metric("Mastery Score", "—")
-    c3.metric("Quiz Sessions", "0")
+        if S.quiz_finished:
 
+            score = sum(
+                answer["correct"]
+                for answer in S.answers
+            )
 
-# ==========================================
-# FLASHCARD STUDIO
-# ==========================================
+            percent = round(100 * score / total)
 
-elif page == "Flashcard Studio":
+            html(f"""
+            <div class="completion-card">
+                <div class="eyebrow">
+                    Assessment complete
+                </div>
+                <div class="completion-score">
+                    {percent}%
+                </div>
+                <div class="card-title">
+                    {score} of {total} correct
+                </div>
+                <div class="card-description">
+                    Every attempt is an opportunity
+                    to strengthen your understanding.
+                </div>
+            </div>
+            """)
 
-    page_header(
-        "Active recall",
-        "Flashcard Studio",
-        "Turn complex concepts into memorable "
-        "learning experiences."
-    )
+            st.write("")
 
-    empty_state(
-        "▱",
-        "Small cards. Big ideas.",
-        "Personalized flashcards and active recall "
-        "exercises will become available after "
-        "Quiz Agent integration."
-    )
+            for i, answer in enumerate(S.answers):
+                question = questions[i]
 
+                with st.expander(
+                    f"Question {i + 1} — "
+                    + (
+                        "Correct"
+                        if answer["correct"]
+                        else "Incorrect"
+                    )
+                ):
+                    st.write(clean(question["question"]))
 
-# ==========================================
-# REFINEMENT LAB
-# ==========================================
+                    st.write(
+                        "Your answer:",
+                        clean(question["options"][
+                            answer["selected"]
+                        ])
+                    )
 
-elif page == "Refinement Lab":
+                    st.write(
+                        "Correct answer:",
+                        clean(question["options"][
+                            question["correct_answer"]
+                        ])
+                    )
 
-    page_header(
-        "Continuous improvement",
-        "Refinement Lab",
-        "Understand how collaborative agent "
-        "feedback improves educational content."
-    )
+                    st.write(clean(question["explanation"]))
 
-    c1, c2, c3 = st.columns(3)
+            a, b = st.columns(2)
 
-    c1.metric("Original Quality", "—")
-    c2.metric("Refined Quality", "—")
-    c3.metric("Improvement", "—")
+            if a.button(
+                "Try again",
+                use_container_width=True
+            ):
+                S.question_index = 0
+                S.answers = []
+                S.quiz_finished = False
+                S.quiz_round += 1
+                st.rerun()
 
-    st.caption(
-        "Quality metrics will be populated "
-        "using actual evaluation results."
-    )
-
-    st.divider()
-
-    left, right = st.columns(2)
-
-    with left:
-
-        section_label("Version 01")
-
-        st.subheader("Original Content")
-
-        if st.session_state.lesson:
-
-            st.markdown(
-                st.session_state.lesson
+            b.button(
+                "Review flashcards",
+                type="primary",
+                on_click=navigate,
+                args=("Flashcard Studio",),
+                use_container_width=True
             )
 
         else:
+            i = S.question_index
+            question = questions[i]
 
-            empty_state(
-                "✧",
-                "No original content",
-                "Generate a study guide first."
+            answered = len(S.answers) > i
+
+            st.progress(len(S.answers) / total)
+
+            html(f"""
+            <div class="quiz-question">
+                <div class="question-counter">
+                    QUESTION {i + 1:02d} / {total:02d}
+                </div>
+                <div class="question-text">
+                    {safe(question['question'])}
+                </div>
+            </div>
+            """)
+
+            st.write("")
+
+            selected = st.radio(
+                "Choose your answer",
+                options=list(range(
+                    len(question["options"])
+                )),
+                format_func=lambda x: (
+                    f"{chr(65+x)}. "
+                    f"{clean(question['options'][x])}"
+                ),
+                index=(
+                    S.answers[i]["selected"]
+                    if answered else None
+                ),
+                key=f"answer_{S.quiz_round}_{i}",
+                disabled=answered
             )
 
-    with right:
+            if not answered:
+                if st.button(
+                    "Confirm answer",
+                    type="primary",
+                    disabled=selected is None,
+                    use_container_width=True
+                ):
+                    S.answers.append({
+                        "selected": selected,
+                        "correct": (
+                            selected ==
+                            question["correct_answer"]
+                        )
+                    })
+                    st.rerun()
 
-        section_label("Version 02")
+            else:
+                correct = S.answers[i]["correct"]
 
-        st.subheader("Refined Content")
+                answer_text = question["options"][
+                    question["correct_answer"]
+                ]
 
-        empty_state(
-            "◎",
-            "Awaiting refinement",
-            "The Evaluation Agent will review "
-            "the original material and provide "
-            "feedback for improvement."
+                html(f"""
+                <div class="feedback-panel
+                    {'feedback-correct' if correct
+                    else 'feedback-incorrect'}">
+                    <div class="card-title">
+                        {'Correct answer' if correct
+                        else 'Not quite'}
+                    </div>
+                    <div class="card-description">
+                        Correct answer:
+                        {safe(answer_text)}
+                    </div>
+                    <div class="card-description">
+                        {safe(question['explanation'])}
+                    </div>
+                </div>
+                """)
+
+                st.write("")
+
+                if st.button(
+                    "Next question"
+                    if i < total - 1
+                    else "View results",
+                    type="primary",
+                    use_container_width=True
+                ):
+                    if i < total - 1:
+                        S.question_index += 1
+
+                    else:
+                        S.quiz_finished = True
+
+                        score = sum(
+                            a["correct"]
+                            for a in S.answers
+                        )
+
+                        S.attempts.append({
+                            "Topic": S.session["topic"],
+                            "Score": round(
+                                100 * score / total, 1
+                            ),
+                            "Correct": score,
+                            "Questions": total,
+                            "Date": datetime.now().isoformat()
+                        })
+
+                    st.rerun()
+
+
+# FLASHCARD STUDIO
+
+elif page == "Flashcard Studio":
+
+    header(
+        "02 / Master",
+        "Flashcard Studio",
+        "Small moments of recall. Lasting understanding."
+    )
+
+    if not S.session:
+        empty(
+            "Your flashcard deck awaits",
+            "Create a learning session first."
+        )
+
+    else:
+        cards = S.session["quiz"]["flashcards"]
+        total = len(cards)
+        i = S.card_index
+        card = cards[i]
+
+        cols = st.columns(3)
+
+        cols[0].metric(
+            "Current card",
+            f"{i + 1}/{total}"
+        )
+
+        cols[1].metric(
+            "Mastered",
+            len(S.mastered)
+        )
+
+        cols[2].metric(
+            "Remaining",
+            total - len(S.mastered)
+        )
+
+        st.progress(len(S.mastered) / total)
+
+        html(f"""
+        <div class="flashcard-stage">
+            <div class="flashcard-stack">
+                <div class="flashcard-inner
+                    {'is-flipped' if S.revealed else ''}">
+
+                    <div class="flashcard-face flashcard-front">
+                        <div class="flashcard-label">
+                            Recall / {i + 1:02d}
+                        </div>
+                        <div class="flashcard-text">
+                            {safe(card['front'])}
+                        </div>
+                        <div class="flashcard-hint">
+                            Think before revealing
+                        </div>
+                    </div>
+
+                    <div class="flashcard-face flashcard-back">
+                        <div class="flashcard-label">
+                            Understanding
+                        </div>
+                        <div class="flashcard-text">
+                            {safe(card['back'])}
+                        </div>
+                        <div class="flashcard-hint">
+                            Reflect and rate your recall
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        """)
+
+        if st.button(
+            "Hide answer" if S.revealed
+            else "Reveal answer",
+            type="primary",
+            use_container_width=True
+        ):
+            S.revealed = not S.revealed
+            st.rerun()
+
+        if S.revealed:
+            a, b = st.columns(2)
+
+            if a.button(
+                "Still learning",
+                use_container_width=True
+            ):
+                if i in S.mastered:
+                    S.mastered.remove(i)
+
+                S.card_index = (i + 1) % total
+                S.revealed = False
+                st.rerun()
+
+            if b.button(
+                "Mastered",
+                use_container_width=True
+            ):
+                if i not in S.mastered:
+                    S.mastered.append(i)
+
+                S.card_index = (i + 1) % total
+                S.revealed = False
+                st.rerun()
+
+        a, b = st.columns(2)
+
+        if a.button(
+            "Previous card",
+            use_container_width=True
+        ):
+            S.card_index = (i - 1) % total
+            S.revealed = False
+            st.rerun()
+
+        if b.button(
+            "Next card",
+            use_container_width=True
+        ):
+            S.card_index = (i + 1) % total
+            S.revealed = False
+            st.rerun()
+
+        if len(S.mastered) == total:
+            st.success(
+                "All flashcards mastered. "
+                "Your review is complete."
+            )
+
+        st.caption(
+            "Mastery reflects your self-reported recall."
+        )
+
+        if st.button("Reset flashcard progress"):
+            S.mastered = []
+            S.card_index = 0
+            S.revealed = False
+            st.rerun()
+
+
+# REFINEMENT LAB
+
+elif page == "Refinement Lab":
+
+    header(
+        "Continuous improvement",
+        "Refinement Lab",
+        "Evaluate, reflect and improve learning materials."
+    )
+
+    if not S.session:
+        empty(
+            "No learning materials",
+            "Generate a session before evaluating."
+        )
+
+    elif evaluation_agent is None:
+        st.info(
+            "The Evaluation Agent is not available "
+            "on this branch yet. Once merged, "
+            "this workflow will become available."
+        )
+
+    else:
+        session = S.session
+
+        if st.button(
+            "Evaluate learning materials",
+            type="primary"
+        ):
+            try:
+                with st.spinner("Evaluating materials..."):
+                    S.review = run_agent(
+                        "Evaluation",
+                        "Initial review",
+                        evaluation_agent,
+                        session["topic"],
+                        session["lesson"],
+                        session["quiz"],
+                        session["level"]
+                    )
+                    S.revision = None
+
+            except Exception as error:
+                st.error(
+                    "Evaluation failed: "
+                    + type(error).__name__
+                )
+
+        if S.review:
+            review = S.review
+
+            fields = [
+                "accuracy",
+                "coverage",
+                "clarity",
+                "quiz_quality"
+            ]
+
+            for col, field in zip(
+                st.columns(4), fields
+            ):
+                col.metric(
+                    field.replace("_", " ").title(),
+                    review[field]
+                )
+
+            st.metric(
+                "Overall evaluation",
+                review["overall_score"]
+            )
+
+            left, right = st.columns(2)
+
+            with left:
+                st.subheader("Strengths")
+                for item in review["strengths"]:
+                    st.write(clean(item))
+
+            with right:
+                st.subheader("Areas to improve")
+                for item in review["weaknesses"]:
+                    st.write(clean(item))
+
+            with st.expander("Agent feedback"):
+                st.write(
+                    "**Teaching Agent**",
+                    clean(review["teaching_feedback"])
+                )
+
+                st.write(
+                    "**Quiz Agent**",
+                    clean(review["quiz_feedback"])
+                )
+
+            if st.button(
+                "Run refinement cycle",
+                type="primary"
+            ):
+                try:
+                    with st.status(
+                        "Refining learning materials...",
+                        expanded=True
+                    ) as status:
+
+                        st.write("Improving the study guide")
+
+                        lesson = run_agent(
+                            "Teaching",
+                            "Refine lesson",
+                            teaching_agent,
+                            session["topic"],
+                            session["level"],
+                            review["teaching_feedback"]
+                        )
+
+                        st.write("Improving assessments")
+
+                        quiz = run_agent(
+                            "Quiz",
+                            "Refine quiz",
+                            quiz_agent,
+                            session["topic"],
+                            lesson,
+                            session["level"],
+                            review["quiz_feedback"]
+                        )
+
+                        st.write("Re-evaluating materials")
+
+                        revised_review = run_agent(
+                            "Evaluation",
+                            "Refined review",
+                            evaluation_agent,
+                            session["topic"],
+                            lesson,
+                            quiz,
+                            session["level"]
+                        )
+
+                        S.revision = {
+                            "lesson": lesson,
+                            "quiz": quiz,
+                            "review": revised_review
+                        }
+
+                        status.update(
+                            label="Refinement complete",
+                            state="complete"
+                        )
+
+                except Exception as error:
+                    st.error(
+                        "Refinement failed: "
+                        + type(error).__name__
+                    )
+
+            if S.revision:
+                after = S.revision["review"]
+
+                difference = round(
+                    after["overall_score"]
+                    - review["overall_score"], 1
+                )
+
+                st.metric(
+                    "Refined overall score",
+                    after["overall_score"],
+                    delta=difference
+                )
+
+                comparison = pd.DataFrame([
+                    {
+                        "Metric": field.replace(
+                            "_", " "
+                        ).title(),
+                        "Before": review[field],
+                        "After": after[field]
+                    }
+                    for field in fields
+                ])
+
+                fig = px.bar(
+                    comparison,
+                    x="Metric",
+                    y=["Before", "After"],
+                    barmode="group",
+                    template="plotly_dark",
+                    color_discrete_sequence=[
+                        "#818CF8",
+                        "#B9DCCB"
+                    ]
+                )
+
+                fig.update_yaxes(range=[0, 100])
+
+                st.plotly_chart(
+                    fig,
+                    use_container_width=True
+                )
+
+                before_tab, after_tab = st.tabs([
+                    "Original guide",
+                    "Refined guide"
+                ])
+
+                with before_tab:
+                    st.markdown(clean(session["lesson"]))
+
+                with after_tab:
+                    st.markdown(clean(
+                        S.revision["lesson"]
+                    ))
+
+                st.download_button(
+                    "Download refined materials",
+                    json.dumps(
+                        S.revision,
+                        indent=2,
+                        ensure_ascii=False
+                    ),
+                    "refined_materials.json"
+                )
+
+        st.caption(
+            "Evaluation scores are AI-generated estimates, "
+            "not independently verified factual accuracy."
         )
 
 
-# ==========================================
 # RESEARCH ANALYTICS
-# ==========================================
 
 elif page == "Research Analytics":
 
-    page_header(
-        "Evidence-driven intelligence",
+    header(
+        "Research and performance",
         "Research Analytics",
-        "Analyze execution performance and "
-        "evaluate multi-agent collaboration."
+        "Explore measured system performance."
     )
 
-    if st.session_state.history:
+    cols = st.columns(3)
 
-        df = pd.DataFrame(
-            st.session_state.history
-        )
+    cols[0].metric(
+        "Learning sessions",
+        len(S.history)
+    )
 
-        c1, c2, c3 = st.columns(3)
+    cols[1].metric(
+        "Agent executions",
+        len(S.logs)
+    )
 
-        c1.metric(
-            "Completed Sessions",
-            len(df)
-        )
+    cols[2].metric(
+        "Quiz attempts",
+        len(S.attempts)
+    )
 
-        c2.metric(
-            "Average Response",
-            f"{df['Duration'].mean():.2f}s"
-        )
+    if S.history:
+        st.subheader("Session generation time")
 
-        c3.metric(
-            "Fastest Response",
-            f"{df['Duration'].min():.2f}s"
-        )
-
-        section_label(
-            "01 / Execution performance"
-        )
-
-        df["Session"] = range(
-            1,
-            len(df) + 1
-        )
+        df = pd.DataFrame([
+            {
+                "Session": i + 1,
+                "Topic": item["topic"],
+                "Seconds": item["duration"]
+            }
+            for i, item in enumerate(S.history)
+        ])
 
         fig = px.bar(
             df,
             x="Session",
-            y="Duration",
-            color="Level",
+            y="Seconds",
             hover_data=["Topic"],
             template="plotly_dark",
-            color_discrete_sequence=[
-                "#A5B4FC",
-                "#F0ABFC",
-                "#6EE7B7"
-            ]
+            color_discrete_sequence=["#A5B4FC"]
         )
-
-        fig.update_layout(
-            paper_bgcolor="#090D16",
-            plot_bgcolor="#151B29",
-            font=dict(
-                family="Inter",
-                color="#F8FAFC"
-            ),
-            yaxis_title="Execution Time (seconds)",
-            xaxis_title="Learning Session",
-            legend_title="Difficulty",
-            height=400,
-            margin=dict(
-                l=20,
-                r=20,
-                t=30,
-                b=20
-            )
-        )
-
-        fig.update_xaxes(dtick=1)
 
         st.plotly_chart(
             fig,
             use_container_width=True
         )
 
-        st.dataframe(
-            df[
-                [
-                    "Session",
-                    "Topic",
-                    "Level",
-                    "Duration",
-                    "Date"
-                ]
-            ],
-            use_container_width=True,
-            hide_index=True
+    if S.logs:
+        st.subheader("Agent execution performance")
+
+        df = pd.DataFrame(S.logs)
+
+        completed = df[
+            df["Status"] == "Completed"
+        ]
+
+        if not completed.empty:
+            summary = completed.groupby(
+                "Agent",
+                as_index=False
+            )["Duration"].mean()
+
+            fig = px.bar(
+                summary,
+                x="Agent",
+                y="Duration",
+                template="plotly_dark",
+                color_discrete_sequence=["#C4B5FD"]
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
+
+        st.download_button(
+            "Download performance data",
+            df.to_csv(index=False),
+            "performance.csv"
+        )
+
+    if S.attempts:
+        st.subheader("Assessment performance")
+
+        df = pd.DataFrame(S.attempts)
+        df["Attempt"] = range(1, len(df) + 1)
+
+        fig = px.line(
+            df,
+            x="Attempt",
+            y="Score",
+            markers=True,
+            hover_data=["Topic"],
+            template="plotly_dark",
+            color_discrete_sequence=["#B9DCCB"]
+        )
+
+        fig.update_yaxes(range=[0, 100])
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True
         )
 
         st.download_button(
-            "Export Performance Data",
-            data=df.drop(
-                columns=["Lesson"]
-            ).to_csv(index=False),
-            file_name="session_performance.csv",
-            mime="text/csv"
+            "Download assessment data",
+            df.to_csv(index=False),
+            "assessment_results.csv"
         )
+
+    st.subheader("Single-agent baseline")
+
+    baseline_path = (
+        ROOT / "results" / "baseline_results.json"
+    )
+
+    if baseline_path.exists():
+        try:
+            baseline = json.loads(
+                baseline_path.read_text()
+            )
+
+            with st.expander("View baseline results"):
+                st.json(baseline)
+
+            st.download_button(
+                "Download baseline results",
+                baseline_path.read_text(),
+                "baseline_results.json"
+            )
+
+        except (ValueError, OSError):
+            st.warning(
+                "Baseline results could not be loaded."
+            )
 
     else:
+        st.info("Baseline results file not found.")
 
-        empty_state(
-            "◈",
-            "Intelligence in numbers",
-            "Generate learning sessions to "
-            "collect real execution performance data."
-        )
-
-    st.divider()
-
-    section_label("02 / Comparative evaluation")
-
-    st.subheader(
-        "Single-Agent vs. Multi-Agent"
-    )
-
-    empty_state(
-        "⇄",
-        "Research experiments pending",
-        "Comparative accuracy, coverage, quiz "
-        "quality and execution-time results "
-        "will appear after controlled experiments."
+    st.caption(
+        "Controlled single-agent versus multi-agent "
+        "comparisons require matched topics, difficulty "
+        "levels and consistent evaluation criteria."
     )
 
 
-# ==========================================
 # MY LIBRARY
-# ==========================================
 
 elif page == "My Library":
 
-    page_header(
+    header(
         "Your knowledge collection",
         "My Library",
-        "Revisit, organize and download "
-        "your learning sessions."
+        "Return to the ideas you have explored."
     )
 
-    st.metric(
-        "Saved Learning Sessions",
-        len(st.session_state.history)
-    )
-
-    if st.session_state.history:
-
-        search = st.text_input(
-            "Search your library",
-            placeholder="Find a learning session..."
+    if not S.history:
+        empty(
+            "Your library is empty",
+            "Your learning sessions will appear here."
         )
-
-        matching_sessions = [
-            (i, session)
-            for i, session in enumerate(
-                st.session_state.history
-            )
-            if search.lower()
-            in session["Topic"].lower()
-        ]
-
-        if not matching_sessions:
-
-            st.info(
-                "No matching learning sessions."
-            )
-
-        for i, session in reversed(
-            matching_sessions
-        ):
-
-            with st.expander(
-                f"{session['Topic']} "
-                f"| {session['Level']}"
-            ):
-
-                st.caption(session["Date"])
-
-                st.caption(
-                    f"Execution time: "
-                    f"{session['Duration']:.2f}s"
-                )
-
-                st.markdown(
-                    session["Lesson"]
-                )
-
-                st.download_button(
-                    "Download Study Guide",
-                    data=session["Lesson"],
-                    file_name=(
-                        f"study_guide_{i + 1}.md"
-                    ),
-                    mime="text/markdown",
-                    key=f"download_{i}"
-                )
 
     else:
-
-        empty_state(
-            "▱",
-            "A library built by curiosity",
-            "Your generated learning sessions "
-            "will automatically appear here."
+        search = st.text_input(
+            "Search your library",
+            placeholder="Search by topic..."
         )
 
-    st.caption(
-        "Learning sessions are stored temporarily "
-        "during the current browser session."
-    )
+        for session in reversed(S.history):
+
+            if search.lower() not in (
+                session["topic"].lower()
+            ):
+                continue
+
+            with st.expander(
+                f"{clean(session['topic'])} "
+                f"/ {session['level']}"
+            ):
+
+                st.caption(session["date"])
+
+                lesson_tab, quiz_tab, card_tab = st.tabs([
+                    "Study guide",
+                    "Assessment",
+                    "Flashcards"
+                ])
+
+                with lesson_tab:
+                    st.markdown(clean(session["lesson"]))
+
+                with quiz_tab:
+                    for q in session["quiz"]["questions"]:
+                        st.write(
+                            "**" + clean(q["question"]) + "**"
+                        )
+                        st.write(
+                            clean(q["options"][
+                                q["correct_answer"]
+                            ])
+                        )
+                        st.write(clean(q["explanation"]))
+
+                with card_tab:
+                    for card in session["quiz"]["flashcards"]:
+                        st.write(
+                            "**" + clean(card["front"]) + "**"
+                        )
+                        st.write(clean(card["back"]))
+
+                download_session(
+                    session,
+                    f"download_{session['id']}"
+                )
+
+        st.caption(
+            "Library entries are stored for the current "
+            "Streamlit session. Download materials "
+            "to keep a permanent copy."
+        )
 
 
-# ==========================================
 # FOOTER
-# ==========================================
 
-render_html("""
-    <div class="custom-footer">
-        STUDYMATE AI · INTELLIGENCE MEETS CURIOSITY
-        <br><br>
-        DESIGNED FOR CURIOUS MINDS
-        <br>
-        CMPSC 448 · PENN STATE UNIVERSITY · FALL 2026
-    </div>
+html("""
+<div class="footer">
+    STUDYMATE AI &nbsp; / &nbsp; LEARNING REIMAGINED
+    <br><br>
+    CMPSC 448 &nbsp; / &nbsp; MULTI-AGENT SYSTEMS
+</div>
 """)
